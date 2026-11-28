@@ -2,6 +2,8 @@
 
 On Nov 28 we walked DOOR, EXPO, CODEX and HUB on their live builds, as a novice kitchen supervisor would: menu editing, schedule and job changes, recipe research and writing, and the hand-offs between the apps. The report (a private page Jason holds) found five P1s and logged 90 friction points: [`HOUSE_WALKTHROUGH_FRICTION_LOG_2026-11-28.md`](HOUSE_WALKTHROUGH_FRICTION_LOG_2026-11-28.md), frozen. Jason, 2026-11-28: **"Follow leans on all 6 calls. Put a plan of action together, and submit it for agentic review."** The independent review (FIX FIRST) is folded in §9.
 
+**Deep dives (same day, after PR #129).** Jason chose four deeper dives before any slice started: HUB for a line cook and a driver, DOOR's daily resident update, two computers and bad networks, and a census of the menu data A4 sorts. They added 20 friction points (log 91–110) and two new live P1s in DOOR, both outside the menu editor: a Needs Review answer is lost (an intake written "Peanut allergy - ANAPHYLACTIC (epipen)" was saved as Halal only), and two computers saving the same meal silently lose one save. They become slices A0 and A10, ahead of or beside phase A. The census rewrites A4 (§3). Their review is folded in §10.
+
 **What we found.** The pipeline holds. A DOOR edit reaches EXPO and HUB; EXPO plans a new recipe dish on its own; a CODEX recipe reaches DOOR's search. The food-safety risk sits in DOOR's menu editor, which stores a meal's allergens and its halal plate apart from the dishes that carry them. Ordinary edits can drop a warning or leave residents on an old dish.
 
 This plan owns the line's status (§0). Each slice is one PR in its own repo, with a gate authored to fail on `main`. Each app's own rules apply (single file, the full suite locally before an app PR, an independent review for a safety or data PR).
@@ -10,7 +12,9 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 
 | Slice | What | Repo | State |
 | --- | --- | --- | --- |
-| H0 | This plan, the frozen friction log, rulings index lines, ledger pointer | HOUSE | Review folded; PR #129 |
+| H0 | This plan, the frozen friction log, rulings index lines, ledger pointer | HOUSE | Merged (#129) |
+| H0b | Deep-dive amendment: log 91–110, A0, A10, B9a–c, C5, A4 from the census, A7 coverage | HOUSE | In review |
+| **A0** | **Needs Review answers reach the resident; an anaphylactic intake is offered the anaphylactic list; "<food> allergy" read (live P1)** | DOOR | Not started (first) |
 | A1 | A typed replacement drops the old dish's meat marks (box and meal grid) | DOOR | Not started |
 | A2 | The allergen-removal question names a likely owner; Move only onto a typed dish | DOOR | Not started |
 | B8a | EXPO's DOOR-menu review drops editor-only rows (before A4) | EXPO | Not started |
@@ -22,8 +26,10 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 | A7 | Lead time at the source: HUB shows EXPO's reason, EXPO holds dated food whose cook day passed, DOOR warns at "Just on" | HUB, EXPO, DOOR (merge in that order) | Not started |
 | A8 | Special meal folds into "Just on <date>" | DOOR | Not started |
 | A9 | Food EXPO adds for a meal says it isn't on DOOR's menu | EXPO | Not started |
+| **A10** | **Two computers saving one meal: the second save shows what the first changed, never silently drops it (live P1)** | DOOR | Not started (after A2) |
+| B9a–c | HUB: Today button and open on today; recipe links that resolve to the dish, with portions; the driver sheet on a phone in plain van words | HUB | Not started |
 | B1–B8 | Status, landing and hand-off friction (P2), split per repo and feature | DOOR, EXPO, CODEX | Not started |
-| C1–C4 | Words and polish (P3), one PR per app | all | Not started |
+| C1–C5 | Words and polish (P3), one PR per app (C5 HUB) | all | Not started |
 
 ## 1. Rulings (Jason, 2026-11-28: "Follow leans on all 6 calls")
 
@@ -50,6 +56,23 @@ Each has a line in `HOUSE_RULINGS_INDEX.md`. D1, D3 and D4 there are marked as r
 ## 3. Phase A: food safety (DOOR first)
 
 Line numbers are DOOR `index.html` at `main` `1985fdb` (v31-standard.142) unless another app is named, and are a guide only.
+
+### A0. Needs Review answers reach the resident (live P1; log 91–94)
+**What happened.** An import of a meal list with two new rows: room 3725 "Halal, Peanut allergy - ANAPHYLACTIC (epipen)" (an intake) and room 3106 "No Spicy, Diabetic" (an update). DOOR read neither allergy, asked in Needs Review, and the supervisor answered No Peanuts and No Spicy. After Generate, 3725 was Halal only and 3106 lost No Spicy. The recent log says "classified as No Peanuts". The peanut stew sheet seats 3725 as a standard meal with no note.
+
+**Cause.**
+- `nrDoneReview` writes the answer to `REGISTRY_MAP[room]` and returns when there is no record (`if (!r) return;`). An intake has no record until Generate, so its answer is dropped.
+- For an update, Generate then applies the import's queued change (`applyQueueToRegistry`) over the answered record, with the tags the import read, so the answer is overwritten.
+- The import's own warning, "Possible anaphylactic — confirm with H&W", disappears once the item is answered, and nothing offers the anaphylactic list. The changes table says "Auto".
+
+**Change.**
+- An answer is written onto the queued change for that room (its tags and `_resolved_text`), and onto the record too when one exists. Generate applies the answered tags. One writer: `doorApplyDocTags` as today, fed from the answered change.
+- An intake or update whose text says anaphylactic, EpiPen or "severe" keeps a red line until it is settled. Needs a look asks "Put room 3725 on the anaphylactic list, for peanuts?" before Generate, with **Put it on the list** (the default) and **Not anaphylactic**. The answer travels on the change, as the discharge question's does (`anaphCleared`).
+- The parser reads "<food> allergy", "allergic to <food>" and "anaphylactic to <food>" for every allergen family DOOR reads (peanut, tree nut kinds, sesame, fish, shellfish and the rest), and "EpiPen", "anaphylactic" and "severe" as signals, never as foods (the "epipen / No epipen" question goes).
+
+**Receipt (no resident names).** The recent log is searched for "classified as" entries since Sep 11 whose room's current tags lack the answered tag. Any found are listed by room for Jason to re-enter by hand, as #135 did for 613a/b, 1207 and 1215b.
+
+**Gate.** Frozen meal list, invented rooms. The intake and update cases above keep their answers through Generate (red on `main`); the anaphylactic intake asks once and lands on the list; the parser reads the new phrases; a row read in full still applies with no question. Independent review required.
 
 ### A1. A typed replacement drops the old dish's meat marks (P1-2; log 23–25, 90)
 **Cause.** The old dish's ticks are held in two places.
@@ -181,6 +204,17 @@ It publishes through DOOR's own publisher, with no hand-edited file. The screen 
 
 **Receipt.** Before and after for each meal; each plate's CONTAINS; any resident who moves plate, as room counts only. Then republish EXPO.
 
+**Census (deep dive, 2026-11-28; replaces the counts above for planning).** Every regular-plate box on the live menu, read with DOOR's own readers (recipe labels for a linked box, `nameDetectFlags` and the brassica reader for words):
+- 54 meals have `_slots`; 2 have none (Wk3 SUN lunch, Wk3 MON lunch). 45 of the 54 hold 181 ticks in a box that doesn't name them, all in the main box.
+- **24** are already ticked on the box that names them: dropping them from the main changes nothing. Done by the slice, listed in the receipt, no question.
+- **35** have an owner DOOR can read (23 typed boxes, 12 linked): a suggested move, one tap each.
+- **122** have no readable owner: 107 in typed mains, 15 in linked mains. A typed main's other ticks are mostly its own allergens (DOOR can't read "Jerk Chicken" for Mustard). So they are asked **once per meal**, not per tick: "Are these Jerk Chicken's: Mustard, Soy, Spicy?", with **Yes, they're its** (marks the dish `declared`) and **Sort them one by one**. The 15 in linked mains are CODEX questions: each stays on the dish, named in the receipt as the CODEX record to check, until CODEX lists it or someone takes it off.
+- **13** of the 181 are Spicy, which the kitchen decides per meal, not per dish. Lean (question 6, §8b): Spicy becomes a meal-level mark like Carb-swap.
+- **9** ticks sit only in the meal grid, held by no box (the grid writes them back, A1). Each needs a dish.
+
+So the human work is about 40 meals and about 60 decisions, plus 15 CODEX questions, not 181 decisions. The gate still checks the rule.
+
+
 ### A3b. The copied floor comes off an answered plate (W1, after A4)
 **Answered** is strict: every dish on that plate is either linked to a recipe whose label is checked, or marked `declared` by an explicit "this is all it contains". One allergen tick on a typed dish is not enough (S3's looser rule stays for its own banner). Only then does `mergeVegAltAllergenFloor` (l.27393 vegan, l.27428 halal) stop copying the regular meal's allergens onto that plate (log 22).
 
@@ -218,6 +252,10 @@ The panel names the board's date.
 
 Red on `main` in each repo.
 
+**Coverage (deep dive, 2026-11-28).** A per-recipe lead is derivable from the cycle positions of each recipe's first chain step for 105 recipes. DOOR's menu links 81 of its 202 slots by `recipeId`, and 57 of the 115 main, vegan and halal slots have a lead: about half. Two consequences:
+- A vegan or halal version cooked with the main (EXPO's "Cooked with") uses the main's lead, so EXPO publishes that lead under the version's `recipeId` too.
+- The generic "EXPO plans it; if it is cooked ahead it may be too late" line will be common until more slots are linked. It is the honest answer; B7a (linking new CODEX recipes on their dish) raises the coverage.
+
 ### A8. Special meal folds into "Just on <date>" (W5; log 39)
 **Change.**
 - The meal view's date choice gains any lunch or dinner date. A chosen date is tied to its own rotation slot: Dec 25 is Wk1 FRI, and the editor opens that slot.
@@ -240,11 +278,24 @@ Red on `main` in each repo.
 - Cranberry Sauce added to Wk2 SUN dinner shows the line and the Needs row.
 - A job matching a DOOR dish shows neither.
 
+### A10. Two computers saving one meal (live P1; log 107)
+**What happened.** Ana and Ben each had DOOR open. Ana replaced Rice with Corn on the Cob on Wk1 SAT dinner and saved; it reached the kitchen. Ben, whose view was older, changed the main and saved. The kitchen copy read "Beef Tacos, Rice, Sauteed Cabbage": Ana's change was gone, Ben was told "Saved", and no one was warned.
+
+**Cause.** Menu days merge newest-edit-wins per day (`dayEditedAt`, 2026-09). That is right for edits to different days, and silently wrong for two edits to the same meal.
+
+**Change.**
+- The meal view remembers the kitchen copy's stamp for its day when it opens.
+- Save reads the kitchen's overlay first (as the publish pre-merge does). If that day changed since the meal opened, from another computer, Save stops and shows "Ana changed this meal at 10:42", with both versions box by box.
+- Choices: **Keep both** (the default when they changed different boxes: each box takes the side that changed it), **Use mine**, **Use theirs**. When both changed the same box, there is no default.
+- An offline Save that sends later re-checks at send time and shows the same question when the meal next opens, instead of sending over a newer meal.
+
+**Gate.** The two-computer harness (`tests/helpers/door_two_computers.mjs`): the Ana/Ben case keeps both changes (red on `main`); the same box asks; different days merge as today with no question. Independent review required.
+
 ## 4. Phase B: status, landing and hand-offs (P2)
 
 | Slice | Repo | Change | Log |
 | --- | --- | --- | --- |
-| B1 | DOOR | One delivery strip in the top bar on every screen (today `#enter-sync-bar`). The Save footer resolves to "In the kitchen hh:mm" or "Not sent: Try again". "Connect" only when not connected. One Save, one outbox entry. | 29, 30 |
+| B1 | DOOR | One delivery strip in the top bar on every screen (today `#enter-sync-bar`). The Save footer resolves to "In the kitchen hh:mm" or "Not sent: Try again". "Connect" only when not connected. One Save, one outbox entry. An offline Save says "Offline: it will send when the connection is back" (it already sends by itself on reconnect). | 29, 30, 108 |
 | B2 | DOOR | `MEAL_DATA` (l.16289, computed at load) and every first-paint view redraw after the boot menu sync. The menu-source banner is re-checked after it, and never tells a novice to replace the menu first. | 1, 2 |
 | B3 | DOOR | Undo Last uses DOOR's dialog and offers Revert for a one-date change. "Put back the original" becomes "Undo my last save", using the change log's `before` copy, with the existing refusal when the meal has changed since (`afterSig`) and noting copies are kept for the newest 10. The first-version restore moves under ⋯. | 36, 37 |
 | B4 | DOOR | The anaphylactic Save question adds **Name their meal now**. The soft question defaults to "Go back and add one" when soft residents are on the list, and says how many. | 26, 28 |
@@ -258,11 +309,17 @@ Red on `main` in each repo.
 | B8c | EXPO | A Needs row names the cause when a dish's words and recipe disagree. | 55 |
 | B8d | EXPO | New-dish setup asks what the halal and vegan plates get. A meat mark the dish name contradicts is flagged. | 67, 71 |
 
+| B9a | HUB | The Today button works (its action is attached when the board arrives, not only at page load), and HUB opens on today and the days after, with the home site's work first. | 98, 99 |
+| B9b | HUB | A Recipe button shows only when the link resolves to that dish. The built-in SharePoint map is retired for any dish CODEX has (Vegan Tender opened a chicken recipe; Vindaloo files a kitchen phone can't open). A name with no match shows no button, never a "could not be matched" page. Links carry `&portions=N` from DOOR's routing `_components`, as designed. | 100–102 |
+| B9c | HUB | A phone gets the driver sheet (today it is desktop-only). The van line reads "1 hot, 5 cold, about 7 bins", one unit per item type, each send says which meal it is for, and items can be ticked as loaded on that device. Desktop gets one Print menu instead of seven entries with two repeats. | 103, 104 |
+
 (B8a sits in phase A, before A4.)
 
 ## 5. Phase C: words and polish (P3)
 
-One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across apps.
+One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across apps, C5 HUB.
+- **C1 adds the daily update's words** (log 95–97): picking a tag answers an item, with one Undo (four clicks today); the import stops saying "won't block you" before Review greys out Generate; identical duplicate rows aren't asked about; one continue button.
+- **C5 (HUB):** staff cards show staff instructions only (no "Rex service-day cook", "Added via chain editor"); one row of site names instead of two; the drift banner says "The board is a day behind DOOR's menu. Ask the supervisor to publish from EXPO." and drops "Click to retry" and "matches the shared plan" from that state (log 105, 106, 110).
 - **C4:** the lean is one status shape across the apps ("saved here" → "in the kitchen" / "not sent"), with each app's own verb unchanged to avoid relearning. Jason can rule otherwise.
 - **C3 adds the Butter Chicken text.** "74°C (165°F)", about 40 times, and "Curry Ppice Mix" are in staff-saved Library records (`library_shared.json` on the shared-library branch), not the seed, so a data edition can't fix them. Two fixes:
   - a Library save from a connected device;
@@ -272,8 +329,11 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 
 ## 6. Order, delivery and coordination
 
-**Order.** A1 → A2 → B8a → A6 → A5 → A3a → A4 → A3b → A7 (HUB, EXPO, DOOR) → A8 → A9.
-- A1 and A2 are small and close the live harm first.
+**Order.** A0 → A1 → A2 → A10 → B8a → A6 → A5 → A3a → A4 → A3b → A7 (HUB, EXPO, DOOR) → A8 → A9.
+- A0 is first: it is live harm on the daily path staff use most, independent of the menu editor.
+- A10 follows A2: both touch Save, and A10 is the last live-harm slice before the data work.
+- B9a–c and C5 are HUB-only and can run beside phase A. A7's HUB half goes first in its own order.
+- A1 and A2 are small and close the menu editor's live harm.
 - B8a must land before any DOOR data slice.
 - A3b needs A4. A7 lands reader first.
 - B1–B4 can follow A2 in DOOR. B5, B6 and B8b–d are EXPO-only and can run beside phase A.
@@ -282,7 +342,7 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 
 **Delivery.**
 - One PR per slice, its gate red on `main` first, frozen fixtures, the full suite run locally and its count in the PR.
-- A1–A5, A3b and A7 get an independent review: they are safety or menu data.
+- A0–A5, A3b, A7 and A10 get an independent review: they are safety, resident or menu data.
 - A4 and A5's data are published from DOOR's own editor and publisher, each with a receipt, then EXPO republished.
 
 **Coordination.** A CODEX "Guides" session merged #424 and is landing its leg-texture and Massaman data edition (seed, feeds, seal, the approval block in `index.html`). It confirmed on 2026-11-28 that B7b–d and C3 don't overlap its work, and that the only collision risk is the seal and approvals. No slice here is a CODEX data edition. DOOR, EXPO and HUB had no other session open on 2026-11-28; check again before each slice.
@@ -302,6 +362,11 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 2. **Does retiring the main-carries-the-meal rule re-open the sweep's problem?** Yes, unless the sweep retires in the same PR; it does (A3a).
 3. **A halal dish with no CODEX recipe:** start with its allergens said in DOOR, and the CODEX request listed in the receipt (A5).
 4. **Is "Undo my last save" safe after another computer saves?** Yes, with ↩ Undo Last's existing refusal when the meal has changed since (B3).
+
+## 8b. Open questions for Jason (from the deep dives)
+
+5. **Offline start.** No app opens on a computer that is offline; only a tab already open survives (log 109). Do kitchen computers need to start DOOR, EXPO, HUB or CODEX offline? That needs a service worker, a cached copy per app. Lean: not now. Each app already works offline once open, and HUB, the one most likely opened on a phone in a kitchen with poor signal, keeps its last board. Revisit if a site reports it.
+6. **Spicy as a meal-level mark.** 13 of the 181 held ticks are Spicy, which the kitchen decides per meal ("we make the curry mild on Wednesdays"), not per dish. Lean: Spicy joins Carb-swap and Halal-certified meat as a meal-level mark in A3a, so A4 doesn't ask about it.
 
 ## 9. Independent review fold (2026-11-28, verdict FIX FIRST)
 
@@ -351,3 +416,7 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 - **A6:** strips bracketed recipe notes, and checks EXPO's ID routing before removing the warning.
 - **B3:** reuses the `afterSig` refusal.
 - **`MEAL_DATA`:** the line number is corrected to l.16289.
+
+## 10. Deep-dive amendment review fold
+
+Pending.
