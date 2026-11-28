@@ -59,7 +59,7 @@ Line numbers are DOOR `index.html` at `main` `1985fdb` (v31-standard.142) unless
 So Pork never reads as the old dish's, and Save asks nothing.
 
 **Change.** Narrowed to the meat marks (`DOOR_MEAT_MARKS`: Pork, Beef, Chicken, Turkey, Processed Meat, Carb-swap), in both the box and the grid. When the main's words change to a typed dish:
-- The box drops the old dish's meat marks; it keeps what its own words name (`doorApplyTextDetectedFlags`).
+- The box drops the old dish's meat marks; it keeps what its own words name (the editor's slot reader, `doorEditorDetectMeat`).
 - The grid's matching boxes are cleared.
 - The existing question lists them, off by default (`doorTicksQuestion`, W3a).
 
@@ -85,8 +85,8 @@ Red on `main`.
 **Gate (frozen fixtures).**
 - **Wk2 WED lunch** (Oven Fried Chicken replaced by Butter Chicken): Brassicas is offered to Steamed Broccoli (typed) and never offered off.
 - **Wk3 MON lunch** (linking Suya Chicken Skewers):
-  - Dairy is attributed to Creamy Coleslaw (typed, "creamy"), with Move as the default.
-  - Brassicas is attributed to the coleslaw ("slaw").
+  - Dairy moves to Creamy Coleslaw with no Take-off option, because the coleslaw's own words ("creamy") name it. Move-as-default applies only when the owner is found by its ticks or recipe.
+  - Brassicas moves to the coleslaw the same way ("slaw").
   - Egg has no owner DOOR can read, so it defaults to Keep.
 
 Red on `main`.
@@ -149,6 +149,7 @@ Red on `main`. Republish EXPO after the data part.
   - label repair (l.23304);
   - the workbook import (l.18097).
 - **The main stops holding the whole meal's ticks** (the v31-standard.29 rule).
+- **The `plate` box's reach.** It counts for the regular plate (`buildUnionFlags` counts it). It is not a side the vegan and halal plates get (`DOOR_LINE_SIDE_IDS`), so a non-empty plate box keeps the vegan and halal plates "not answered" for A3b; their floor stays. `doorSaveAskSnapshot`, `doorTypedDishUnanswered` / `doorMealsTypedUnanswered` and the stale-slots guard ignore it (a box with no words is not a typed dish).
 - **`sweepAltFlagPollution` (l.15989) retires in this same PR.** It has already run once on every existing computer. A fresh one would otherwise strip any tick that a vegan or halal box holds and no main box holds, including ticks in the new "plate" box.
 - **`doorAllergenRemovals` stays as the backstop.** It compares the stored ticks with what Save would write, so a dish relinked to a recipe whose label isn't checked can't quietly drop one.
 
@@ -200,16 +201,17 @@ Within F1: DOOR warns and offers a date; how and where a dish is cooked stays EX
 **EXPO (second).**
 - Publish holds a dated meal whose cook, prep or bag day has passed. Its send and reheat cards are replaced by one "Needs a plan" card carrying `needsPlanReason`.
 - The Publish dialog and Needs say why. The existing Needs row (EXPO l.51556, "its cook day has passed — cook it fresh or move it") keeps the fresh-cook choice, because that is EXPO's to decide.
-- **A structured lead field:** EXPO's payload names, for each dated meal slot it planned, the cook date of its chain. Then no one parses "(5d)", which only 67 of 201 COOK cards carry.
+- **A lead time per recipe:** EXPO's payload carries, keyed by `recipeId`, the days from the first step of each recipe's rotation chain (prep or cook) to its service. Butter Chicken's is 5 (Wk4 FRI prep → Wk1 WED dinner). A per-meal cook date wouldn't do: DOOR checks before saving, when EXPO has never planned the new dated meal. No one parses "(5d)", which only 67 of 201 COOK cards carry.
 - Registered in `schemas/HUB_SCHEDULE_SCHEMA.md`, with DOOR as a new reader, and in EXPO's producer gate.
 
-**DOOR (last).** At "Just on <date>", DOOR reads `hub_schedule.json` (same origin) and finds the slot's dishes by `recipeId` only, through `serviceRefs`/`recipeRef`. A wrong match is worse than none: with no exact match, the panel says "EXPO plans it; if it is cooked ahead it may be too late". If the cook date has passed, it offers:
+**DOOR (last).** At "Just on <date>", DOOR reads `hub_schedule.json` (same origin) and looks up each dish's lead time by its slot's `recipeId` only. It checks the chosen date minus that lead against today. A wrong match is worse than none: a dish with no `recipeId`, or one EXPO has no lead for, gets "EXPO plans it; if it is cooked ahead it may be too late". If the first step's day has passed, it offers:
 - the next turn (with its date);
 - **Save anyway** ("EXPO will hold it until it is planned").
 
 The panel names the board's date.
 
 **Gate (frozen fixtures).** The walkthrough case: Butter Chicken "Just on" Wed Dec 2, saved Sat Nov 28.
+- EXPO's payload carries Butter Chicken's lead (5 days) by `recipeId`.
 - DOOR offers the two choices.
 - EXPO's payload has no send or reheat for it, and has a "Needs a plan" card with a reason.
 - HUB shows the reason.
@@ -296,7 +298,7 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 
 ## 8. Questions (answered by the review, 2026-11-28)
 
-1. **Where DOOR reads lead time:** from EXPO's board, by recipe ID, through a structured field EXPO publishes; never by parsing "(5d)" (A7).
+1. **Where DOOR reads lead time:** from EXPO's board: a lead time per recipe, keyed by `recipeId`, which EXPO publishes; never by parsing "(5d)" (A7).
 2. **Does retiring the main-carries-the-meal rule re-open the sweep's problem?** Yes, unless the sweep retires in the same PR; it does (A3a).
 3. **A halal dish with no CODEX recipe:** start with its allergens said in DOOR, and the CODEX request listed in the receipt (A5).
 4. **Is "Undo my last save" safe after another computer saves?** Yes, with ↩ Undo Last's existing refusal when the meal has changed since (B3).
@@ -339,6 +341,8 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
   - #70 to C2;
   - #23 named in A1.
 - **Slices split:** B7 and B8 split; B7a points to the new-week path plan's slice 4.
+
+**Re-check (2026-11-28), folded.** A7's lead is per recipe (by `recipeId`), not per planned meal; A3a's `plate` box reach is stated; A2's Wk3 MON gate follows its own rule (words name it, so no Take-off); A1 names `doorEditorDetectMeat`.
 
 **P3, folded.**
 - **Rulings index:** D1, D3 and D4 are marked as refined.
