@@ -26,7 +26,7 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 | A7 | Lead time at the source: HUB shows EXPO's reason, EXPO holds dated food whose cook day passed, DOOR warns at "Just on" | HUB, EXPO, DOOR (merge in that order) | Not started |
 | A8 | Special meal folds into "Just on <date>" | DOOR | Not started |
 | A9 | Food EXPO adds for a meal says it isn't on DOOR's menu | EXPO | Not started |
-| **A10** | **Two computers saving one meal: the second save shows what the first changed, never silently drops it (live P1)** | DOOR | Not started (after A2) |
+| **A10** | **Two computers saving one meal: the second save shows what the first changed, never silently drops it (live P1)** | DOOR | Done (DOOR #298, `v31-standard.146`, 2026-11-28): different meals or boxes keep both; the same box keeps the kitchen copy and holds this computer's change until someone chooses (Menu page banner). Independent review FIX FIRST, folded |
 | B9a–c | HUB: Today button and open on today; recipe links that resolve to the dish; the driver sheet on a phone in plain van words | HUB | Not started |
 | B1–B8 | Status, landing and hand-off friction (P2), split per repo and feature | DOOR, EXPO, CODEX | Not started |
 | C1–C5 | Words and polish (P3), one PR per app (C5 HUB) | all | Not started |
