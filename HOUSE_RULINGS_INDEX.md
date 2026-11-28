@@ -46,6 +46,19 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 | DOOR readable themes | 2026-11-13 | DOOR follows K14 / K15 and call 12: every text piece reads at WCAG AA in both themes, and a dark-mode print is the paper sheet. | [D `CLAUDE.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/CLAUDE.md) (Recent, `v31-standard.72`) |
 | DOOR redesign D3 | 2026-11-19 | Edit Menu's Save stops only for halal meat that changed, an allergen coming off (kept by default) and a new anaphylactic conflict (red); everything else is a line in What changes. | [D `docs/DOOR_MENU_EDIT_REDESIGN_PLAN_2026-11-19.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/docs/DOOR_MENU_EDIT_REDESIGN_PLAN_2026-11-19.md) §5 |
 
+## HOUSE walkthrough fixes (2026-11-28, all on the leans)
+
+Owner of all 6: [H `docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md`](docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md) §1 (Jason: "Follow leans on all 6 calls").
+
+| Call | One line |
+| --- | --- |
+| W1 | Every dish owns its allergens; the meal's line is worked out from its dishes; carried ticks move through a one-time review. |
+| W2 | The halal plate is a dish like the others; a main change always asks about the vegan and halal dishes (refines DOOR D3). |
+| W3 | A picked recipe that shares no word with the box replaces the menu words; the same dish keeps your words (refines DOOR D4). |
+| W4 | Lead time is checked where the change is made: DOOR warns at "Just on" with choices; EXPO's Publish holds dated food whose cook day passed. |
+| W5 | DOOR's Special meal retires into "Just on <date>" (refines DOOR D1). |
+| W6 | Food EXPO adds for a meal warns that it isn't on DOOR's menu and links there; it does not block. |
+
 ## New week path (2026-11-13, all on the leans)
 
 Owner of all 9: [H `docs/HOUSE_NEW_WEEK_PATH_PLAN_2026-11-13.md`](docs/HOUSE_NEW_WEEK_PATH_PLAN_2026-11-13.md) §7 (Jason: "Yes, on the leans").
