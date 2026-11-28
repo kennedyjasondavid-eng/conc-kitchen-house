@@ -60,17 +60,19 @@ Line numbers are DOOR `index.html` at `main` `1985fdb` (v31-standard.142) unless
 ### A0. Needs Review answers reach the resident (live P1; log 91–94)
 **What happened.** An import of a meal list with two new rows: room 3725 "Halal, Peanut allergy - ANAPHYLACTIC (epipen)" (an intake) and room 3106 "No Spicy, Diabetic" (an update). DOOR read neither allergy, asked in Needs Review, and the supervisor answered No Peanuts and No Spicy. After Generate, 3725 was Halal only and 3106 lost No Spicy. The recent log says "classified as No Peanuts". The peanut stew sheet seats 3725 as a standard meal with no note.
 
-**Cause.**
-- `nrDoneReview` writes the answer to `REGISTRY_MAP[room]` and returns when there is no record (`if (!r) return;`). An intake has no record until Generate, so its answer is dropped.
-- For an update, Generate then applies the import's queued change (`applyQueueToRegistry`) over the answered record, with the tags the import read, so the answer is overwritten.
+**Cause.** The bug is on the import path only. Enter Changes and the Intake Portal build their own changes and raise no Needs Review items.
+- `nrDoneReview` writes the answer to `REGISTRY_MAP[room]`, and returns when there is no record (`if (!r) return;`, l.7431). An intake has no record until Generate, so its answer is dropped.
+- For an update, Generate applies the import's queued change over the answered record (`applyQueueToRegistry` → `doorRegistryQueueTransition`, l.8086–8106, which replaces `r.tags` from `c.tags`). The answer is overwritten.
 - The import's own warning, "Possible anaphylactic — confirm with H&W", disappears once the item is answered, and nothing offers the anaphylactic list. The changes table says "Auto".
 
 **Change.**
-- An answer is written onto the queued change for that room (its tags and `_resolved_text`), and onto the record too when one exists. Generate applies the answered tags. One writer: `doorApplyDocTags` as today, fed from the answered change.
-- An intake or update whose text says anaphylactic, EpiPen or "severe" keeps a red line until it is settled. Needs a look asks "Put room 3725 on the anaphylactic list, for peanuts?" before Generate, with **Put it on the list** (the default) and **Not anaphylactic**. The answer travels on the change, as the discharge question's does (`anaphCleared`).
+- **When a change is queued for the room, the answer is written only to that change, never to `REGISTRY_MAP`.** For an intake into an occupied room, that record is the old resident's. The change's `c.tags` get the answered tags, and its `c.route` is worked out again with `routeResident` (the section is set from `c.route || 'Regular'`, l.8056 and l.8098). A note answer goes on `c.serviceNote`, which the intake reads (l.8073). The writer that applies it is `doorRegistryQueueTransition`, unchanged.
+- With no queued change, the answer goes to the record, as today.
+- `nrUndoReview` reverses what was written, on the change or on the record.
+- An intake or update whose text says anaphylactic, EpiPen or "severe" keeps a red line in Needs a look until it is settled. Generate asks once, beside `doorAskDischargedAnaphRooms` and `doorAskAnaphRoomsNamingNoAllergen` (l.9428–9431): "Put room 3725 on the anaphylactic list, for peanuts?" Choices: **Put it on the list** (the default) or **Not anaphylactic**. The answer sets `c.isAnaph` and its tags, which the intake and update paths already read (l.8080, l.8103).
 - The parser reads "<food> allergy", "allergic to <food>" and "anaphylactic to <food>" for every allergen family DOOR reads (peanut, tree nut kinds, sesame, fish, shellfish and the rest), and "EpiPen", "anaphylactic" and "severe" as signals, never as foods (the "epipen / No epipen" question goes).
 
-**Receipt (no resident names).** The recent log is searched for "classified as" entries since Sep 11 whose room's current tags lack the answered tag. Any found are listed by room for Jason to re-enter by hand, as #135 did for 613a/b, 1207 and 1215b.
+**Receipt.** A search finds each answer since Sep 11 whose room's current tags lack the answered tag. Two sources are needed because `RECENT_LOG` is pruned: its "classified as" entries, and `learned_nr.json` `_tags` (kept since 2026-10-19). Any rooms found go to Jason privately, for re-entry by hand (as four rooms were in October). The public PR gives only the count.
 
 **Gate.** Frozen meal list, invented rooms. The intake and update cases above keep their answers through Generate (red on `main`); the anaphylactic intake asks once and lands on the list; the parser reads the new phrases; a row read in full still applies with no question. Independent review required.
 
@@ -208,7 +210,8 @@ It publishes through DOOR's own publisher, with no hand-edited file. The screen 
 - 54 meals have `_slots`; 2 have none (Wk3 SUN lunch, Wk3 MON lunch). 45 of the 54 hold 181 ticks in a box that doesn't name them, all in the main box.
 - **24** are already ticked on the box that names them: dropping them from the main changes nothing. Done by the slice, listed in the receipt, no question.
 - **35** have an owner DOOR can read (23 typed boxes, 12 linked): a suggested move, one tap each.
-- **122** have no readable owner: 107 in typed mains, 15 in linked mains. A typed main's other ticks are mostly its own allergens (DOOR can't read "Jerk Chicken" for Mustard). So they are asked **once per meal**, not per tick: "Are these Jerk Chicken's: Mustard, Soy, Spicy?", with **Yes, they're its** (marks the dish `declared`) and **Sort them one by one**. The 15 in linked mains are CODEX questions: each stays on the dish, named in the receipt as the CODEX record to check, until CODEX lists it or someone takes it off.
+- **122** have no readable owner: 107 in typed mains, 15 in linked mains. A typed main's other ticks are mostly its own allergens (DOOR can't read "Jerk Chicken" for Mustard). So they are asked **once per meal**, not per tick: "Are these Jerk Chicken's: Mustard, Soy, Spicy?", with **Yes, they're its** (the ticks stay on that dish) and **Sort them one by one**. That doesn't make the dish answered for A3b. A second question does: "Is that everything Jerk Chicken contains?" (**Yes, that's all** marks it `declared`; **Not sure** leaves it, and the floor stays.)
+- **The 15 in linked mains are a listed, temporary exception to §2** (a tick on a linked dish that its recipe doesn't list). Over-warning is the safe side, so they stay on the dish. Menu Config's list shows each one, with the CODEX record to check, until CODEX lists it or someone takes it off. A2 still never adds a new one.
 - **13** of the 181 are Spicy, which the kitchen decides per meal, not per dish. Lean (question 6, §8b): Spicy becomes a meal-level mark like Carb-swap.
 - **9** ticks sit only in the meal grid, held by no box (the grid writes them back, A1). Each needs a dish.
 
@@ -281,15 +284,24 @@ Red on `main` in each repo.
 ### A10. Two computers saving one meal (live P1; log 107)
 **What happened.** Ana and Ben each had DOOR open. Ana replaced Rice with Corn on the Cob on Wk1 SAT dinner and saved; it reached the kitchen. Ben, whose view was older, changed the main and saved. The kitchen copy read "Beef Tacos, Rice, Sauteed Cabbage": Ana's change was gone, Ben was told "Saved", and no one was warned.
 
-**Cause.** Menu days merge newest-edit-wins per day (`dayEditedAt`, 2026-09). That is right for edits to different days, and silently wrong for two edits to the same meal.
+**Cause.** Menu edits merge newest-edit-wins **per day** (`doorMergeMenuOverlayWithCloud` l.11979–12026, keyed `week|DAY`, stamp `dayEditedAt`). That is right for edits to different days, and silently wrong for two edits to the same day. Ana's lunch would be lost to Ben's dinner too. About ten writers save through `saveMenuBaseOverlay`, among them:
+- Rex's import (l.20895);
+- Make Permanent and put-back (about l.17498);
+- the label repair (l.23307);
+- answers-only (l.23541).
 
-**Change.**
-- The meal view remembers the kitchen copy's stamp for its day when it opens.
-- Save reads the kitchen's overlay first (as the publish pre-merge does). If that day changed since the meal opened, from another computer, Save stops and shows "Ana changed this meal at 10:42", with both versions box by box.
-- Choices: **Keep both** (the default when they changed different boxes: each box takes the side that changed it), **Use mine**, **Use theirs**. When both changed the same box, there is no default.
-- An offline Save that sends later re-checks at send time and shows the same question when the meal next opens, instead of sending over a newer meal.
+Several syncs also run the merge (l.9227, 12776, 13471, 26733). So a check in the meal view's Save alone would leave the rest open.
 
-**Gate.** The two-computer harness (`tests/helpers/door_two_computers.mjs`): the Ana/Ben case keeps both changes (red on `main`); the same box asks; different days merge as today with no question. Independent review required.
+**Change (in the merge, so every writer is covered).**
+- **Recording the starting point.** When a day is first edited on a computer, the local overlay's `_meta` records the kitchen stamp it started from (its base).
+- **Spotting a conflict.** At any merge, a day is in conflict when both the kitchen copy and the local copy are newer than that base. A conflicted day is neither adopted nor sent: the outbox holds it, and the delivery strip says "Wk1 SAT has changes from two computers".
+- **Asking.** The meal view, or a question on Menu Config for the other writers, shows "Ana changed Wk1 SAT at 10:42" with both versions, meal by meal and box by box.
+  - **Keep both** is the default when they changed different meals or boxes: each takes the side that changed it.
+  - **Use mine** and **Use theirs** are the other choices.
+  - When both changed the same box, there is no default.
+- **Offline.** A Save made offline meets the same check when it sends.
+
+**Gate.** The two-computer harness (`tests/helpers/door_two_computers.mjs`): the Ana/Ben case keeps both changes (red on `main`); a lunch and a dinner on the same day keep both; the same box asks; a Rex import and a meal-view save on one day are caught; different days merge as today with no question. Independent review required.
 
 ## 4. Phase B: status, landing and hand-offs (P2)
 
@@ -308,9 +320,8 @@ Red on `main` in each repo.
 | B8b | EXPO | The menu pill says when DOOR has changes not taken. | 65 |
 | B8c | EXPO | A Needs row names the cause when a dish's words and recipe disagree. | 55 |
 | B8d | EXPO | New-dish setup asks what the halal and vegan plates get. A meat mark the dish name contradicts is flagged. | 67, 71 |
-
 | B9a | HUB | The Today button works (its action is attached when the board arrives, not only at page load), and HUB opens on today and the days after, with the home site's work first. | 98, 99 |
-| B9b | HUB | A Recipe button shows only when the link resolves to that dish. The built-in SharePoint map is retired for any dish CODEX has (Vegan Tender opened a chicken recipe; Vindaloo files a kitchen phone can't open). A name with no match shows no button, never a "could not be matched" page. Links carry `&portions=N` from DOOR's routing `_components`, as designed. | 100–102 |
+| B9b | HUB | A Recipe button shows only when the link resolves to that dish. The built-in SharePoint map is retired for any dish CODEX has (Vegan Tender opened a chicken recipe; Vindaloo files a kitchen phone can't open). A name with no match shows no button, never a "could not be matched" page (today the fuzzy `&match=exact` path lands there). Portions stay off links: F3a holds links unscaled until F4/F3b certify the portion basis (`rcpUrlWithFallback`; `conc-kitchen-hub/docs/F3A_FROZEN_GATE_HANDOFF_2026-11-06.md`). Log 102 waits on F3b. | 100, 101 |
 | B9c | HUB | A phone gets the driver sheet (today it is desktop-only). The van line reads "1 hot, 5 cold, about 7 bins", one unit per item type, each send says which meal it is for, and items can be ticked as loaded on that device. Desktop gets one Print menu instead of seven entries with two repeats. | 103, 104 |
 
 (B8a sits in phase A, before A4.)
@@ -319,7 +330,7 @@ Red on `main` in each repo.
 
 One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across apps, C5 HUB.
 - **C1 adds the daily update's words** (log 95–97): picking a tag answers an item, with one Undo (four clicks today); the import stops saying "won't block you" before Review greys out Generate; identical duplicate rows aren't asked about; one continue button.
-- **C5 (HUB):** staff cards show staff instructions only (no "Rex service-day cook", "Added via chain editor"); one row of site names instead of two; the drift banner says "The board is a day behind DOOR's menu. Ask the supervisor to publish from EXPO." and drops "Click to retry" and "matches the shared plan" from that state (log 105, 106, 110).
+- **C5 (HUB):** staff cards show staff instructions only (no "Rex service-day cook", "Added via chain editor"); one row of site names instead of two, with each Recipe button inside its card; the drift banner says "The board is behind DOOR's menu. Ask the supervisor to publish from EXPO." and drops "Click to retry" and "matches the shared plan" from that state (log 105, 106, 110).
 - **C4:** the lean is one status shape across the apps ("saved here" → "in the kitchen" / "not sent"), with each app's own verb unchanged to avoid relearning. Jason can rule otherwise.
 - **C3 adds the Butter Chicken text.** "74°C (165°F)", about 40 times, and "Curry Ppice Mix" are in staff-saved Library records (`library_shared.json` on the shared-library branch), not the seed, so a data edition can't fix them. Two fixes:
   - a Library save from a connected device;
@@ -366,7 +377,7 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 ## 8b. Open questions for Jason (from the deep dives)
 
 5. **Offline start.** No app opens on a computer that is offline; only a tab already open survives (log 109). Do kitchen computers need to start DOOR, EXPO, HUB or CODEX offline? That needs a service worker, a cached copy per app. Lean: not now. Each app already works offline once open, and HUB, the one most likely opened on a phone in a kitchen with poor signal, keeps its last board. Revisit if a site reports it.
-6. **Spicy as a meal-level mark.** 13 of the 181 held ticks are Spicy, which the kitchen decides per meal ("we make the curry mild on Wednesdays"), not per dish. Lean: Spicy joins Carb-swap and Halal-certified meat as a meal-level mark in A3a, so A4 doesn't ask about it.
+6. **Spicy as a meal-level mark.** 13 of the 181 held ticks are Spicy, which the kitchen decides per meal ("we make the curry mild on Wednesdays"), not per dish. Lean: Spicy joins Carb-swap and Halal-certified meat as a meal-level mark in A3a, so A4 doesn't ask about it. If ruled so, W1 and its `HOUSE_RULINGS_INDEX.md` line change in the same PR.
 
 ## 9. Independent review fold (2026-11-28, verdict FIX FIRST)
 
@@ -417,6 +428,34 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 - **B3:** reuses the `afterSig` refusal.
 - **`MEAL_DATA`:** the line number is corrected to l.16289.
 
-## 10. Deep-dive amendment review fold
+## 10. Deep-dive amendment review fold (2026-11-28, verdict FIX FIRST)
 
-Pending.
+**P2, folded.**
+- **B9b:** portions on links conflict with F3a, which keeps links unscaled until F4/F3b. Dropped from B9b; log 102 points to F3b.
+- **A0:**
+  - The writer is `doorRegistryQueueTransition`, not `doorApplyDocTags`.
+  - An answer goes only to the queued change when there is one, never to the record (which may be the old resident's).
+  - `c.route` is worked out again, and a note answer goes on `c.serviceNote`.
+  - Undo reverses it.
+  - The anaphylactic answer sets `c.isAnaph`, asked in `generateFiles` beside the existing questions (not `anaphCleared`, which is the take-off answer).
+  - The bug is import-only.
+  - The receipt also reads `learned_nr.json`, and lists rooms privately.
+- **A10:**
+  - The merge is per day, not per meal.
+  - The guard moves into the merge (a per-day base stamp, conflicted days held in the outbox), so all about ten writers and the syncs are covered.
+- **A4:**
+  - "Yes, they're its" no longer marks `declared`; a separate "Is that everything?" does.
+  - The 15 linked-main ticks are a listed, temporary exception to §2.
+
+**P3, folded.**
+- The broken B9 table.
+- Spicy as meal-level would change W1 (noted in §8b).
+- C5 says "behind", not "a day behind", and gains buttons inside cards.
+- Log 109 points to §8b Q5.
+- Real rooms replaced with "four rooms".
+
+**Checked and fine:**
+- the log row numbers;
+- the §0 table, the §6 order and the review list;
+- the ledger line;
+- the census sums (24 + 35 + 122 = 181).
