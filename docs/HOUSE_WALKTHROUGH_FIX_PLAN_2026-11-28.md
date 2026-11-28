@@ -17,8 +17,8 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 | **A0** | **Needs Review answers reach the resident; an anaphylactic intake is offered the anaphylactic list; "<food> allergy" read (live P1)** | DOOR | Done: DOOR #295 (`v31-standard.143`), review folded; no real resident lost an answer |
 | A1 | A typed replacement drops the old dish's meat marks (box and meal grid) | DOOR | Done: DOOR #296 (`v31-standard.144`); review folded: main box only, another dish only, the four meats only (Processed Meat and Carb-swap stay) |
 | A2 | The allergen-removal question names a likely owner; Move only onto a typed dish | DOOR | Done: DOOR #297 (`v31-standard.145`); review folded: an owner read only from its words has a way out (`notIn`), brassicas and added dish words own outright |
-| B8a | EXPO's DOOR-menu review drops editor-only rows (before A4) | EXPO | Not started |
-| A6 | A different dish replaces the menu words | DOOR | Not started |
+| B8a | EXPO's DOOR-menu review drops editor-only rows (before A4) | EXPO | Done (EXPO #695, v9.49.168, 2026-11-28): a slot DOOR only re-saved, agreeing with the text and changing no mark, is not listed; Accept still takes it |
+| A6 | A different dish replaces the menu words | DOOR | Done (DOOR #299, `v31-standard.147`, 2026-11-28): a recipe sharing no word with the box replaces its words, with Keep the old words; bracketed notes stay off the menu; the routing warning is an offer. No live data moved (the six mismatched slots are the same dish in other words) |
 | A5 | The halal plate is a dish: read-in, the five text-only pork meals, vegan and halal CONTAINS always printed, a main change asks about vegan and halal | DOOR | Not started |
 | A3a | Every dish owns its allergens; the meal line is worked out; the alt-flag sweep retires | DOOR | Not started |
 | A4 | The one-time sort of allergens held by a dish that doesn't name them (menu data, published from DOOR) | DOOR | Not started (after A3a) |
