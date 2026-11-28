@@ -15,7 +15,7 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 | H0 | This plan, the frozen friction log, rulings index lines, ledger pointer | HOUSE | Merged (#129) |
 | H0b | Deep-dive amendment: log 91–110, A0, A10, B9a–c, C5, A4 from the census, A7 coverage | HOUSE | Merged (#130) |
 | **A0** | **Needs Review answers reach the resident; an anaphylactic intake is offered the anaphylactic list; "<food> allergy" read (live P1)** | DOOR | Done: DOOR #295 (`v31-standard.143`), review folded; no real resident lost an answer |
-| A1 | A typed replacement drops the old dish's meat marks (box and meal grid) | DOOR | Not started |
+| A1 | A typed replacement drops the old dish's meat marks (box and meal grid) | DOOR | Done: DOOR #296 (`v31-standard.144`); review folded: main box only, another dish only, the four meats only (Processed Meat and Carb-swap stay) |
 | A2 | The allergen-removal question names a likely owner; Move only onto a typed dish | DOOR | Not started |
 | B8a | EXPO's DOOR-menu review drops editor-only rows (before A4) | EXPO | Not started |
 | A6 | A different dish replaces the menu words | DOOR | Not started |
