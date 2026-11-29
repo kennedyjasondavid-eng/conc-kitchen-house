@@ -486,5 +486,39 @@ Each slice re-runs Rex's Wk2 sheet (to be added beside the Week 1 and Week 4 she
 against DOOR's Wk2 as it stood before the Nov 29 import, and checks every published file is unchanged except what the
 answers write. No menu data changes in these slices: Wk2 is already right in the kitchen.
 
-Open for Jason (leans): none yet; the review may raise some.
+Open for Jason (leans, followed unless he rules otherwise): breakfast gets no "This week only" until DOOR's dated readers
+(the plating sheet, EXPO's swap reader) read breakfast; the halal and no-pork lines move with their main but never default to Clear.
 
+### 11.1 Independent review fold (2026-11-29, verdict SHIP WITH FIXES)
+
+These override the table above where they differ.
+- **D1 moves the whole dish, not a field list** (P1). `DOOR_KITCHEN_ALT_FIELDS` leaves out `gfAlt`, `softAlt`, `_altMeals` and
+  `_altMealsNone`, and `gfAlt` is the plate Wk2 moved by hand. A moved meal is carried with `DOOR_DISH_PART_EMPTY` /
+  `doorMealCopy`, as the `.50` whole-meal swap already does.
+- **D1's meat-word default skips the halal and no-pork lines** (P1). A pork main's halal line always names another meat, so
+  "names a meat the new main doesn't" would clear every one. The rule reads only the kitchen plates, and no plate defaults to
+  Clear when the meal also moved as part of a group.
+- **No breakfast "This week only"** (P1, D1 and D5). Breakfast dated changes print nowhere today (`.114`, A8). D5 drops that
+  item; the import says breakfast changes are every cycle, in one line.
+- **D1 finds groups, not pairs** (P2). The Wk2 breakfasts rotated across three days. A group is a cycle of moves within one
+  period of the week (breakfast to breakfast, lunch to lunch), each move unique; a dish that repeats in the week is never a
+  move. Breakfast is included (today's pair code leaves it out).
+- **One answer for a group** (P2). The group is answered and remembered as one (`concRexWeekAnswers` keyed by the group);
+  an older remembered answer on one member never splits it, it asks again.
+- **After Clear, each plate names its fallback** (P2), on screen and on the Menu page, in the plating sheet's own words:
+  gluten-free goes to the house plate, diabetic to regular, anaphylactic stays NOT READY until named.
+- **D2 never defaults a meal to Keep DOOR's** (P2). Answers are per meal, so a meal holding a real change must not start on
+  Keep. Instead wording-only pieces count as the same dish (`same`), so a meal with only wording differences raises no
+  question at all.
+- **D2: two different cooking words are two dishes** (P2). "sauteed" is in `REX_MODIFIERS`, so today Sauteed Cabbage is the same
+  as Braised Cabbage; when both names carry a cooking word and the words differ, they are different dishes.
+- **D3 splits only between whole dishes** (P2). " and " / " & " splits only when both sides already stand as dishes (a recipe,
+  a dish on DOOR's menu, or a piece DOOR already reads), never off a one-word adjective: "Sweet and Sour Pork", "Salt and
+  Pepper Tofu", "Rice and Peas", "Peas & Carrots" stay one. DOOR's own words are re-read the same way, so the gate checks every
+  published meal keeps its recipe links.
+- **D4 reads Rex's vegan words, not only recipes** (P2). `doorLineRefusal` needs a recipe; plain "milk" has none. Refuse by
+  words only for dairy milk, egg, fish and shellfish words, never "oat milk", "soy milk", "coconut milk" or "vegan cheese";
+  where DOOR has no vegan version to keep, ask rather than keep nothing.
+- **Gates before the Wk2 file arrives** (P3): a frozen made-up fixture in Rex's Wk2 shape, against DOOR's Wk2 menu taken from
+  git as it stood before the Nov 29 import (`menu_current.json` at the parent of DOOR's 21:01Z publish); Rex's real file is
+  added later as a receipt.
