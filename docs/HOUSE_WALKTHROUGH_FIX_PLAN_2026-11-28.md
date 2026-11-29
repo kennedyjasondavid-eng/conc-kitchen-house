@@ -19,8 +19,8 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 | A2 | The allergen-removal question names a likely owner; Move only onto a typed dish | DOOR | Done: DOOR #297 (`v31-standard.145`); review folded: an owner read only from its words has a way out (`notIn`), brassicas and added dish words own outright |
 | B8a | EXPO's DOOR-menu review drops editor-only rows (before A4) | EXPO | Done (EXPO #695, v9.49.168, 2026-11-28): a slot DOOR only re-saved, agreeing with the text and changing no mark, is not listed; Accept still takes it |
 | A6 | A different dish replaces the menu words | DOOR | Done (DOOR #299, `v31-standard.147`, 2026-11-28): a recipe sharing no word with the box replaces its words, with Keep the old words; bracketed notes stay off the menu; the routing warning is an offer. No live data moved (the six mismatched slots are the same dish in other words) |
-| A5 | The halal plate is a dish: read-in, the five text-only pork meals, vegan and halal CONTAINS always printed, a main change asks about vegan and halal | DOOR | Code done (DOOR #300, `v31-standard.148`, 2026-11-28): halal line read into its box, vegan and halal plates always print CONTAINS or a red not-recorded line, no invented halal dish, Save asks about the other plates; breakfast unchanged. Data part (the five text-only halal dishes) waits on Jason's call on their allergens |
-| A3a | Every dish owns its allergens; the meal line is worked out; the alt-flag sweep retires | DOOR | Not started |
+| A5 | The halal plate is a dish: read-in, the five text-only pork meals, vegan and halal CONTAINS always printed, a main change asks about vegan and halal | DOOR | Done 2026-11-29. Code: DOOR #300 (`v31-standard.148`). Data: DOOR #301 (publication 64, `v31-standard.149`): the five halal boxes hold their dish (three linked, two typed); Halal beef sausages keeps "label not checked" until its label is read. CODEX #431 split the adobo (Pork and Halal Chicken Adobo records). Republish EXPO once |
+| A3a | Every dish owns its allergens; the meal line is worked out; the alt-flag sweep retires | DOOR | Done 2026-11-29 (DOOR #302, `v31-standard.150`): the plate box replaces the meal grid, Spicy a meal mark, the sweep retired; independent review folded |
 | A4 | The one-time sort of allergens held by a dish that doesn't name them (menu data, published from DOOR) | DOOR | Not started (after A3a) |
 | A3b | The vegan and halal copied floor comes off a plate whose dishes are all answered | DOOR | Not started (after A4) |
 | A7 | Lead time at the source: HUB shows EXPO's reason, EXPO holds dated food whose cook day passed, DOOR warns at "Just on" | HUB, EXPO, DOOR (merge in that order) | Not started |
@@ -35,7 +35,7 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 
 | Call | Ruling | Refines |
 | --- | --- | --- |
-| W1 | **Every dish owns its allergens.** The meal's allergen line is worked out from its dishes; Carb-swap and Halal-certified meat stay meal-level marks. Allergens held by a dish that doesn't name them move to their owner through a one-time review by a supervisor. (The walkthrough's "about 30 minutes" estimate is withdrawn: the list is larger than first counted, §3 A4.) | No Second Home (INSIGHTS, 2026-08-31) applied to a plate |
+| W1 | **Every dish owns its allergens.** The meal's allergen line is worked out from its dishes; Carb-swap, Halal-certified meat and Spicy (Jason, 2026-11-29, question 6) stay meal-level marks. Allergens held by a dish that doesn't name them move to their owner through a one-time review by a supervisor. (The walkthrough's "about 30 minutes" estimate is withdrawn: the list is larger than first counted, §3 A4.) | No Second Home (INSIGHTS, 2026-08-31) applied to a plate |
 | W2 | **The halal plate is a dish like the others.** The five text-only halal lines become halal main boxes. A main change always asks about the vegan and halal dishes. | DOOR redesign D3: Save also stops when the main changes, to ask about the other plates |
 | W3 | **A different dish replaces the words.** When a picked recipe shares no real word with the box's words, the menu shows the recipe's name by default. When the two name the same dish, today's rule (keep your words) stands. | DOOR redesign D4 and W3c |
 | W4 | **Lead time is checked where the change is made.** DOOR warns at "Just on <date>" with choices. EXPO's Publish holds dated food whose cook day passed, and says why. | Within F1: DOOR warns and offers a date; how and where the dish is cooked stays EXPO's (§3 A7) |
@@ -159,7 +159,7 @@ Red on `main`. Republish EXPO after the data part.
   - the words DOOR reads (`doorApplyTextDetectedFlags`);
   - one box, "On the plate but no dish names it".
 
-  Carb-swap and Halal-certified meat stay meal-level marks.
+  Carb-swap, Halal-certified meat and Spicy (Jason, 2026-11-29, question 6) stay meal-level marks.
 - **The new box replaces the Meal allergens grid** (log 10). It is stored as an additive `_slots` entry (`plate`), counted with the main slots.
 - **The slice checks every reader before claiming "no shape change":**
   - EXPO's `_DATED_MEAL_DROPS` (about l.67400) and its menu review's skip lists (about l.57186, l.67496);
@@ -377,7 +377,7 @@ One PR per app, from the log's P3 rows: C1 DOOR, C2 EXPO, C3 CODEX, C4 across ap
 ## 8b. Open questions for Jason (from the deep dives)
 
 5. **Offline start.** No app opens on a computer that is offline; only a tab already open survives (log 109). Do kitchen computers need to start DOOR, EXPO, HUB or CODEX offline? That needs a service worker, a cached copy per app. Lean: not now. Each app already works offline once open, and HUB, the one most likely opened on a phone in a kitchen with poor signal, keeps its last board. Revisit if a site reports it.
-6. **Spicy as a meal-level mark.** 13 of the 181 held ticks are Spicy, which the kitchen decides per meal ("we make the curry mild on Wednesdays"), not per dish. Lean: Spicy joins Carb-swap and Halal-certified meat as a meal-level mark in A3a, so A4 doesn't ask about it. If ruled so, W1 and its `HOUSE_RULINGS_INDEX.md` line change in the same PR.
+6. **Spicy as a meal-level mark.** 13 of the 181 held ticks are Spicy, which the kitchen decides per meal ("we make the curry mild on Wednesdays"), not per dish. Lean: Spicy joins Carb-swap and Halal-certified meat as a meal-level mark in A3a, so A4 doesn't ask about it. If ruled so, W1 and its `HOUSE_RULINGS_INDEX.md` line change in the same PR. **Ruled (Jason, 2026-11-29): "Meal-level".** W1 and its index line say so. DOOR's editor already treats Spicy as a mark (`FLAG_DEFS` `mealLevel`, no dish pill), so A3a keeps it there and A4 leaves it out.
 
 ## 9. Independent review fold (2026-11-28, verdict FIX FIRST)
 

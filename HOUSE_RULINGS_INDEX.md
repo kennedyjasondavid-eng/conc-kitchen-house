@@ -52,7 +52,7 @@ Owner of all 6: [H `docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md`](docs/HOUSE_W
 
 | Call | One line |
 | --- | --- |
-| W1 | Every dish owns its allergens; the meal's line is worked out from its dishes; carried ticks move through a one-time review. |
+| W1 | Every dish owns its allergens; the meal's line is worked out from its dishes; carried ticks move through a one-time review. Carb-swap, Halal-certified meat and Spicy (2026-11-29) are meal marks. |
 | W2 | The halal plate is a dish like the others; a main change always asks about the vegan and halal dishes (refines DOOR D3). |
 | W3 | A picked recipe that shares no word with the box replaces the menu words; the same dish keeps your words (refines DOOR D4). |
 | W4 | Lead time is checked where the change is made: DOOR warns at "Just on" and offers the next turn; EXPO's Publish holds dated food whose cook day passed and keeps the fresh-cook choice (F1). |
