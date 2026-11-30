@@ -11,7 +11,7 @@ Jason, 2026-11-19: CODEX gave "storage is full" errors; "do the storage fix when
 | S1-D | DOOR: `DOOR_EXPENDABLE_KEYS` gains its re-fetchable caches; the dead reno menu cache goes | DOOR | Merged, DOOR #263 (2026-11-19) |
 | S1-E | EXPO: the same in `ensureStorageHeadroom`; carries the tests-only CI change | EXPO | Merged, EXPO #671 (2026-11-20, v9.49.158) |
 | S1-U | HUB: bare cache writes go through a quota-safe writer with the same rule | HUB | Merged, HUB #82 (2026-11-19) |
-| S2 | One kept copy per published file shared by every app; caches move to IndexedDB | all | Later |
+| S2 | One kept copy per published file shared by every app; caches move to IndexedDB | all | Planned 2026-11-30: `docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`, which owns its status |
 
 ## 1. What was measured
 
