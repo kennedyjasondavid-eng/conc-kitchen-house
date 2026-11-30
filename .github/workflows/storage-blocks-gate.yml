@@ -1,0 +1,56 @@
+# HOUSE shared storage blocks gate: K0 (kept copies in one shared IndexedDB store) and A1 (one storage reading and
+# alarm), the reference blocks each app copies byte for byte. Plan docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md
+# (ruled 2026-11-30). The pin gate is plain Node; the behaviour gates run the blocks in a real Chromium (Playwright),
+# where IndexedDB and localStorage are the browser's own. Test-only install: the blocks themselves use no npm.
+name: storage-blocks-gate
+
+on:
+  push:
+    branches: [main]
+    paths: ['blocks/**', 'tests/house_blocks_pin_gate.mjs', 'tests/house_kept_copies_gate.mjs', 'tests/house_storage_alarm_gate.mjs', 'tests/_house_blocks_browser.mjs', '.github/workflows/storage-blocks-gate.yml']
+  pull_request:
+    branches: [main]
+    paths: ['blocks/**', 'tests/house_blocks_pin_gate.mjs', 'tests/house_kept_copies_gate.mjs', 'tests/house_storage_alarm_gate.mjs', 'tests/_house_blocks_browser.mjs', '.github/workflows/storage-blocks-gate.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storage-blocks-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  gates:
+    # Keep this OS paired with the Playwright version below (the pair DOOR and EXPO use).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Block digests are the pinned ones
+        run: node tests/house_blocks_pin_gate.mjs
+      - name: Install Playwright (test only)
+        id: pw
+        run: |
+          npm i --no-save --package-lock=false playwright@1.56.1
+          echo "version=$(node -e 'console.log(require("playwright/package.json").version)')" >> "$GITHUB_OUTPUT"
+      - name: Restore Chromium cache
+        id: pwcache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - name: Install Chromium (download skipped on cache hit)
+        run: |
+          if [ "${{ steps.pwcache.outputs.cache-hit }}" = "true" ]; then
+            npx --no-install playwright install-deps chromium
+          else
+            npx --no-install playwright install --with-deps chromium
+          fi
+      - name: K0 kept copies in Chromium
+        run: timeout 300 node tests/house_kept_copies_gate.mjs
+      - name: A1 storage alarm in Chromium
+        run: timeout 300 node tests/house_storage_alarm_gate.mjs

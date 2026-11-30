@@ -27,6 +27,20 @@
 
 **Row 1, extended 2026-11-19 (HOUSE storage plan, `docs/HOUSE_STORAGE_PLAN_2026-11-19.md`):** a key that only holds a kept copy of a published file is expendable in every app's quota-safe writer: freed before the one retry, then re-read at the next fetch (row 2). Working data is never expendable, and each app frees only its own keys.
 
+### Proposed: row 12 (2026-11-30, shared storage plan K0)
+
+Not yet a registry row: it joins the table, with its machine anchors, in K1, when the first app (HUB) carries the
+block, so the verifier never checks an anchor that doesn't exist yet (`docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`
+§4.4). The reference block and its gates are in this repo now (`blocks/`, conc-kitchen-house K0/A1 PR).
+
+| # | Problem class | Hardened implementation | Where it lives | Who still lacks it |
+|---|---|---|---|---|
+| 12 | **Kept copy of a published file** — a copy kept in the shared 5M cupboard refills it on every fetch, is kept again by each app (often from a different address: Pages, raw, DOOR's keyed repository read), and is the first thing lost when the cupboard is full | `houseKeptCopyPut` / `houseKeptCopyPutAll` / `houseKeptCopyRead` / `houseKeptCopyList` (+ `houseKeptCopyAdoptAll` to move old cupboard copies in once): one IndexedDB database `house-kept-copies` (version 1 for good; open with a 3-second limit, a failure not kept beyond a 60-second retry window, closed on `versionchange`), one shared entry per file keyed by **repository and path**, replaced only by a later publication (F4 sequence within an epoch, else a full `_meta.exported` / `_meta.generated` / `_generated` time, else the later live fetch, never a Pages copy over a raw read less than 15 minutes old; never `_meta.version`) inside one read-write transaction; **each app also keeps its own last-accepted copy**, so another app on newer code never leaves it with nothing it accepts; no key or token stored; paired writes (HUB's board and its version marker). Read live → kept copy → built-in, the kept-copy step skipped when IndexedDB can't open (HUB's board excepted, Q-K). Copied byte for byte between `/* HOUSE_TESTABLE_CORE_START kept-copies */` markers, its sha256 pinned in each app's gate (row 11's pattern) | HOUSE `blocks/house_kept_copies.js` (the reference block; `blocks/README.md` has its digest); HOUSE `tests/house_blocks_pin_gate.mjs` pins it and `tests/house_kept_copies_gate.mjs` runs it in Chromium | HUB (K1), EXPO (K2), DOOR (K3), CODEX (K4): all, until their slices land |
+
+Its companion, the A1 storage reading and alarm (`blocks/house_storage_alarm.js`, `houseStorageCheck`), follows the
+same copy-and-pin rule; it extends row 1 (a quota-safe writer should never be the first to learn the cupboard is
+full) rather than standing as its own row.
+
 ---
 
 ## Machine anchors — the verifier's input
