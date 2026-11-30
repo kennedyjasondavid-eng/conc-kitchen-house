@@ -9,12 +9,22 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 | Slice | What | Repo | State |
 | --- | --- | --- | --- |
 | H0 | This plan, the rulings index line | HOUSE | This PR |
-| P1 | A plate item can sit outside the name (`inName:false`); Save leaves Rex's words alone for it | DOOR | Not started |
-| P2a | A9 compares by DOOR's plate items (recipe ID, else name), hidden items included; an unknown plate item gets the needs-a-plan card | EXPO | Not started (after P1) |
-| P2b | EXPO plans a plate item that is not in the words, by its recipe ID | EXPO | Not started (after P2a) |
-| P3 | Fajita Chicken Strips record put right: halal, bought, label state, no thaw | CODEX | Not started (any time; before P4) |
-| P4 | Wk3 SAT lunch's data: the strips as a hidden plate item; the loose Chicken tick moves onto it; EXPO's hand-added job goes | DOOR, then EXPO | Not started (after P1, P2b, P3) |
+| P1 | "Also on the plate" (`platextras`): an item on the plate but not in the name; Save, open, Rex's import and the plating sheet keep it | DOOR | Not started |
+| P2a + P2b | A9 and needs-a-plan read DOOR's `platextras`; EXPO plans each such item by recipe ID (one PR if small) | EXPO | Not started (after P1) |
+| P3 | Fajita Chicken Strips record put right: halal, bought, label `null`, chain `purchased` (no thaw, bag or Bloor step) | CODEX | Not started (any time; before P4) |
+| P4 | Wk3 SAT lunch's data: the strips in "Also on the plate"; the loose Chicken tick moves onto them; EXPO's hand-added job goes | DOOR, then EXPO | Not started (after P1 deployed, P2, P3) |
 | P5 | Retire EXPO's "Made of parts" for DOOR's plate; adding menu food in EXPO points to DOOR | EXPO | **Later, needs Jason** |
+
+**Independent review (FIX FIRST), folded 2026-11-30** (rulings by the coordinator, on Jason's "follow leans"):
+- P1 asks whenever the new item is not already a whole piece of the name. The share-a-word test never asked on the trigger case.
+- The stale-slots guard (`doorSlotsMatchText`, `openMenuEdit`) and Rex's week import skip or carry hidden items. The P1 gate opens and saves the meal with P4's data.
+- Hidden items get their own list box, `platextras` ("Also on the plate"); C3 is reversed.
+- P3 names the chain: `purchased`, not `bonelessChicken` (an advance stew with a bag and a hold).
+- P4's gate pins the meal's flags, the halal plate and "check label". The strips carry Chicken and Halal as typed facts.
+- P2b plans only `platextras` items.
+- Back-compat states that older EXPO is loud, not blind, and an order rule is added.
+- CODEX writes no new `servedWith` records until P5. C1 asks for the label to be read at the next delivery.
+- The plating sheet prints the "Also on the plate" line.
 
 ## 1. The problem
 
@@ -69,71 +79,92 @@ Wk3 SAT lunch in `menu_current.json` now: `main` Garden a la King (`garden-a-la-
 
 ## 4. What changes, per app
 
-- **DOOR:** one additive box field, `inName: false`. Such a box is on the plate (allergens, plating CONTAINS, `_components`, recipe link) but its words are never written into any menu words (the name, `_mainItem`, `_sides`, the vegan and halal lines). The inline question sets it.
-- **EXPO:** reads plate items. A9 matches them; planning makes a job for an `inName:false` box by its recipe ID; an unknown one gets the needs-a-plan card.
+- **DOOR:** one new list box, `platextras`, named **"Also on the plate"** (`list: true`, like `vegextras` and `halalextras`), on the regular plate card. An item in it is on the plate (its allergens, the plating CONTAINS line, `_components`, its recipe link) but its words are never written into any menu words: the name, `_mainItem`, `_sides`, the vegan and halal lines. The inline question puts an item there. The printed plating sheet names these items in one line under the meal: "Also on the plate: Fajita Chicken Strips".
+- **EXPO:** reads `platextras`. A9 matches its items; planning makes a job for each by its recipe ID; an unknown one gets the needs-a-plan card.
 - **CODEX:** the strips record put right (P3). No contract change.
 - **HUB:** none.
 
 ## 5. Slices
 
-### P1, DOOR: a plate item can sit outside the name
-- Adding an item whose words share no real word with the meal's words (`doorDishesShareWord`) shows the inline question under the box: "It's part of the dish (keep Rex's words)" (default) / "Add it to the name". Part of the dish writes `inName: false` on the box.
-- `doorKeepMenuWords`, `doorEditedMealName` and every `DOOR_LINE_WORD_IDS` line skip an `inName:false` box. A rebuild skips it too.
-- The box still carries its allergens, its vegan and halal choices (#314 takes it off the vegan plate when it isn't vegan), and its recipe link.
-- What changes says "On the plate, not in the name: Fajita Chicken Strips". The meal card lists it under the words, small.
-- **Gate** (red on `main`): on a frozen Wk3 SAT lunch, adding the strips as part of the dish leaves every word field byte-identical, puts Chicken in CONTAINS from the item, and leaves the vegan plate without it; "Add it to the name" appends as today; on all 84 published meals an open and Save with no change writes nothing (H2 holds).
-- **Back-compat:** `inName` is additive in `_slots`. EXPO keeps slots only by known ids and ignores the field; HUB reads only `recipeId`; CODEX's DOOR-menu read keeps only linked boxes. Until P2b an `inName:false` item is on DOOR's plate but EXPO plans nothing for it, which is today's state for every hidden item.
+**Order rule.** P1 ships and is deployed first. P4's data is published only after P1 is deployed **and** P2 is on EXPO's main. A DOOR tab still on v31-standard.166 reloads itself onto the new build (W3d's stale-tab reload) before it can save over the new box.
 
-### P2a, EXPO: A9 and needs-a-plan read the plate
-- A9 builds its list from the words **and** from every DOOR box for that meal and line (recipe ID first, else the shown name), `inName:false` boxes included.
-- A plate item EXPO has no recipe or plan for gets the EX-4 needs-a-plan card; its setup sets its chain, as today.
-- **Gate** (red on `main`): a frozen board with the strips as a hidden DOOR plate item and the hand-added strips job: A9 reads it as on DOOR's menu; a hand-added food not on the plate still warns; a hidden item with an unknown recipe ID gets one needs-a-plan card. `ux_diff` 0/0/0 on today's data (no meal has `inName:false` yet).
-- **Order:** after P1. Back-compat: with no `inName:false` box, every reading is as today.
+### P1, DOOR: "Also on the plate"
+- **When it asks.** Adding an item whose words are not already a whole piece of the meal's name (`doorWordPieces` / `doorFindDishRun`) shows the inline question under the box: "It's part of the dish (keep Rex's words)" (default) or "Add it to the name". Not the share-a-word test (`doorDishesShareWord`, :24836): "Fajita Chicken Strips" shares "chicken" with "Chicken a la King", so that test would never ask on the trigger case, and `doorKeepMenuWords` would add the strips to the name. "Part of the dish" moves the item to `platextras`.
+- **Words.** `doorKeepMenuWords`, `doorEditedMealName`, every `DOOR_LINE_WORD_IDS` line and a full rebuild skip `platextras` by id.
+- **The stale-slots guard.** `doorSlotsMatchText` (:25951) and `openMenuEdit` (:25961) skip `platextras`. Without that, a hidden item makes the slots disagree with the words, so `openMenuEdit` rebuilds the meal from its words and drops the strips, and the label-repair writer (`doorRepairMealTicks`, :25420) stops.
+- **Rex's week import.** `doorRexBuildMeal` (:19906; boxes rebuilt about :19970–19993) carries `platextras` over when it rebuilds the boxes, and never puts a side in it.
+- **Plates.** The item still has its vegan and halal choices; #314 takes a non-vegan item off the vegan plate. What changes says "Also on the plate: Fajita Chicken Strips"; the meal card lists it under the words, small; the plating sheet prints the "Also on the plate" line.
+- **Gate** (red on `main`), on a frozen Wk3 SAT lunch carrying P4's data:
+  - adding the strips as part of the dish leaves every word field unchanged and puts Chicken in CONTAINS from the item;
+  - the vegan plate goes without the strips;
+  - opening and saving the meal keeps the strips and changes nothing else;
+  - the label repair still runs;
+  - Rex's week sheet for Wk3 keeps the strips and puts no side in their box;
+  - the plating sheet prints "Also on the plate: Fajita Chicken Strips";
+  - "Add it to the name" adds the words as today;
+  - on all 84 published meals, an open and Save with no change writes nothing (H2 holds).
+- **Back-compat.** The box is additive in `_slots`. **Older EXPO does not ignore it:** its DOOR-menu review lists an unknown slot id (`unknownSlotId`, EXPO :22446), and its menu check may show a disagreement. That is loud and harmless, and it is only safe because no meal carries the box until P4, which waits for P2. HUB reads only `recipeId`. CODEX's DOOR-menu read keeps only linked boxes.
 
-### P2b, EXPO: planning reads plate items by recipe ID
-- In `decomposeMenu`, a DOOR box whose dish no word component holds (`inName:false`, or a linked box the words don't name) emits a job for that meal and line by its recipe ID, routed by its own recipe as K6 parts are. A component the words already hold is not planned twice (K6's de-duplication). A box with no recipe ID makes the needs-a-plan card, never a guess from its words.
-- Older meals with no plate list plan from the words, unchanged.
-- **Gate** (red on `main`): the frozen Wk3 SAT lunch with the hidden strips item plans exactly one strips job, at Rex, on the day, with no thaw and no van; every other job identical. `ux_diff` 0/0/0 on today's data. A hand-added job matching a planned plate item is reported, not doubled.
-- **Order:** after P2a.
+### P2a + P2b, EXPO: read the plate (one PR if small)
+- **P2a.** A9 builds its list from the words **and** from DOOR's `platextras` items for that meal and line (recipe ID first, else the shown name). A `platextras` item EXPO has no recipe or plan for gets the EX-4 needs-a-plan card, whose setup sets its chain, as today.
+- **P2b.** `decomposeMenu` makes one job for each `platextras` item, by its recipe ID, routed by its own recipe as K6 parts are. It plans only these items, not every linked box the words don't name, so today's board cannot move. An item with no recipe ID gets the needs-a-plan card, never a guess from its words. When a hand-added job matches a planned plate item, EXPO reports it and does not plan it twice. EXPO's DOOR-menu review knows the new box id.
+- **Gate** (red on `main`), on a frozen board with the strips in `platextras` and the hand-added strips job:
+  - A9 reads the strips as on DOOR's menu, while a hand-added food not on the plate still warns;
+  - exactly one strips job is planned, at Rex, on the day, with no thaw, bag, van or Bloor step;
+  - an unknown recipe ID gets one needs-a-plan card;
+  - no `unknownSlotId` row appears;
+  - `ux_diff` reads 0/0/0 on today's data, by design, since no meal has the box yet.
+- **Order:** after P1.
 
 ### P3, CODEX: the strips record
-- Fajita Chicken Strips: tagged halal; marked bought; allergens `null` (label not checked) unless Jason confirms the label (call C1); production as Rex makes them: cooked at Rex on the day, from frozen or thawed in the fridge, **no thaw job** (Jason). Check that chain `bonelessChicken` makes no thaw or Bloor step for a Rex cook site; if it does, use the chain EXPO plans a same-day Rex cook with.
-- `plannerDBKey` stays null: EXPO already resolves it by recipe ID (the HUB card's `recipeRef` is resolved).
-- Through a data edition; the shared Library copy saved to match (Option C: a removal travels only with its confirmation; `null` over "None" removes no allergen).
-- **Gate** (red on `main`): the edition's gate checks the record's halal tag, label state and production; EXPO's cross-repo check plans it with no thaw step.
+- Fajita Chicken Strips is tagged halal and marked bought. Its allergens stay `null` ("check label") until someone reads the box (call C1).
+- **The chain moves.** Today it is `bonelessChicken`, which is EXPO's `advance_stew` (EXPO :7268): season, blast chill, bag, hold 2–4 days. It moves to `purchased` (EXPO :7399): no prep, no bag, a cook-day-of shape (`ARCHETYPE_SHAPE_MAP`). The cook site stays Rex, and Rex cooks it on the day, from frozen if need be, with no thaw job (Jason). Not `purchasedFrozenProtein` (`frozen_cook`, a freezer-bank shape that plans pulls).
+- `plannerDBKey` stays null: EXPO already resolves the record by recipe ID (the HUB card's `recipeRef` is resolved).
+- The change goes in through a data edition, with the shared Library copy saved to match. By Option C, `null` over "None" removes no allergen.
+- **Gate** (red on `main`): the edition's gate checks the halal tag, the label state and the chain. EXPO's cross-repo check plans the strips with no thaw, bag or Bloor step.
 - **Order:** any time; before P4.
 
 ### P4, the trigger case's data
-- DOOR Wk3 SAT lunch: a strips plate item (linked `fajita-chicken-strips`, `inName:false`, in the free `xtra` box; call C3); not on the vegan plate. Jason's loose Chicken tick leaves `_slots.plate` (the item carries it). Rex's words unchanged.
-- The main stays linked to Garden a la King (call C2): it is the sauce Bloor actually cooks and bags, and its allergens are the sauce's. The words "Chicken a la King" stay as shown.
-- EXPO's hand-added strips job goes, **only once P2b is on main**, so the board never loses the strips.
-- **Gate** (red on `main`): DOOR data gate (the item, the tick moved, no word field changed, routing counts unchanged); EXPO: the board plans one strips job from DOOR with no hand-added job left, `ux_diff` showing only that swap.
+- **DOOR, Wk3 SAT lunch.** A strips item in `platextras`, linked to `fajita-chicken-strips`, and not on the vegan plate.
+  - It carries Chicken and Halal-certified meat as typed facts until CODEX's label is read, so the chicken never rests only on DOOR reading the box's words.
+  - Jason's loose Chicken tick leaves `_slots.plate`.
+  - Rex's words do not change.
+- **The main stays linked to Garden a la King** (call C2). It is the sauce Bloor cooks and bags, its allergens are the sauce's, and the words "Chicken a la King" stay as shown.
+- **EXPO.** The hand-added strips job goes, only once P2 is on main, so the board never loses the strips.
+- **Gate** (red on `main`).
+  - The DOOR data gate checks:
+    - the item and where the tick went;
+    - the meal's flags, including `hasChicken` and `halalCertifiedMeat`, and the halal plate are unchanged;
+    - no word field changed;
+    - routing counts are unchanged;
+    - allergic residents' plating rows read "check label: Fajita Chicken Strips".
+  - On EXPO, the board plans one strips job from DOOR and no hand-added job is left; `ux_diff` shows only that swap.
 - Republish EXPO once after the DOOR publish.
 
 ### P5, later, needs Jason
-Retire EXPO's "Made of parts" (A3 composition) in favour of DOOR's plate, and point hand-adding menu food in EXPO to DOOR. Decide K6 `servedWith` at the same time (call C6).
+Retire EXPO's "Made of parts" (A3 composition) in favour of DOOR's plate, and point anyone adding menu food in EXPO to DOOR. Decide K6 `servedWith` at the same time (call C6).
 
 ## 6. Calls for Jason
 
 | Call | Question | Lean |
 | --- | --- | --- |
-| C1 | Has anyone read the strips' package label? | Not yet: record `null` (check label). DOOR then shows "check label" for allergic residents, which over-warns, never under. Read it once and save it. |
+| C1 | Has anyone read the strips' package label? | Not yet. The allergens stay `null` ("check label") until someone reads the box, which over-warns and never under-warns. **Please read the package at the next delivery**; then one CODEX save records it. |
 | C2 | The main: keep Garden a la King, or a new "a la King sauce" record? | Keep it. It is the sauce Bloor cooks, with the sauce's allergens; a second record would copy it. |
-| C3 | Where does a hidden item sit? | The free regular box (`xtra`) now; a list box ("Also on the plate") only when a meal needs more than one. |
-| C4 | Fix the strips record by data edition or by a CODEX Save? | Data edition (it is a seed record; the feeds EXPO reads come from the seed), with the shared copy saved to match. |
-| C5 | When does the hand-added EXPO job go? | Only after P2b is on main, in P4. |
-| C6 | CODEX `servedWith` (K6) and EXPO's Made of parts meanwhile? | Both stay until P5. DOOR's plate wins where both name a part (K6 already skips a part the meal has). |
+| C3 | Where does a hidden item sit? | In its own list box, "Also on the plate" (`platextras`), not "Also served" (`xtra`). The chili cheese dogs need several hidden items (bun, cheese, toppings), and a list box holds them all. (Review fold: reversed from `xtra`.) |
+| C4 | Fix the strips record by data edition or by a CODEX save? | A data edition: it is a seed record, and the feeds EXPO reads come from the seed. Save the shared copy to match. |
+| C5 | When does the hand-added EXPO job go? | Only after P2 is on main, in P4. |
+| C6 | CODEX `servedWith` (K6) and EXPO's Made of parts in the meantime? | Both stay until P5, and **CODEX writes no new `servedWith` records until P5**. Where both name a part, DOOR's plate wins (K6 already skips a part the meal has). |
 | C7 | The halal plate for this meal | No halal version needed: the strips are halal and the meal is marked halal-certified, so halal residents eat the regular plate. |
 
 ## 7. Risks
 
-- **The planning change in EXPO must not move today's board.** P2a and P2b each run `ux_diff` on today's data and must read 0/0/0; only P4 moves the board, by exactly the strips swap.
-- A hidden item is easy to miss on DOOR's screen: the meal card and What changes name it (P1).
-- A linked box the words don't name exists on some meals today (a side named another way). P2b plans it only when no word component holds its recipe; the gate's census on today's 84 meals must show zero new jobs.
+- **The planning change in EXPO must not move today's board.** P2 plans only `platextras` items, so `ux_diff` reads 0/0/0 on today's data by design. Only P4 moves the board, and only by the strips swap.
+- **Older builds see the new box.** An older EXPO raises an unknown slot or a disagreement (loud, harmless). An old DOOR tab could save over the box until it reloads. The order rule in §5 covers both.
+- **A hidden item is easy to miss.** The meal card, What changes and the printed plating sheet all name it (P1).
 
 ## 8. The chili cheese dogs
 
-Name: "Chili Cheese Dogs" (Rex's words). On the plate: the chili (beef; Vegan Chili on the vegan plate), the dogs (pork; the halal dog on the halal plate), the bun, the cheese, the toppings, each a plate item with `inName:false` where the words don't say it. Each links its record; each is planned from its own facts (the vegan chili bagged on the AM van stays EXPO's). That replaces the A3 composition EXPO's dish-parts plan built for this meal, which is P5.
+Name: "Chili Cheese Dogs" (Rex's words). On the plate: the chili (beef; Vegan Chili on the vegan plate), the dogs (pork; the halal dog on the halal plate), the bun, the cheese, the toppings, each a plate item; the ones the words don't say (bun, cheese, toppings) sit together in "Also on the plate", which is why that box is a list. Each links its record; each is planned from its own facts (the vegan chili bagged on the AM van stays EXPO's). That replaces the A3 composition EXPO's dish-parts plan built for this meal, which is P5.
 
 ## 9. Rulings index
 
