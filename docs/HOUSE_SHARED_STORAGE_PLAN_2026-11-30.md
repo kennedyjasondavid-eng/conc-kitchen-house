@@ -14,10 +14,14 @@ edits, residents, schedule saves, change lists. Each app says so quietly when th
 at 85%, long before a save fails.
 
 No app code is in this PR. Every slice below is its own PR with a gate that fails on `main` first and names the kitchen
-failure it prevents. Jason rules on §12.
+failure it prevents.
+
+**Ruled 2026-11-30: every call on its lean** (Jason: "Yes, all on leans"): Q-A, Q-B, Q-C, Q-D, Q-F, Q-G, Q-H, Q-I,
+Q-J (C2 dropped), Q-K and Q-L (§12). Index line: `HOUSE_RULINGS_INDEX.md`, "Shared storage".
 
 **Independent review folded 2026-11-30** (verdict FIX; Jason: "Yes, fold them in"). What changed, by finding:
-1. CODEX history (old C2) is read by working logic, not only the History view; C2 is now a question (Q-J, lean: drop it).
+1. CODEX history (old C2) is read by working logic, not only the History view; C2 became a question (Q-J), ruled
+   2026-11-30: dropped.
 2. The CODEX base mark (C1) now carries a digest, is expanded on load, holds a Save on a mismatch, keeps full bases for
    confirmed allergen removals, lives where an older CODEX sees "no base", and its gate has a rollback case.
 3. Q3 and E1 had the wrong cause and are merged into one slice (L1): EXPO's archive runs but finds nothing to move
@@ -40,16 +44,16 @@ failure it prevents. Jason rules on §12.
 | Slice | What | Repo | Frees (on Jason's Edge) | State |
 | --- | --- | --- | --- | --- |
 | H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | This PR |
-| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Not started (Q-A) |
+| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Ruled (Q-A: hold it); not started |
 | Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | Not started |
-| Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | Not started (Q-G) |
-| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Not started (Q-H) |
-| K0 | The kept-copy block: one IndexedDB store of published files, keyed by address | HOUSE | — | Not started (Q-B, Q-C, Q-D) |
-| K1 | HUB reads its published files through the block (first wave) | HUB | about 800K | Not started (Q-K, Q-L) |
+| Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | Ruled (Q-G: 90 days); not started |
+| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Ruled (Q-H: 70% / 85%, "tell Jason"); not started |
+| K0 | The kept-copy block: one IndexedDB store of published files, keyed by address | HOUSE | — | Ruled (Q-B, Q-C, Q-D); not started |
+| K1 | HUB reads its published files through the block (first wave) | HUB | about 800K | Ruled (Q-K, Q-L: first wave); not started |
 | K2–K4 | EXPO, DOOR, CODEX the same | each app | about 930K together | Not started (after K1) |
 | L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | unknown until counted on real data | Not started |
 | C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | Not started |
-| C2 | CODEX older recipe history to IndexedDB | CODEX | about 100K | **On hold: Q-J (lean: drop)** |
+| C2 | ~~CODEX older recipe history to IndexedDB~~ | CODEX | — | **Dropped** (Q-J, ruled 2026-11-30) |
 
 The census was taken **before** the four-item quick fix Jason was given that day, so today's figure is lower; the
 sizes per item are what matters for the slices. With today's data the quick wins (Q1, Q2, Q4: about 0.82M) bring the
@@ -273,7 +277,7 @@ the cupboard over and a Save elsewhere fails.** A routing file with a large `flo
 either writer, and HUB's portion links and F4 ageing are the same as `main`'s on the fixed example. After K1 the copy is
 the whole file again, in IndexedDB, where size no longer matters.
 
-## 6. Part 3 — CODEX's Library (C1; C2 on hold)
+## 6. Part 3 — CODEX's Library (C1; C2 dropped)
 
 `concRecipeLibrary` is CODEX's working data: the recipes on this computer. It is **never** cleared or moved whole by
 this plan (Q-F asks about later). About 40% of it is record-keeping:
@@ -281,7 +285,7 @@ this plan (Q-F asks about later). About 40% of it is record-keeping:
 | Part | Size (Jason's Edge) | What it is | Plan |
 | --- | ---: | --- | --- |
 | `_sharedSync.base` | 242K | for each shared recipe, the shared version this copy last took, kept for the three-way merge on Save (2026-11-11) | **C1** |
-| `history` | 107K | each recipe's list of saves, installs and choices | **C2 on hold (Q-J)** |
+| `history` | 107K | each recipe's list of saves, installs and choices | **stays** (C2 dropped, Q-J) |
 | `authoringEvidence`, `recipeIdentity`, `promotedBy`, `destinationReceipts`, `releaseDecisions` | about 125K together | how a recipe was read in, its identity, who promoted it, where it was sent, the Library update choices | **stay** |
 
 **C1 — a checked mark instead of a second copy.** The base is built from the recipe itself (`_cxSharedBaseFromLocal`
@@ -312,7 +316,7 @@ result as `main` on every case in the 2026-11-11 merge gates; a changed rebuild 
 Save with the words above; **rollback case:** a Library written with marks, read by `main`'s CODEX, takes the no-base
 path and never drops or re-adds an allergen on the fixed cases.
 
-**C2 — older history (on hold).** The first draft moved all but 10 history entries per recipe to IndexedDB. History is
+**C2 — older history (dropped, Q-J ruled 2026-11-30).** The first draft moved all but 10 history entries per recipe to IndexedDB. History is
 read by working logic, not only the History view:
 - `_cxSharedLocallyEdited`: any local-action row means "edited here"; drop it and the next shared update overwrites a
   cook's edit;
@@ -323,7 +327,8 @@ read by working logic, not only the History view:
 
 Doing it safely means a summary kept in the Library (has a local action, last local edit, approved, renamed, retained
 allergen families), every reader above moved onto it, and a gate per reader (the same answer with 10 rows as with all,
-and with the IndexedDB store empty), for about 100K. Q-J asks whether it is worth that; lean: drop C2.
+and with the IndexedDB store empty), for about 100K. Jason ruled it not worth that (Q-J, 2026-11-30): history stays
+in the Library as it is; revisit only with Q-F's whole-Library move.
 
 ## 7. Part 4 — logs and the orphan
 
@@ -417,7 +422,7 @@ byte for byte; K0's database never changes version, so no K slice needs the othe
 - Clear or move anyone's working data on a guess; delete `pp_autosave` (held, Q-A).
 - Change any feed, file shape or what an app reads from a file (Q2 changes only what HUB **keeps**).
 - Move CODEX's whole Library, DOOR's menu or residents, or EXPO's Save to IndexedDB (Q-F, Q-I).
-- Trim CODEX's history (C2) unless Jason rules it worth the work (Q-J).
+- Trim CODEX's history (C2 dropped, Q-J).
 - Touch PROOF (it shares the address but holds little; its bare writes are proven-seams row 1's open gap).
 - Give HUB a built-in board. Every other app already opens on its built-in copy when the kept-copy step is skipped;
   HUB, which has none, keeps its board in the cupboard when IndexedDB can't open (§4.3, Q-K).
@@ -432,28 +437,31 @@ Under **Open cross-app lines**:
 >   kept two or three times, and 539K an old EXPO item read by nothing. Kept copies move to one shared IndexedDB store,
 >   one per file address (K0–K4, proposed proven-seams row 12; HUB first); CODEX keeps checked marks for its merge
 >   bases; DOOR's change log keeps 90 days on the computer; EXPO's archive moves old changes with their receipts; every
->   app shows the cupboard's use at 70% and on screen at 85% (A1). Questions Q-A to Q-L for Jason.
+>   app shows the cupboard's use at 70% and on screen at 85% (A1). Every call ruled on its lean 2026-11-30 (C2 dropped).
 
 And in **Operating rules**, the localStorage bullet's "(3.55M of about 5M characters used on Jason's Edge, 2026-10-31)"
 becomes "(full on Jason's Edge on 2026-11-30, 5.23M of about 5.24M; see the shared storage line)". Neither edit is
 made in this PR: a clone on Jason's computer holds an uncommitted ledger edit, so these go in with the next ledger pass.
 
-## 12. Questions for Jason (each with a lean)
+## 12. Calls for Jason — all ruled on the leans, 2026-11-30
 
-| # | Question | Lean |
-| --- | --- | --- |
-| Q-A | `pp_autosave` (539K, an EXPO board from before v9.13 that nothing reads): hold it in IndexedDB, or delete it? | **Hold it** in IndexedDB (Q1), out of the cupboard; delete it after 30 days unless someone asks for it, as its own one-line PR. |
-| Q-B | Where kept copies go: IndexedDB or the Cache API? | **IndexedDB**: EXPO has used it since 2026-10-07, it works the same in every app, and the Cache API isn't there from `file://`. |
-| Q-C | One shared store for all four apps (one copy per file), or each app its own store? | **One shared store.** It ends the duplicates and gives the alarm one place to look. Its version never changes, so no app's upgrade waits on another. |
-| Q-D | Ask the browser to keep the larger store ("persistent storage")? | **Yes, ask once.** Edge and Chrome decide without asking the cook; Firefox shows a prompt, and the kitchens' browsers haven't been checked, so K0 asks only where it doesn't prompt. Each moved part leaves a count, so a loss is said out loud either way. |
-| Q-E | (Folded into Q-J.) | — |
-| Q-F | Should CODEX's whole Library (and EXPO's Save) move to IndexedDB later? | **Not now, with a trigger:** start that plan when `concRecipeLibrary` passes 1.5M characters, or the cupboard passes 70% after the K slices, whichever comes first. The Library doubled in three weeks; it may come soon. |
-| Q-G | DOOR's change log on the computer: keep how much? | **The newest 90 days**; the repository keeps everything and DOOR's Change log screen offers the rest. |
-| Q-H | The alarm: 70% quiet line, 85% on screen, "tell Jason" in the words; should it also send you a receipt with a publish? | **Yes to the levels and words; no receipt yet.** Add one when HOUSE has a note channel. |
-| Q-I | When DOOR keeps each site's menu separately (multi-site plan D1), do DOOR's working menu items move to IndexedDB then? | **Yes, decide it in D1**: each new site would otherwise add DOOR's 380K of menu working data to the cupboard. |
-| Q-J | CODEX history (C2): build the summary, move every reader onto it and gate each, to free about 100K? | **Drop C2.** The readers include "edited here" (a cook's edit kept over a shared update) and the retained-allergen notice; about 100K is not worth that risk. Revisit with Q-F. |
-| Q-K | HUB has no built-in board. When IndexedDB can't open, may HUB keep its board in the old storage as today? | **Yes**, for `hub_schedule.json` only and only then; otherwise a HUB tablet without IndexedDB shows "Schedule data unavailable" whenever it is offline. |
-| Q-L | Move K0 and K1 (HUB, about 800K) into the first wave with the quick wins? | **Yes.** The quick wins alone leave the cupboard about 84%, at the 85% line, growing about 65K a day; K1 brings it to about 69%. |
+Jason, 2026-11-30: "Yes, all on leans". Each call below is ruled as its lean reads; Q-E was folded into Q-J before the
+ruling.
+
+| # | Question | Lean | Ruling |
+| --- | --- | --- | --- |
+| Q-A | `pp_autosave` (539K, an EXPO board from before v9.13 that nothing reads): hold it in IndexedDB, or delete it? | **Hold it** in IndexedDB (Q1), out of the cupboard; delete it after 30 days unless someone asks for it, as its own one-line PR. | **Ruled 2026-11-30, on the lean** |
+| Q-B | Where kept copies go: IndexedDB or the Cache API? | **IndexedDB**: EXPO has used it since 2026-10-07, it works the same in every app, and the Cache API isn't there from `file://`. | **Ruled 2026-11-30, on the lean** |
+| Q-C | One shared store for all four apps (one copy per file), or each app its own store? | **One shared store.** It ends the duplicates and gives the alarm one place to look. Its version never changes, so no app's upgrade waits on another. | **Ruled 2026-11-30, on the lean** |
+| Q-D | Ask the browser to keep the larger store ("persistent storage")? | **Yes, ask once.** Edge and Chrome decide without asking the cook; Firefox shows a prompt, and the kitchens' browsers haven't been checked, so K0 asks only where it doesn't prompt. Each moved part leaves a count, so a loss is said out loud either way. | **Ruled 2026-11-30, on the lean** |
+| Q-E | (Folded into Q-J.) | — | — |
+| Q-F | Should CODEX's whole Library (and EXPO's Save) move to IndexedDB later? | **Not now, with a trigger:** start that plan when `concRecipeLibrary` passes 1.5M characters, or the cupboard passes 70% after the K slices, whichever comes first. The Library doubled in three weeks; it may come soon. | **Ruled 2026-11-30, on the lean** |
+| Q-G | DOOR's change log on the computer: keep how much? | **The newest 90 days**; the repository keeps everything and DOOR's Change log screen offers the rest. | **Ruled 2026-11-30, on the lean** |
+| Q-H | The alarm: 70% quiet line, 85% on screen, "tell Jason" in the words; should it also send you a receipt with a publish? | **Yes to the levels and words; no receipt yet.** Add one when HOUSE has a note channel. | **Ruled 2026-11-30, on the lean** |
+| Q-I | When DOOR keeps each site's menu separately (multi-site plan D1), do DOOR's working menu items move to IndexedDB then? | **Yes, decide it in D1**: each new site would otherwise add DOOR's 380K of menu working data to the cupboard. | **Ruled 2026-11-30, on the lean** |
+| Q-J | CODEX history (C2): build the summary, move every reader onto it and gate each, to free about 100K? | **Drop C2.** The readers include "edited here" (a cook's edit kept over a shared update) and the retained-allergen notice; about 100K is not worth that risk. Revisit with Q-F. | **Ruled 2026-11-30, on the lean** |
+| Q-K | HUB has no built-in board. When IndexedDB can't open, may HUB keep its board in the old storage as today? | **Yes**, for `hub_schedule.json` only and only then; otherwise a HUB tablet without IndexedDB shows "Schedule data unavailable" whenever it is offline. | **Ruled 2026-11-30, on the lean** |
+| Q-L | Move K0 and K1 (HUB, about 800K) into the first wave with the quick wins? | **Yes.** The quick wins alone leave the cupboard about 84%, at the 85% line, growing about 65K a day; K1 brings it to about 69%. | **Ruled 2026-11-30, on the lean** |
 
 Order: quick wins with K0, K1 and A1 first; the other K slices one app at a time; never in the same PR as the plate
 plan's F1.

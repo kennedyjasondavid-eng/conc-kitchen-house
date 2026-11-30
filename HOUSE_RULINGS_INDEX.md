@@ -48,6 +48,24 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 | DOOR readable themes | 2026-11-13 | DOOR follows K14 / K15 and call 12: every text piece reads at WCAG AA in both themes, and a dark-mode print is the paper sheet. | [D `CLAUDE.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/CLAUDE.md) (Recent, `v31-standard.72`) |
 | DOOR redesign D3 | 2026-11-19 | Edit Menu's Save stops only for halal meat that changed, an allergen coming off (kept by default) and a new anaphylactic conflict (red); everything else is a line in What changes. Refined by walkthrough W2 (2026-11-28, below). | [D `docs/DOOR_MENU_EDIT_REDESIGN_PLAN_2026-11-19.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/docs/DOOR_MENU_EDIT_REDESIGN_PLAN_2026-11-19.md) §5 |
 
+## Shared storage (2026-11-30, all on the leans)
+
+Owner of all 11: [H `docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`](docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md) §12 (Jason: "Yes, all on leans").
+
+| Call | One line |
+| --- | --- |
+| Q-A | EXPO's unread `pp_autosave` is held in IndexedDB, out of the shared browser storage; deleted after 30 days unless someone asks for it. |
+| Q-B | Kept copies of published files go to IndexedDB, not the Cache API. |
+| Q-C | One shared kept-copy store for DOOR, EXPO, HUB and CODEX, one copy per file address; its version never changes. |
+| Q-D | Ask the browser once to keep the larger store, only where it doesn't prompt the cook. |
+| Q-F | CODEX's whole Library (and EXPO's Save) moves to IndexedDB only when the Library passes 1.5M characters or storage passes 70% after the kept copies move. |
+| Q-G | DOOR keeps the newest 90 days of its change log on the computer; the repository keeps everything. |
+| Q-H | Storage alarm in every app: a quiet line at 70%, on screen at 85%, "tell Jason"; no receipt until HOUSE has a note channel. |
+| Q-I | DOOR's working menu items move to IndexedDB when DOOR keeps each site's menu separately (multi-site D1). |
+| Q-J | CODEX recipe history is not trimmed (C2 dropped). |
+| Q-K | HUB may keep its board in the old storage only when IndexedDB can't open (HUB has no built-in board). |
+| Q-L | The kept-copy block and HUB's move go in the first wave with the quick wins. |
+
 ## HOUSE walkthrough fixes (2026-11-28, all on the leans)
 
 Owner of all 6: [H `docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md`](docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md) §1 (Jason: "Follow leans on all 6 calls").
