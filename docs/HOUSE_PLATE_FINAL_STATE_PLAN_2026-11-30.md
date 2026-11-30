@@ -32,7 +32,13 @@ Before and after mockups of every screen this plan touches: https://claude.ai/ar
 | F4 | The chili cheese dogs move onto DOOR's plate (data) | CODEX, DOOR | Not started (after F1, F2b, F3) |
 | F5 | EXPO's "Made of parts" retires; its entry points open DOOR | EXPO | Not started (after F4, C2) |
 | F6 | CODEX's "served with" becomes a suggestion in DOOR; EXPO's K6 narrows | CODEX, DOOR, EXPO | Not started (census first, C4) |
-| F7 | HUB shows a plate item under its dish (optional) | EXPO, HUB | Needs call C5 |
+| F7 | HUB shows a plate item under its dish | EXPO, HUB | Not started (ruled C5: in scope) |
+| F8 | The kitchen's alternative plates become plate cards with items, suggested by plate logic | DOOR, EXPO, HUB | Not started (ruled C8: in scope) |
+
+**Rulings, Jason 2026-11-30:** "follow leans on all calls, implement; do C5 and C8 as part of this (system is unified, alt
+plates get the same look and feel just as optional subs with their own plate logic (suggestions) and no CODEX recipes)".
+C1, C2, C3, C4, C6, C7 and C9 follow their leans. C5 (HUB groups items under their dish) and C8 (the kitchen's
+alternative plates as items) are in scope now: F7 and F8.
 
 **Independent review (FIX FIRST), folded 2026-11-30:**
 - P1: "served with" is in use: 8 shared recipes carry it, and EXPO's K6 plans their parts today (§1, F6 rewritten).
@@ -223,6 +229,30 @@ Wk1 THU dinner, through DOOR's Edit Menu and one stamped publish, using dish-par
 EXPO sends an additive `servedWith` dish name on a plate item job; HUB groups it under that dish. No required key;
 `_schemaVersion` stays 2. Needs C5.
 
+### F8, DOOR with EXPO and HUB: the kitchen's alternative plates are plates too
+Ruled C8: "alt plates get the same look and feel just as optional subs with their own plate logic (suggestions) and no
+CODEX recipes".
+- **The look.** Each alternative plate (gluten free, diabetic, no dairy, no egg / mustard, bland, soft, no processed food,
+  anaphylactic) is a plate card like the regular, vegan and halal ones, under "Other plates the kitchen makes" (S8), shown
+  only when the meal has it or someone adds it.
+- **Optional subs.** An alternative plate is the regular plate with substitutions: each regular item is kept, swapped for a
+  typed item, or left off, plus items of its own. The items are typed, never linked to a CODEX recipe; each says what it
+  contains, as any typed item does (§4).
+- **Plate logic suggests.** Each plate offers its own suggestions, never applied by itself: gluten free suggests a swap for
+  each item holding Gluten; no dairy for Dairy; no egg / mustard for Egg or Mustard; bland for Spicy; diabetic a lower-carb
+  swap for the starch; soft and no processed food a plain protein with plain rice and plain stir-fried vegetables; the
+  anaphylactic plate the same plain plate, prepared separately. A suggestion names the item it replaces and why.
+- **What it writes.** The plate's items are stored with the meal's boxes; the plate's text field (`<period>_gfAlt` and the
+  others, `_altMeals` for soft) is written from its items, so the plating sheet, its seating rules and EXPO's dated-meal
+  drops read what they read today. A meal saved before keeps its text and opens with it read in as typed items.
+- **Allergens.** An alternative plate's CONTAINS line now comes from its items' answers. Until every item is answered, the
+  plate reads as today (the regular plate's floor, or "check the plate"), never quieter.
+- **EXPO and HUB.** EXPO plans an alternative plate's items like any typed item (§4: an exact recipe name or known spelling
+  plans; anything else a needs-a-plan card), which is where the soft plates' rice and vegetables move from K6 (F6). HUB
+  shows them under the plate's dish (F7).
+- Gates: every published meal opens with its plates read in and saves unchanged; each suggestion; the CONTAINS rule; a
+  `ux_diff` census on EXPO.
+
 ## 6. Order and safety
 - F1a first; F1 one release later. F2a and the F3 census can run alongside. F2b waits for F2a's rulings and C1. F4 waits for
   F1, F2b and F3. F5 waits for F4 and C2. F6's EXPO part waits for F2b.
@@ -238,10 +268,10 @@ EXPO sends an additive `servedWith` dish name on a plate item job; HUB groups it
 | C2 | Only DOOR changes what is on a plate; EXPO's parts editor goes (F5)? This replaces R4's "anyone in EXPO". | Yes; leads edit in DOOR |
 | C3 | Toppings as one CODEX record (cheese and the rest), or each topping its own item? | One record |
 | C4 | "Served with" becomes a DOOR suggestion, and K6 stops planning DOOR's plates (F6)? | Yes |
-| C5 | HUB groups a plate item under its dish (F7)? | Later, after F4 is in use |
+| C5 | HUB groups a plate item under its dish (F7)? | Ruled: in scope now |
 | C6 | Remove the strips' curated EXPO entry once F3 lands? | Yes |
 | C7 | A typed dish: EXPO's setup records how it is made until a CODEX record is linked? | Yes, shown as "not in CODEX yet" |
-| C8 | Make the kitchen's alternative plates (soft, gluten free, diabetic…) items too, so K6 can retire? | Later; K6 keeps them until then |
+| C8 | Make the kitchen's alternative plates (soft, gluten free, diabetic…) items too, so K6 can retire? | Ruled: in scope now (F8) |
 | C9 | F3's fallback for a CODEX record EXPO can't read: Bloor COOK marked "guessed", or a needs-a-plan card? | Bloor COOK, marked |
 
 ## 8. Risks
