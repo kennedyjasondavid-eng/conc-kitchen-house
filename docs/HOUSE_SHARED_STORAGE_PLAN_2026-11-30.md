@@ -61,14 +61,14 @@ The quick wins (Q1, Q2, Q4, A1) don't depend on 1–5.
 | --- | --- | --- | --- | --- |
 | H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | Merged, #151 (`f8dd06d`); second review folded |
 | Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Ruled (Q-A: hold it); in progress (session started 2026-11-30) |
-| Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | In progress (session started 2026-11-30) |
+| Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | In progress (this plan's session, 2026-11-30) |
 | Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | Ruled (Q-G: 90 days); in progress (session started 2026-11-30) |
 | A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Ruled (Q-H: 70% / 85%, "tell Jason"); in progress (session storage-k0-a1, 2026-11-30) |
 | K0 | The kept-copy block: one IndexedDB store of published files, keyed by address | HOUSE | — | Ruled (Q-B, Q-C, Q-D); in progress (session storage-k0-a1, 2026-11-30) |
 | K1 | HUB reads its published files through the block (first wave) | HUB | about 800K | Ruled (Q-K, Q-L: first wave); not started |
 | K2–K4 | EXPO, DOOR, CODEX the same | each app | about 930K together | Not started (after K1; K2 after EXPO #705) |
 | L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | unknown until counted on real data | Not started (after EXPO #705) |
-| C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | **Held (Q-M)** |
+| C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | **Held until Q-F's trigger (Q-M, ruled)** |
 | C2 | ~~CODEX older recipe history to IndexedDB~~ | CODEX | — | **Dropped** (Q-J, ruled 2026-11-30) |
 
 The census was taken **before** the four-item quick fix Jason was given that day, so today's figure is lower; the
@@ -482,7 +482,7 @@ becomes "(full on Jason's Edge on 2026-11-30, 5.23M of about 5.24M; see the shar
 made in this PR: a clone on Jason's computer holds an uncommitted ledger edit, so these go in with the next ledger pass.
 **Still outstanding** (2026-11-30).
 
-## 12. Calls for Jason — Q-A to Q-L ruled on the leans, 2026-11-30; Q-M open
+## 12. Calls for Jason — all ruled on the leans, 2026-11-30 (Q-M later the same day)
 
 Jason, 2026-11-30: "Yes, all on leans". Each call below is ruled as its lean reads; Q-E was folded into Q-J before the
 ruling.
@@ -501,7 +501,7 @@ ruling.
 | Q-J | CODEX history (C2): build the summary, move every reader onto it and gate each, to free about 100K? | **Drop C2.** The readers include "edited here" (a cook's edit kept over a shared update) and the retained-allergen notice; about 100K is not worth that risk. Revisit with Q-F. | **Ruled 2026-11-30, on the lean** |
 | Q-K | HUB has no built-in board. When IndexedDB can't open, may HUB keep its board in the old storage as today? | **Yes**, for `hub_schedule.json` only and only then; otherwise a HUB tablet without IndexedDB shows "Schedule data unavailable" whenever it is offline. | **Ruled 2026-11-30, on the lean** |
 | Q-L | Move K0 and K1 (HUB, about 800K) into the first wave with the quick wins? | **Yes.** The quick wins alone leave the cupboard about 84%, at the 85% line, growing about 65K a day; K1 brings it to about 69%. | **Ruled 2026-11-30, on the lean** |
-| Q-M | (Second review, 2026-11-30, after the ruling above.) C1 checks each mark against rebuild code that changes often. Build it now with a versioned rebuild or a fetch from the `shared-library` branch, or hold it? | **Hold C1 until Q-F's trigger** (the Library at 1.5M, or the cupboard at 70% after the K slices): moving the whole Library makes C1 moot, and the Library is at 1.19M. | **Open** |
+| Q-M | (Second review, 2026-11-30, after the ruling above.) C1 checks each mark against rebuild code that changes often. Build it now with a versioned rebuild or a fetch from the `shared-library` branch, or hold it? | **Hold C1 until Q-F's trigger** (the Library at 1.5M, or the cupboard at 70% after the K slices): moving the whole Library makes C1 moot, and the Library is at 1.19M. | **Ruled 2026-11-30, on the lean** (Jason: "follow leans") |
 
 Order: quick wins with K0, K1 and A1 first; the other K slices one app at a time; never in the same PR as the plate
 plan's F1.
