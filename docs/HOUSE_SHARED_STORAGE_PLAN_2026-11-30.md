@@ -19,6 +19,22 @@ failure it prevents.
 **Ruled 2026-11-30: every call on its lean** (Jason: "Yes, all on leans"): Q-A, Q-B, Q-C, Q-D, Q-F, Q-G, Q-H, Q-I,
 Q-J (C2 dropped), Q-K and Q-L (§12). Index line: `HOUSE_RULINGS_INDEX.md`, "Shared storage".
 
+**Second review folded 2026-11-30** (after #151 merged). What changed, by finding:
+1. K0 keys each entry by **repository and path** (`conc-kitchen-door/menu_current.json`), the address it came from
+   stored inside; keyed by address, DOOR (Contents API), CODEX (sometimes raw) and EXPO and HUB (Pages) would each keep
+   their own copy of one file.
+2. A shared entry can't take away an app's last good copy: every app that refuses versions or schemas keeps a
+   last-accepted copy of its own (§4.2).
+3. An unstamped file replaces the kept one only when its text differs and it came from the live source; an older
+   Pages-cached copy arriving after a newer raw copy is refused (gated).
+4. K1 moves HUB's board and its version marker together, the marker last; the half-moved case is gated.
+5. C1 is held (new call Q-M, lean: hold until Q-F's trigger): its digest would be checked against rebuild code that
+   changed twice today.
+6. §0 and §3 brought to date (H0 merged; Q1, Q2, Q4, K0, A1 in progress; plate F1 done; EXPO #705 open).
+7. Q4 trims on every write of the change log, the sync merge included.
+8. Every K slice gates that no key or token is stored.
+The quick wins (Q1, Q2, Q4, A1) don't depend on 1–5.
+
 **Independent review folded 2026-11-30** (verdict FIX; Jason: "Yes, fold them in"). What changed, by finding:
 1. CODEX history (old C2) is read by working logic, not only the History view; C2 became a question (Q-J), ruled
    2026-11-30: dropped.
@@ -43,16 +59,16 @@ Q-J (C2 dropped), Q-K and Q-L (§12). Index line: `HOUSE_RULINGS_INDEX.md`, "Sha
 
 | Slice | What | Repo | Frees (on Jason's Edge) | State |
 | --- | --- | --- | --- | --- |
-| H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | This PR |
-| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Ruled (Q-A: hold it); not started |
-| Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | Not started |
-| Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | Ruled (Q-G: 90 days); not started |
-| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Ruled (Q-H: 70% / 85%, "tell Jason"); not started |
-| K0 | The kept-copy block: one IndexedDB store of published files, keyed by address | HOUSE | — | Ruled (Q-B, Q-C, Q-D); not started |
+| H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | Merged, #151 (`f8dd06d`); second review folded |
+| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Ruled (Q-A: hold it); in progress (session started 2026-11-30) |
+| Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | In progress (session started 2026-11-30) |
+| Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | Ruled (Q-G: 90 days); in progress (session started 2026-11-30) |
+| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Ruled (Q-H: 70% / 85%, "tell Jason"); in progress (session storage-k0-a1, 2026-11-30) |
+| K0 | The kept-copy block: one IndexedDB store of published files, keyed by address | HOUSE | — | Ruled (Q-B, Q-C, Q-D); in progress (session storage-k0-a1, 2026-11-30) |
 | K1 | HUB reads its published files through the block (first wave) | HUB | about 800K | Ruled (Q-K, Q-L: first wave); not started |
-| K2–K4 | EXPO, DOOR, CODEX the same | each app | about 930K together | Not started (after K1) |
-| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | unknown until counted on real data | Not started |
-| C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | Not started |
+| K2–K4 | EXPO, DOOR, CODEX the same | each app | about 930K together | Not started (after K1; K2 after EXPO #705) |
+| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | unknown until counted on real data | Not started (after EXPO #705) |
+| C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | **Held (Q-M)** |
 | C2 | ~~CODEX older recipe history to IndexedDB~~ | CODEX | — | **Dropped** (Q-J, ruled 2026-11-30) |
 
 The census was taken **before** the four-item quick fix Jason was given that day, so today's figure is lower; the
@@ -118,8 +134,9 @@ next fetch, and the files keep growing. The ledger's "3.55M used on 2026-10-31" 
 **The rules** (adding to the 2026-11-19 plan §2, which stays in force):
 1. **The cupboard is for what people made.** A copy of a file the apps can fetch again does not live there, with one
    exception: HUB's board when IndexedDB can't open (§4.3, Q-K).
-2. **One kept copy per published file,** keyed by its full address, so a second site's menu (the multi-site plan) is a
-   second address, not an overwrite.
+2. **One kept copy per published file,** keyed by its repository and path (not the address it was fetched from), so the
+   same file read from Pages, raw or the Contents API is one entry, and a second site's menu (the multi-site plan) is a
+   second path, not an overwrite.
 3. **The three-step read stays:** live file → kept copy → built-in copy, in that order, in every app that has a built-in
    copy. A missing kept copy is never an error; it is the next step down. Opening an app from `file://` keeps working
    (§4.3).
@@ -131,17 +148,17 @@ next fetch, and the files keep growing. The ledger's "3.55M used on 2026-10-31" 
 6. **Each app still frees only its own items.** The shared kept-copy store is the one exception: any app may replace a
    file's copy with a newer publication of the same address, because it is a copy of a file no app owns locally.
 
-## 3. Work this plan fits around (checked 2026-11-30, afternoon)
+## 3. Work this plan fits around (checked 2026-11-30, evening)
 
 | Work | State | How this plan fits |
 | --- | --- | --- |
-| EXPO #704 (F2b, plan the plate from DOOR's boxes, v9.49.181) | **merged 2026-11-30 14:47Z** | The EXPO slices (Q1, L1, K2) are cut from `main` after it. It reads the menu through `loadMenuFromDOOR`, the reader K2 reroutes. |
-| DOOR #321 (link Wk1 THU legs and Green Beans, publication 75) | **merged 2026-11-30 13:50Z** | Data only. It made the menu and `change_log.json` larger (more pressure, no clash). |
-| Plate plan F1 (lists in "Also on the plate", DOOR, HUB, CODEX and EXPO together) | not started | Every app's menu reader. K1–K4 change only **where** the menu text is kept, not how it is read. A K slice that lands while F1 is open rebases onto it; K and F1 never share a PR. If they collide, F1 goes first (it is a food-safety change; storage is not). |
-| Plate plan F7, F8 (items on the board, alternative plates) | not started | The board file grows; K1 takes HUB's copy out of the cupboard first. |
-| Multi-site menus plan D1 (DOOR keeps each site's data under its own keys) | not started | Per-site **kept copies** follow rule 2. Per-site **working data** would multiply DOOR's share; Q-I. |
-
-No PRs are open in DOOR, EXPO, HUB, CODEX or PROOF at the time of this fold.
+| EXPO #704 (F2b, plan the plate from DOOR's boxes, v9.49.181) | merged 2026-11-30 14:47Z | EXPO slices are cut from `main` after it. |
+| Plate plan F1 (lists in "Also on the plate") | **done**: DOOR #318, HUB #86, EXPO #703, CODEX #444 | K1–K4 change only **where** the menu text is kept, not how it is read; the readers they reroute are F1's. |
+| Plate plan F8 (alternative plates as plate cards) | DOOR's half done; EXPO and HUB to come | The board file grows; K1 takes HUB's copy out of the cupboard first. |
+| **EXPO #705** (F3: a new CODEX record plans from its production facts) | **open** | Touches EXPO `index.html`. **K2 and L1 are cut from `main` after #705 merges.** Q1 is small and independent; it rebases if #705 lands first. |
+| DOOR #321 (link Wk1 THU legs and Green Beans) | merged 2026-11-30 13:50Z | Data only; a larger menu and change log. |
+| Multi-site menus plan D1 | not started | Per-site **kept copies** follow rule 2; per-site **working data** follows Q-I. |
+| HOUSE: session storage-k0-a1 (K0 and A1) | in progress | Builds K0 and A1 from this plan; this fold changes K0's key (§4.2, finding 1). |
 
 ## 4. Part 1 — kept copies move to IndexedDB (K0–K4)
 
@@ -168,10 +185,13 @@ mechanism and the digest stops the copies drifting.
 - **Opening it** (EXPO's precedent caches a failed open forever, never closes on a version change and has no time
   limit): the open has a time limit (lean: 3 seconds); a blocked, failed or timed-out open means "no kept copies this
   session" and is tried again at the next boot, not cached; the connection closes itself on `versionchange`.
-- **Entry:** keyed by the file's address without the cache-buster (`https://…/conc-kitchen-door/menu_current.json`):
-  `{ url, text, fetchedAt, order }`, where `text` is the file exactly as fetched and `order` is what the file says
-  about its publication, if anything (below).
-- **Calls:** `houseKeptCopyPut(url, text)` after a good live fetch; `houseKeptCopyGet(url)` → the entry or `null`;
+- **Entry:** keyed by **repository and path** (`conc-kitchen-door/menu_current.json`), never by address: DOOR reads its
+  files through the Contents API with a key, CODEX sometimes reads raw, EXPO and HUB read Pages, and an address key
+  would keep one copy per route. The entry is `{ key, source, live, text, fetchedAt, order }`: `source` is the address
+  it came from **with any query string removed**, `live` says whether it came from the live source (Pages, raw or the
+  Contents API answered) rather than a browser or CDN cache the app knows was stale, `text` is the file exactly as
+  fetched, `order` is what the file says about its publication (below).
+- **Calls:** `houseKeptCopyPut(key, source, text, opts)` after a good live fetch; `houseKeptCopyGet(key)` → the entry or `null`;
   `houseKeptCopyList()` for the census (§8). All three are async and never throw: a failure is `null` / `false` plus one
   console line.
 - **Which copy wins** (the version contract D7 forbids ordering `_meta.version`, and the board's `_version` is a content
@@ -179,15 +199,20 @@ mechanism and the digest stops the copies drifting.
   - a DOOR file with `_meta.flow` replaces the kept one only if it is the same epoch with a higher sequence, or a
     different epoch (a new epoch is a reset, so the later fetch wins);
   - otherwise, a file with `_meta.exported` or `_generated` replaces the kept one only if that time is not earlier;
-  - otherwise, the later fetch wins.
+  - otherwise (no stamp), the new copy replaces the kept one only when its text **differs** and it came from the
+    **live** source; an older Pages-cached copy arriving after a newer raw copy is refused.
   The get, compare and put happen in **one** read-write transaction, so two apps fetching at once can't put an older
   file back over a newer one.
 - **Each app keeps its own reading and its own refusals.** The block stores and returns text. Parsing and checks (the
   flow-validity block, HUB's freshness check, EXPO's version refusals, CODEX's schema checks) stay in each app. A shared
   copy an app refuses counts as **no kept copy for that app**; it then falls to its built-in copy, exactly as it does
-  today when its own kept copy is refused. Where an app today keeps its **last good** copy after refusing a new one
-  (CODEX's feed readers do), it keeps a small last-accepted marker per file (address + the `order` it accepted) and,
-  in K4, its own last-good entry under a CODEX-only address in the store, so no app loses a fallback it has today.
+  today when its own kept copy is refused.
+- **No app loses its last good copy.** A newer app in another tab can write a version an older app refuses (a new
+  schema, a newer `_meta.version`). So **every app that refuses versions or schemas (EXPO, HUB, DOOR and CODEX)** also
+  keeps a last-accepted copy of its own, in the same store under an app-owned key (`accepted/<app>/<repository>/<path>`),
+  written only after its own reader accepted the file. Its read is then: live → shared entry if it accepts it → its own
+  last-accepted copy → built-in. The shared entry ends the duplicates in the normal case; the app's own copy exists only
+  while the shared one is a version it refuses, and is removed once it accepts the shared one again.
 
 ### 4.3 The three-step read, `file://`, and HUB's board
 
@@ -223,7 +248,7 @@ key in the cupboard**. Known ones:
 
 | App | Readers and old items | Synchronous at boot |
 | --- | --- | --- |
-| K1 HUB | `hub_schedule_cache` + `hub_schedule_version` (the board, §4.3); `door_routing_cache` (+ `_at`); `door_menu_rexdale_current_cache`; `door_recipe_prod_records_cache` (+ `door_recipe_prod_cache`); `door_registry_cache`; `hub_orders_cache`; `hub_house_sites_cache`; `hub_library_public_ids_cache` (already ids only, the right habit) | the K1 census lists them; the board read already sits behind the async boot |
+| K1 HUB | `hub_schedule_cache` + `hub_schedule_version` (the board, §4.3; they move **together**, the version marker last, only after the board is read back and checked, since HUB opens on its kept board when the marker matches); `door_routing_cache` (+ `_at`); `door_menu_rexdale_current_cache`; `door_recipe_prod_records_cache` (+ `door_recipe_prod_cache`); `door_registry_cache`; `hub_orders_cache`; `hub_house_sites_cache`; `hub_library_public_ids_cache` (already ids only, the right habit) | the K1 census lists them; the board read already sits behind the async boot |
 | K2 EXPO | `pp_library_public_cache` (`_writeCacheSafe`, R3), `pp_recipe_prod_cache`, `pp_door_menu_cache`, `pp_routing_cache`, `pp_door_dated_cache`, `pp_registry_cache`, `pp_house_sites_cache` | **`pp_site_profile_cache` is read at script parse: it stays in the cupboard** (small). `_houseSitesNow()` reads `pp_house_sites_cache` synchronously: loaded into memory before first render, or left. |
 | K3 DOOR | `door_shared_library_cache` (`loadSharedLibrary`), `door_recipe_data_cache`, `door_house_sites_cache` | the K3 census lists them. DOOR's working copies (`concUploadedMenu`, `concMenuBase`, the registry) are not kept copies and stay. |
 | K4 CODEX | `concHouseSites`, `concRecipeAliases`, `concDoorMenuNames`, `concDoorNumbers:<file>`; the feed readers' last good copies (`_cxFeedKept`) | **`_cxHubCycle()` (`concHubCycleStart`) and `_cxFeedKept` read synchronously**: loaded before first render or left. These keys are small; K4 is mostly for one rule everywhere and a true census. |
@@ -238,8 +263,11 @@ offline with no menu, routing or board, or refuses a cook's Save.** A populated 
 the moved ones in the cupboard afterwards and the block holds the same text; with the live fetch blocked, the app opens
 on the kept copy from the block (the same screen as `main` gives from the cupboard); with IndexedDB unavailable or its
 open blocked, the app opens on the built-in copy (HUB: on the cupboard board), writes nothing new to the cupboard
-(HUB's board excepted), and keeps the old items; an older publication fetched after a newer one does not replace it;
-the K0 digest matches. Runs in each app's existing browser (Playwright) step, where IndexedDB is real.
+(HUB's board excepted), and keeps the old items; an older publication fetched after a newer one does not replace it, and an older Pages-cached unstamped copy arriving
+after a newer raw copy is refused; an app that refuses the shared entry opens on its own last-accepted copy;
+the K0 digest matches; **no connection key or token appears in any stored entry's key, `source` or text** (DOOR's
+Contents API reads carry one); for K1, a half-moved board (board moved, marker not, or the reverse) opens HUB on a
+fresh pull, never on a board that doesn't match its marker. Runs in each app's existing browser (Playwright) step, where IndexedDB is real.
 
 **Proposed proven-seams row 12** (added to `HOUSE_PROVEN_SEAMS.md` with its machine anchors in K1, when the first app
 carries it, so the verifier never checks an anchor that doesn't exist yet):
@@ -247,15 +275,16 @@ carries it, so the verifier never checks an anchor that doesn't exist yet):
 > | 12 | **Kept copy of a published file** — a copy kept in the shared 5M cupboard refills it on every fetch, is kept again
 > by each app, and is the first thing lost when the cupboard is full | `houseKeptCopyPut` / `houseKeptCopyGet` /
 > `houseKeptCopyList`: one IndexedDB database `house-kept-copies` (version 1 for good; open with a time limit, retried
-> next boot, closed on `versionchange`), one entry per file address, replaced only by a later publication (flow sequence
-> within an epoch, else `exported` / `_generated`, else the later fetch) inside one transaction; read live → kept copy →
+> next boot, closed on `versionchange`), one entry per repository and path, replaced only by a later publication (flow
+> sequence within an epoch, else `exported` / `_generated`, else differing text from the live source) inside one
+> transaction; each app that refuses versions keeps its own last-accepted copy beside it; read live → kept copy →
 > built-in, the kept-copy step skipped when IndexedDB can't open (HUB's board excepted). Copied byte for byte, its
 > digest pinned in each app's gate (row 11's pattern) | HOUSE (the reference block and its digest); HUB, EXPO, DOOR,
 > CODEX | (filled in as K1–K4 land) |
 
 ## 5. Part 2 — stopping the duplicates
 
-With one entry per file address (rule 2), the duplicates end as each K slice lands, with no further work:
+With one entry per repository and path (rule 2), the duplicates end as each K slice lands, with no further work:
 
 | Published file | Kept today by (on Jason's Edge) | After K1–K4 |
 | --- | --- | --- |
@@ -277,18 +306,25 @@ the cupboard over and a Save elsewhere fails.** A routing file with a large `flo
 either writer, and HUB's portion links and F4 ageing are the same as `main`'s on the fixed example. After K1 the copy is
 the whole file again, in IndexedDB, where size no longer matters.
 
-## 6. Part 3 — CODEX's Library (C1; C2 dropped)
+## 6. Part 3 — CODEX's Library (C1 held; C2 dropped)
 
 `concRecipeLibrary` is CODEX's working data: the recipes on this computer. It is **never** cleared or moved whole by
 this plan (Q-F asks about later). About 40% of it is record-keeping:
 
 | Part | Size (Jason's Edge) | What it is | Plan |
 | --- | ---: | --- | --- |
-| `_sharedSync.base` | 242K | for each shared recipe, the shared version this copy last took, kept for the three-way merge on Save (2026-11-11) | **C1** |
+| `_sharedSync.base` | 242K | for each shared recipe, the shared version this copy last took, kept for the three-way merge on Save (2026-11-11) | **C1, held (Q-M)** |
 | `history` | 107K | each recipe's list of saves, installs and choices | **stays** (C2 dropped, Q-J) |
 | `authoringEvidence`, `recipeIdentity`, `promotedBy`, `destinationReceipts`, `releaseDecisions` | about 125K together | how a recipe was read in, its identity, who promoted it, where it was sent, the Library update choices | **stay** |
 
-**C1 — a checked mark instead of a second copy.** The base is built from the recipe itself (`_cxSharedBaseFromLocal`
+**C1 — held (Q-M, second review 2026-11-30).** The design below stays as the record of what C1 would take. Its digest
+is checked against the rebuild code of the day, and that code changes often (the plate work changed it twice on
+2026-11-30: the `door` block and the list boxes), so held Saves would be common. Two ways out: version the rebuild and
+keep each old rebuild while marks made with it remain, or fetch the base from the `shared-library` branch at the commit
+the recipe took. Both are more work than C1 saves, and moving the whole Library (Q-F, its trigger 1.5M against 1.19M
+today) makes C1 moot. So C1 waits for Q-F's trigger.
+
+**C1 as designed — a checked mark instead of a second copy.** The base is built from the recipe itself (`_cxSharedBaseFromLocal`
 at install, at a matching update, and at a Save), so while the recipe still matches what it took, the stored base is a
 second copy of the recipe. The review found three ways a bare mark could go wrong, and C1 closes each:
 - **Readers see raw bases.** Several places read `_sharedSync.base` straight from the saved Library (the Save job and
@@ -354,10 +390,13 @@ repository (351,514 characters, 214 entries), which every computer merges with.
 **The hazard Q4 must avoid:** `saveChangeLog(arr)` pushes the array it saves. A naive cap would push a short log and
 shorten `change_log.json` for every computer. So Q4 caps only the cupboard copy (lean: the newest 90 days, Q-G), and
 the push always sends the repository log merged with the local one, never less than the repository holds. The writes go
-through `doorSetItemSafe`. Entries older than 90 days are 80,253 characters today, so Q4 frees **about 80K**. Most of
+through `doorSetItemSafe`. **The trim runs on every write of `concMenuChangeLog`**, not only in `saveChangeLog`: DOOR's
+sync merges `change_log.json` into the local log, which re-adds every old entry on each pull, so the two merge paths
+trim too (one shared trim function). Entries older than 90 days are 80,253 characters today, so Q4 frees **about 80K**. Most of
 the log is `afterSig` (172K), which DOOR's Undo uses, so it is not trimmed; recent entries keep it in full.
 **Gate (red on `main`). Kitchen failure: a menu edit's log write throws on a full cupboard, or a cap shortens the shared
-change history for every computer.** After 1,000 old entries the cupboard holds only the newest 90 days; the pushed
+change history for every computer.** After 1,000 old entries the cupboard holds only the newest 90 days, also right
+after a sync pull of the full `change_log.json`; the pushed
 `change_log.json` still holds every entry it held before plus the new one; Undo on a recent entry works as on `main`;
 DOOR's Change log screen offers the older entries from the repository.
 
@@ -413,8 +452,8 @@ byte for byte; K0's database never changes version, so no K slice needs the othe
 1. **H0** (HOUSE): this plan. Done when merged.
 2. **First wave:** Q2 (HUB), Q4 (DOOR), Q1 (EXPO), A1 (all four), **K0 (HOUSE) and K1 (HUB)**. The quick wins alone
    leave the cupboard about 84%, at the alarm line, growing about 65K a day; K1 takes HUB's about 800K out too (Q-L).
-3. **K2 EXPO → K3 DOOR → K4 CODEX**, one at a time. Proven-seams row 12 lands with K1.
-4. **C1** (CODEX) and **L1** (EXPO), independent of the K slices; L1 starts with its read-only count.
+3. **K2 EXPO (after #705) → K3 DOOR → K4 CODEX**, one at a time. Proven-seams row 12 lands with K1.
+4. **L1** (EXPO, after #705), independent of the K slices; it starts with its read-only count. **C1** is held (Q-M).
 5. **Close:** re-run the census on Jason's Edge, record it here and in the ledger, retire this line.
 
 ## 10. What this plan does not do
@@ -435,15 +474,15 @@ Under **Open cross-app lines**:
 >   2026-11-19 storage plan, whose slice 1 is merged in all four apps). On 2026-11-30 Jason's Edge held 5,234,219 of
 >   about 5,242,880 characters in 133 items and CODEX said storage is full; about 1.7M were copies of published files,
 >   kept two or three times, and 539K an old EXPO item read by nothing. Kept copies move to one shared IndexedDB store,
->   one per file address (K0–K4, proposed proven-seams row 12; HUB first); CODEX keeps checked marks for its merge
->   bases; DOOR's change log keeps 90 days on the computer; EXPO's archive moves old changes with their receipts; every
+>   one per file address (K0–K4, proposed proven-seams row 12; HUB first); CODEX's merge-base marks are held (Q-M); DOOR's change log keeps 90 days on the computer; EXPO's archive moves old changes with their receipts; every
 >   app shows the cupboard's use at 70% and on screen at 85% (A1). Every call ruled on its lean 2026-11-30 (C2 dropped).
 
 And in **Operating rules**, the localStorage bullet's "(3.55M of about 5M characters used on Jason's Edge, 2026-10-31)"
 becomes "(full on Jason's Edge on 2026-11-30, 5.23M of about 5.24M; see the shared storage line)". Neither edit is
 made in this PR: a clone on Jason's computer holds an uncommitted ledger edit, so these go in with the next ledger pass.
+**Still outstanding** (2026-11-30).
 
-## 12. Calls for Jason — all ruled on the leans, 2026-11-30
+## 12. Calls for Jason — Q-A to Q-L ruled on the leans, 2026-11-30; Q-M open
 
 Jason, 2026-11-30: "Yes, all on leans". Each call below is ruled as its lean reads; Q-E was folded into Q-J before the
 ruling.
@@ -462,6 +501,7 @@ ruling.
 | Q-J | CODEX history (C2): build the summary, move every reader onto it and gate each, to free about 100K? | **Drop C2.** The readers include "edited here" (a cook's edit kept over a shared update) and the retained-allergen notice; about 100K is not worth that risk. Revisit with Q-F. | **Ruled 2026-11-30, on the lean** |
 | Q-K | HUB has no built-in board. When IndexedDB can't open, may HUB keep its board in the old storage as today? | **Yes**, for `hub_schedule.json` only and only then; otherwise a HUB tablet without IndexedDB shows "Schedule data unavailable" whenever it is offline. | **Ruled 2026-11-30, on the lean** |
 | Q-L | Move K0 and K1 (HUB, about 800K) into the first wave with the quick wins? | **Yes.** The quick wins alone leave the cupboard about 84%, at the 85% line, growing about 65K a day; K1 brings it to about 69%. | **Ruled 2026-11-30, on the lean** |
+| Q-M | (Second review, 2026-11-30, after the ruling above.) C1 checks each mark against rebuild code that changes often. Build it now with a versioned rebuild or a fetch from the `shared-library` branch, or hold it? | **Hold C1 until Q-F's trigger** (the Library at 1.5M, or the cupboard at 70% after the K slices): moving the whole Library makes C1 moot, and the Library is at 1.19M. | **Open** |
 
 Order: quick wins with K0, K1 and A1 first; the other K slices one app at a time; never in the same PR as the plate
 plan's F1.
