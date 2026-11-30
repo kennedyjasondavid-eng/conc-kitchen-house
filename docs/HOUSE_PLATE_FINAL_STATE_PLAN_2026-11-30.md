@@ -6,6 +6,19 @@ together to put us in a final state, submit for agentic review".
 This plan takes over from P5 of `docs/HOUSE_PLATE_ITEMS_PLAN_2026-11-30.md` (P1 to P4 are done there). It owns the status of
 the line from here (§0).
 
+## Vision
+
+**A meal is a name and a plate.** Whoever writes the menu says what's on the plate, once, in DOOR: each item, on each
+plate. Every other app reads it. A cook adds a dish in one place and the plating sheet, the production plan and the staff
+board all agree, because none of them keeps its own copy. A dish nobody has written up yet still works, and says plainly
+what's missing until someone does.
+
+- **Written once.** Each fact lives in the app whose job it is.
+- **Never a guess.** A link plans exactly that recipe; words that don't name one get a "needs a plan" card.
+- **Never quieter.** No step takes a warning away.
+
+Before and after mockups of every screen this plan touches: https://claude.ai/artifact/L7FfY8RgUUV2rNmayxwhqi
+
 ## 0. Status
 
 | Slice | What | Repo | State |
