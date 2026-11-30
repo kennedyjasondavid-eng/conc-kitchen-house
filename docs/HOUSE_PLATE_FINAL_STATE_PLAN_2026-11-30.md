@@ -27,11 +27,11 @@ Before and after mockups of every screen this plan touches: https://claude.ai/ar
 | F1a | Older DOOR pages refuse to save a meal holding a list | DOOR | Done (DOOR #317, v31-standard.168) |
 | F1 | "Also on the plate" and the "also gets" boxes hold lists, in DOOR, HUB, CODEX and EXPO together | DOOR, HUB, CODEX, EXPO | Done (DOOR #318, HUB #86, EXPO #703, CODEX #444) |
 | F2a | Census: every DOOR box, its link and how EXPO reads it today | EXPO | Done (EXPO #702; DOOR links #321, publication 75) |
-| F2b | EXPO plans the plate from DOOR's links, keeping today's refusals | EXPO | In review (EXPO #704) |
-| F3 | A new CODEX record says how it is made; census first | CODEX, EXPO | CODEX done (#443 How is it made, #445 yams); census done (EXPO #702); EXPO import in progress |
-| F4 | The chili cheese dogs move onto DOOR's plate (data) | CODEX, DOOR | Not started (after F1, F2b, F3) |
-| F5 | EXPO's "Made of parts" retires; its entry points open DOOR | EXPO | Not started (after F4, C2) |
-| F6 | CODEX's "served with" becomes a suggestion in DOOR; EXPO's K6 narrows | CODEX, DOOR, EXPO | Not started (census first, C4) |
+| F2b | EXPO plans the plate from DOOR's links, keeping today's refusals | EXPO | Done (EXPO #704, v9.49.181) |
+| F3 | A new CODEX record says how it is made; census first | CODEX, EXPO | Done (CODEX #443, #445; EXPO census #702, import #705, v9.49.182) |
+| F4 | The chili cheese dogs move onto DOOR's plate (data) | Done (DOOR #327, publication 78: Vegan Chili linked, Toppings typed and label not checked; C3 ruled 2026-11-30: Toppings stays vague, no CODEX record yet) |
+| F5 | EXPO's "Made of parts" retires; its entry points open DOOR | Done (EXPO #709, v9.49.189: editor retired; #712, v9.49.190: reader and hot dog splits removed, dog spellings, Sub Bun no-production) |
+| F6 | CODEX's "served with" becomes a suggestion in DOOR; EXPO's K6 narrows | Done (EXPO census and K6 #706, v9.49.185; DOOR #326, v31-standard.175; CODEX #446; Wk4 SUN pasta data DOOR #325, publication 77) |
 | F7 | HUB shows a plate item under its dish | EXPO, HUB | Not started (ruled C5: in scope) |
 | F8 | The kitchen's alternative plates become plate cards with items, suggested by plate logic | DOOR, EXPO, HUB | DOOR done (#320, v31-standard.170); EXPO and HUB to do |
 
