@@ -13,7 +13,7 @@ import { tally } from './_house_blocks_browser.mjs';
 import fs from 'node:fs';
 
 export const PINNED = {
-  'kept-copies': '9cbfeadb209ecb5b03b8347a0742d6e4cb2ae7df6382a19b03ae1904182904fc',
+  'kept-copies': 'a8befc56656726940b4a9239d5a040be95d7a35a0a12bb001929f1588fd54501',
   'storage-alarm': '55eb9da2b6bfc9a296848445b870fa66eec9417fb804bd66c7746a01110c6d3d',
 };
 

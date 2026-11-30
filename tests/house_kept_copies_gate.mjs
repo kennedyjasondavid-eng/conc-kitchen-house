@@ -191,6 +191,13 @@ async function freshPage(ctx) { const p = await (ctx || await browser.newContext
   ok('C′3 Pages with the same content is the same file, and the copy stays a repository read', r.pagesSame === 'same' && r.kind === 'repo', r);
   ok('C′4 after Pages served the same file, a late older Pages copy is still refused (the guard runs from the repository read)', r.lateAgain === 'older' && r.after === '{"aliases":"new"}', r);
   ok('C′5 after Pages\' lag window a Pages copy replaces a raw one', r.afterLag === 'stored', r);
+  const nl = await p.evaluate(async ({ PAGES }) => {
+    const F = PAGES + '/conc-kitchen-house/cached.json';
+    const first = await houseKeptCopyPut(F, '{"v":"live"}');
+    const stale = await houseKeptCopyPut(F, '{"v":"from a stale cache"}', { live: false });
+    return { first, stale, kept: (await houseKeptCopyGet(F)).text };
+  }, { PAGES });
+  ok('C′7 a copy the app knows came from a stale cache (live: false) never replaces an unstamped kept copy', nl.first === 'stored' && nl.stale === 'older' && nl.kept === '{"v":"live"}', nl);
   const s = await p.evaluate(async ({ MENU, MENU_RAW, s7, s6 }) => [await houseKeptCopyPut(MENU_RAW, s7), await houseKeptCopyPut(MENU, s6), (await houseKeptCopyGet(MENU)).order.sequence], { MENU, MENU_RAW, s7: door(7), s6: door(6) });
   ok('C′6 a stamped file orders by its stamp whatever the source (a stale Pages publication 6 after raw 7 is refused)', s[0] === 'stored' && s[1] === 'older' && s[2] === 7, s);
   await p.context().close();

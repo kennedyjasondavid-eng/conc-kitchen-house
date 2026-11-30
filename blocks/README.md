@@ -7,7 +7,7 @@ pattern). Plan: [`docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`](../docs/HOUSE_S
 
 | Block | File | Markers | sha256 (LF, START to END inclusive) | Gate here |
 | --- | --- | --- | --- | --- |
-| **K0 kept copies** | [`house_kept_copies.js`](house_kept_copies.js) | `/* HOUSE_TESTABLE_CORE_START kept-copies */` … `END kept-copies */` | `9cbfeadb209ecb5b03b8347a0742d6e4cb2ae7df6382a19b03ae1904182904fc` | `tests/house_kept_copies_gate.mjs` (Chromium) |
+| **K0 kept copies** | [`house_kept_copies.js`](house_kept_copies.js) | `/* HOUSE_TESTABLE_CORE_START kept-copies */` … `END kept-copies */` | `a8befc56656726940b4a9239d5a040be95d7a35a0a12bb001929f1588fd54501` | `tests/house_kept_copies_gate.mjs` (Chromium) |
 | **A1 storage alarm** | [`house_storage_alarm.js`](house_storage_alarm.js) | `/* HOUSE_TESTABLE_CORE_START storage-alarm */` … `END storage-alarm */` | `55eb9da2b6bfc9a296848445b870fa66eec9417fb804bd66c7746a01110c6d3d` | `tests/house_storage_alarm_gate.mjs` (Chromium) |
 
 `tests/house_blocks_pin_gate.mjs` pins both digests here. CI: `.github/workflows/storage-blocks-gate.yml`.
@@ -22,7 +22,7 @@ failure is `null` / `false` and one console line.
 | Call | Use |
 | --- | --- |
 | `houseKeptCopyPut(source, text, { app?, file? })` | after a good live fetch from `source` (the address it came from). With `app`, after the app has checked the text: it also becomes that app's last-accepted copy, in the same transaction. `'stored'`, `'same'` (the same text or publication; only when and where it was seen change), `'older'` (refused), or `false`. |
-| `houseKeptCopyPutAll(items, { app?, together? })` | several live fetches in one transaction; with `together`, if one is refused none is written (`'held'`). |
+| `houseKeptCopyPutAll(items, { app?, together?, live? })` | several fetches in one transaction; with `together`, if one is refused none is written (`'held'`). Both put calls take `live: false` for text from a cache the app knows may be stale: it then replaces a kept copy only when its own stamp says it is later. |
 | `houseKeptCopyRead(app, file, accept)` | the kept-copy step of the three-step read (live → kept copy → built-in). `accept(text)` is the app's own check. The shared copy if the app accepts it (it then becomes the app's last-accepted copy), else the app's own last-accepted copy if it still accepts that, else `null`. `{ text, fetchedAt, source, from: 'shared' \| 'accepted' }`. |
 | `houseKeptCopyGet(file)`, `houseKeptCopyAccepted(app, file)` | the raw entries, for a census or a test. |
 | `houseKeptCopyList()` | the census: `[{ file, chars, source, fetchedAt, order }]` (no text) or `null`. |
@@ -108,7 +108,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const PINNED = '9cbfeadb209ecb5b03b8347a0742d6e4cb2ae7df6382a19b03ae1904182904fc'; // kept-copies; storage-alarm: 55eb9da2b6bfc9a296848445b870fa66eec9417fb804bd66c7746a01110c6d3d
+const PINNED = 'a8befc56656726940b4a9239d5a040be95d7a35a0a12bb001929f1588fd54501'; // kept-copies; storage-alarm: 55eb9da2b6bfc9a296848445b870fa66eec9417fb804bd66c7746a01110c6d3d
 const NAME = 'kept-copies';
 test(`the ${NAME} block is HOUSE's, byte for byte`, () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n?/g, '\n');

@@ -338,21 +338,24 @@ function _houseKeptCopyWrite(entries, opts, moving) {
   }, false);
 }
 
-// After a good live fetch: keep the text unless the kept copy is a later publication. `source` is the address it
-// was fetched from (the file key comes from it, or from opts.file). opts.app: also this app's last-accepted copy.
-// Resolves 'stored', 'same', 'older' (refused) or false.
+// After a good fetch: keep the text unless the kept copy is a later publication. `source` is the address it was
+// fetched from (the file key comes from it, or from opts.file). opts.app: also this app's last-accepted copy (call it
+// only after the app has checked the text). opts.live: false when the text came from a cache the app knows may be
+// stale (a browser or CDN copy, not the live answer); it then replaces a kept copy only when its own stamp says it is
+// later, never as "the later fetch". Resolves 'stored', 'same', 'older' (refused) or false.
 function houseKeptCopyPut(source, text, opts) {
   opts = opts || {};
-  var entries = _houseKeptCopyEntries([{ source: source, file: opts.file, text: text }], true);
-  if (!entries) return Promise.resolve(false);
-  return _houseKeptCopyWrite(entries, opts, false).then(function (r) { return r ? r[0] : false; });
+  return houseKeptCopyPutAll([{ source: source, file: opts.file, text: text, fetchedAt: opts.fetchedAt }], opts)
+    .then(function (r) { return r ? r[0] : false; });
 }
-// Several live fetches in one transaction: items [{ source, text, file? }]; opts { app?, together? }.
+// Several fetches in one transaction: items [{ source, text, file?, fetchedAt? }]; opts { app?, together?, live? }.
 // Resolves one answer per item, or false.
 function houseKeptCopyPutAll(items, opts) {
-  var entries = _houseKeptCopyEntries(items || [], true);
+  opts = opts || {};
+  var live = opts.live !== false;
+  var entries = _houseKeptCopyEntries(items || [], live);
   if (!entries || !entries.length) return Promise.resolve(false);
-  return _houseKeptCopyWrite(entries, opts, false);
+  return _houseKeptCopyWrite(entries, opts, !live);
 }
 
 // The shared kept copy, or null: { file, text, source, kind, fetchedAt, order }.
