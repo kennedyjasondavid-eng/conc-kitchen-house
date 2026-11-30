@@ -23,17 +23,17 @@ Before and after mockups of every screen this plan touches: https://claude.ai/ar
 
 | Slice | What | Repo | State |
 | --- | --- | --- | --- |
-| F0 | This plan and the rulings index line | HOUSE | This PR |
-| F1a | Older DOOR pages refuse to save a meal holding a list | DOOR | Not started (first) |
-| F1 | "Also on the plate" and the "also gets" boxes hold lists, in DOOR, HUB, CODEX and EXPO together | DOOR, HUB, CODEX, EXPO | Not started (one release after F1a) |
-| F2a | Census: every DOOR box, its link and how EXPO reads it today | EXPO | Not started |
-| F2b | EXPO plans the plate from DOOR's links, keeping today's refusals | EXPO | Not started (after F2a is ruled, C1) |
-| F3 | A new CODEX record says how it is made; census first | CODEX, EXPO | Not started (C9) |
+| F0 | This plan and the rulings index line | HOUSE | Done (#149, #150) |
+| F1a | Older DOOR pages refuse to save a meal holding a list | DOOR | Done (DOOR #317, v31-standard.168) |
+| F1 | "Also on the plate" and the "also gets" boxes hold lists, in DOOR, HUB, CODEX and EXPO together | DOOR, HUB, CODEX, EXPO | Done (DOOR #318, HUB #86, EXPO #703, CODEX #444) |
+| F2a | Census: every DOOR box, its link and how EXPO reads it today | EXPO | Done (EXPO #702; DOOR links #321, publication 75) |
+| F2b | EXPO plans the plate from DOOR's links, keeping today's refusals | EXPO | In review (EXPO #704) |
+| F3 | A new CODEX record says how it is made; census first | CODEX, EXPO | CODEX done (#443 How is it made, #445 yams); census done (EXPO #702); EXPO import in progress |
 | F4 | The chili cheese dogs move onto DOOR's plate (data) | CODEX, DOOR | Not started (after F1, F2b, F3) |
 | F5 | EXPO's "Made of parts" retires; its entry points open DOOR | EXPO | Not started (after F4, C2) |
 | F6 | CODEX's "served with" becomes a suggestion in DOOR; EXPO's K6 narrows | CODEX, DOOR, EXPO | Not started (census first, C4) |
 | F7 | HUB shows a plate item under its dish | EXPO, HUB | Not started (ruled C5: in scope) |
-| F8 | The kitchen's alternative plates become plate cards with items, suggested by plate logic | DOOR, EXPO, HUB | Not started (ruled C8: in scope) |
+| F8 | The kitchen's alternative plates become plate cards with items, suggested by plate logic | DOOR, EXPO, HUB | DOOR done (#320, v31-standard.170); EXPO and HUB to do |
 
 **Rulings, Jason 2026-11-30:** "follow leans on all calls, implement; do C5 and C8 as part of this (system is unified, alt
 plates get the same look and feel just as optional subs with their own plate logic (suggestions) and no CODEX recipes)".
@@ -194,7 +194,7 @@ Bloor COOK.
 - CODEX's editor asks for the production facts a new record needs before it is shared, in kitchen words.
 
 ### F4, data: the chili cheese dogs on DOOR's plate
-Wk1 THU dinner, through DOOR's Edit Menu and one stamped publish, using dish-parts rulings R1, R3, R5, R6, R9 and R10:
+Wk1 THU lunch (corrected 2026-11-30: the dogs are on lunch; Wk1 THU dinner is the roast chicken legs), through DOOR's Edit Menu and one stamped publish, using dish-parts rulings R1, R3, R5, R6, R9 and R10:
 - **Regular:** Pork Sausages (main, shown as "Chili Cheese Hot Dog"), Vegan Chili, Toppings, Seasonal Side.
   **Halal:** Halal Beef Sausages, Vegan Chili, Toppings. **Vegan:** Vegan Hotdog, Vegan Chili, Toppings, Seasonal Side.
 - The main box keeps Rex's words as its shown words, so Save keeps "Chili Cheese Hot Dog, Seasonal Side" (D4).
