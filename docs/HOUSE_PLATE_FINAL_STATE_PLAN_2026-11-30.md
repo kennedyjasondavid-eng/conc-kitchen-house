@@ -11,28 +11,50 @@ the line from here (§0).
 | Slice | What | Repo | State |
 | --- | --- | --- | --- |
 | F0 | This plan and the rulings index line | HOUSE | This PR |
-| F1 | "Also on the plate" holds a list | DOOR | Not started |
-| F2 | Plan the plate from DOOR's links, measured first (shadow census, then switch) | EXPO | Not started |
-| F3 | A new CODEX record says how it is made, so EXPO needs no hand entry | CODEX, EXPO | Not started |
-| F4 | The chili cheese dogs move onto DOOR's plate (data) | CODEX, DOOR | Not started (after F1, F2, F3) |
-| F5 | EXPO's "Made of parts" retires; its entry points open DOOR | EXPO | Not started (after F4) |
-| F6 | CODEX's `servedWith` retires | CODEX, EXPO | Not started (after F5) |
+| F1a | Older DOOR pages refuse to save a meal holding a list | DOOR | Not started (first) |
+| F1 | "Also on the plate" and the "also gets" boxes hold lists, in DOOR, HUB, CODEX and EXPO together | DOOR, HUB, CODEX, EXPO | Not started (one release after F1a) |
+| F2a | Census: every DOOR box, its link and how EXPO reads it today | EXPO | Not started |
+| F2b | EXPO plans the plate from DOOR's links, keeping today's refusals | EXPO | Not started (after F2a is ruled, C1) |
+| F3 | A new CODEX record says how it is made; census first | CODEX, EXPO | Not started (C9) |
+| F4 | The chili cheese dogs move onto DOOR's plate (data) | CODEX, DOOR | Not started (after F1, F2b, F3) |
+| F5 | EXPO's "Made of parts" retires; its entry points open DOOR | EXPO | Not started (after F4, C2) |
+| F6 | CODEX's "served with" becomes a suggestion in DOOR; EXPO's K6 narrows | CODEX, DOOR, EXPO | Not started (census first, C4) |
 | F7 | HUB shows a plate item under its dish (optional) | EXPO, HUB | Needs call C5 |
+
+**Independent review (FIX FIRST), folded 2026-11-30:**
+- P1: "served with" is in use: 8 shared recipes carry it, and EXPO's K6 plans their parts today (§1, F6 rewritten).
+- P1: HUB reads the vegan and halal "also gets" boxes as one record (`menuLineFlags`), so a list would drop allergens from
+  HUB's lines silently. F1 updates HUB and CODEX in the same change set.
+- P1: a DOOR page on `.167` would save a list away (it reads `recipeName` off an array and leaves the box out). F1a ships
+  a guard one release first.
+- P2: F1's reader list completed; F2b keeps the structure-wins refusals and leaves out the boxes it must not plan; F3 gets
+  a census and a call; F4 keeps Rex's words with the main box's shown words and checks the bun's Gluten.
+- Added after Jason's question on dishes with no recipe: §4 and call C7.
 
 ## 1. The answer to the question
 
 "Made of parts" cannot live alongside DOOR's plate as a second place to say what is on a plate. Two places that answer
 the same question drift apart, and nothing compares them. That is the shape of the July freshness incident.
 
-Today there are three places, not two:
-- **DOOR's plate:** the dish boxes, each linked to one CODEX record, and since P1 "Also on the plate" (`platextras`).
+Today there are three places:
+- **DOOR's plate:** the dish boxes, each linked to one CODEX record or typed, and since P1 "Also on the plate"
+  (`platextras`).
 - **EXPO's "Made of parts":** one A3 composition record per menu line (`pp_identity_envelope.interpretations`), each part
-  `{rawText, canonicalKey}`, shared at Publish. It replaces what EXPO reads from that line's words.
-- **CODEX's `production.servedWith`:** read only by EXPO's K6, which adds each part as a COOK job.
+  `{rawText, canonicalKey}`, shared at Publish. It replaces what EXPO reads from that line's words. **Not in use:** the
+  shared plan holds 0 composition events and `snapshots/latest.json` none. The chili cheese dogs' parts exist only in
+  `tests/dish_parts_editor_gate.mjs`.
+- **CODEX's `production.servedWith`:** read by EXPO's K6, which adds each part as a job. **In use:** 8 shared Library
+  records (`shared-library` `571b144`):
 
-None of them is in use: the shared plan holds 0 composition events, `snapshots/latest.json` holds none, and
-`library_shared.json` holds no `servedWith`. The Wk1 THU chili cheese dogs' parts exist only in
-`tests/dish_parts_editor_gate.mjs`. So there is nothing to migrate, and this is the cheapest moment to choose one owner.
+  | Recipe | Served with |
+  | --- | --- |
+  | Beef Donburi; Mushroom Donburi (Vegan) | Plain Rice (Rexdale) |
+  | Bolognese Sauce; Vegan Bolognese; Vegan White Chili | Pasta |
+  | Plain Basa / Plain Chicken Leg / Plain Tofu with Rice and Vegetables (soft plates) | Plain Rice (No Added Salt); Plain Stir-fried Vegetables |
+
+"Served with" says something real that no other owner says: **this recipe usually comes with that one.** That is
+knowledge about the recipe (CODEX's), not a statement of what is on this week's plate (DOOR's). The final state keeps it as
+a suggestion, not as a planner.
 
 ## 2. The final state
 
@@ -41,128 +63,178 @@ One owner per fact:
 | Fact | Owner | Where |
 | --- | --- | --- |
 | What the meal is called | DOOR | the menu words (Rex's words) |
-| What is on each plate (regular, vegan, halal), item by item | DOOR | the dish boxes and "Also on the plate", each linked to one CODEX record |
-| What is in each item: allergens, label read or not, halal | CODEX | the record (DOOR's ticks on a typed item until it has one) |
-| How an item is made: bought or cooked, its chain, default kitchen | CODEX | the record's production facts |
+| What is on each plate (regular, vegan, halal), item by item | DOOR | the dish boxes and "Also on the plate", each linked to one CODEX record or typed |
+| What is in each item: allergens, label read or not, halal | CODEX | the record; DOOR's answer for a typed item |
+| How an item is made: bought or cooked, its chain, default kitchen | CODEX | the record's production facts; EXPO's setup for a typed item (C7) |
+| What a recipe usually comes with | CODEX | `servedWith`, shown in DOOR as a suggestion |
 | When and where each item is made this cycle: day, kitchen, van, quantity | EXPO | its plan, and Job panel changes for exceptions |
 | What staff see | HUB | EXPO's published board |
 
 What changes for people:
-- **DOOR** is the one place to say what is on a plate. A dish that is several things (the chili cheese dogs) lists each
-  item. A different plate (halal, vegan) can have its own version of an item or go without it, as line versions do today.
-- **EXPO** plans each item on DOOR's plate as its own job, by its recipe, and stops guessing from words wherever DOOR has
-  linked a recipe. Words are read only for a box DOOR left typed.
+- **DOOR** is the one place to say what is on a plate. A dish that is several things lists each item. A different plate
+  (halal, vegan) can have its own version of an item or go without it, as line versions do today. When a main is linked to
+  a recipe CODEX says usually comes with something, DOOR offers it: "Bolognese Sauce usually comes with Pasta. Add it to
+  the plate?"
+- **EXPO** plans each linked item on DOOR's plate as its own job, by its recipe, with today's refusals kept. Words are
+  read only for a box DOOR left typed.
 - **EXPO's own parts editor goes.** Every place that offered "Made of parts…" offers "Change what's on the plate in
   DOOR →", opening that meal (`#menu-config/edit/<week>/<DAY>/<period>`).
-- **Food that is not on the menu** (events, staff meals) stays a hand-added EXPO job, flagged by A9 as not on DOOR's menu.
-- **Exceptions for one date** stay Job panel changes (ruling R2 of the dish-parts plan).
+- **Food that is not on the menu** (events, staff meals) stays a hand-added EXPO job, flagged by A9.
+- **Exceptions for one date** stay Job panel changes (dish-parts ruling R2).
 
-## 3. What "Made of parts" can do that DOOR cannot yet, and how each is covered
+## 3. What "Made of parts" and "served with" do today, and where each goes
 
 | Capability | Final home | Slice |
 | --- | --- | --- |
 | More than one item on a plate | DOOR "Also on the plate" as a list | F1 |
-| The parts replace what EXPO reads from the words | EXPO plans from DOOR's links; words only for typed boxes | F2 |
-| A different set of parts on each plate | DOOR line versions and the vegan and halal "also gets" boxes; EXPO plans a swap instead of a needs-a-plan card | F1, F2 |
-| One batch for an item on several plates (R1) | EXPO's existing de-duplication by recipe key | F2 (kept) |
-| A part with no recipe | A CODEX record; until then a needs-a-plan card, never a guess | F3 |
-| A new CODEX record EXPO can plan without a curated entry | CODEX production facts read by `_hubImportedRecipe` | F3 |
+| The parts replace what EXPO reads from the words | EXPO plans from DOOR's links; words only for typed boxes | F2b |
+| A different set of parts on each plate | DOOR line versions and the "also gets" lists; EXPO plans a swap | F1, F2b |
+| One batch for an item on several plates (R1) | EXPO's de-duplication by recipe key, kept | F2b |
+| A part with no recipe | A typed item (§4) | F1, F2b |
+| A new CODEX record EXPO plans without a curated entry | CODEX production facts read by `_hubImportedRecipe` | F3 |
+| A recipe's usual companions (served with) | A DOOR suggestion when the main is linked | F6 |
+| The companions of the kitchen's alternative plates (soft plates), which DOOR keeps as words | K6 keeps planning these until the alternative plates are items (C8) | F6 |
 | Parts follow the dish when DOOR moves it (R2) | Already: the item travels with the meal record | none |
-| Anyone can change parts, shared, undoable (R4) | DOOR's Edit Menu (Save, Undo the last save, the change log) | F1 |
-| "Parts no longer match the menu" | DOOR's own check: an item names a recipe the list no longer holds | F1 |
-| Board preview of parts | DOOR's What changes, then EXPO's board after publish | none |
+| Anyone can change parts, shared, undoable (R4) | DOOR's Edit Menu: Save, Undo the last save, the change log (C2) | F1 |
+| "Parts no longer match the menu" | DOOR: an item whose recipe left the list is named on the meal | F1 |
 
-Never held by "Made of parts", and unchanged: day, kitchen, van, quantity and notes per part (the recipe and the Job panel
-own them).
+Never held by either, and unchanged: day, kitchen, van, quantity and notes per part.
 
-## 4. Slices
+## 4. A dish with no CODEX recipe (a typed item)
 
-### F1, DOOR: "Also on the plate" holds a list
-- Store `platextras` as a list of item records (`[{recipeName|manual, recipeId, flags, labelUnchecked, inName:false, lines}]`).
-  A stored single record is read as a list of one; Save writes the list. EXPO already reads a list (`_doorPlateExtras`).
-- Rewrite the readers that assume one record: `_slotText`, `doorPlateItemsLine`, the main-swap plate check, slot carry-over,
-  the box lists for allergens and plating, the plate label check, the Save-ask snapshot and What changes.
-- Remove the one-item refusal (`DOOR_PLATE_ITEM_FULL`). Each item asks P1's question once; an answer moves only that item.
-- Each item has its own line versions (vegan, halal: gets this, gets instead, doesn't get it), with #314's defaults.
-- The vegan and halal "also gets" boxes (`vegextras`, `halalextras`) are lists of linked items too, so a plate can have an
-  item the regular plate does not.
-- A linked item whose recipe has left today's list is named on the meal, as a typed dish is ("not on the recipe list").
-- Gate, red on `main`: two and three items, each asked, each line version, allergens and plate facts adding up, the
-  plating sheet line, open and Save of every published meal unchanged (no meal carries a list yet), Rex's import carrying
-  the list.
+A typed item is allowed and safe; it is unfinished until a recipe is linked.
+- **DOOR:** the item is on the plate like any other. Its allergens are the answer DOOR asks for ("What does it contain?"
+  until ticked or "Nothing to declare"); a bought item can carry "label not checked", so allergic residents read "check
+  label" on the plating sheet. A typed item never makes a plate "answered" (A3b): the vegan and halal floor stays.
+- **EXPO, one rule for every typed box** (today a typed main is read by its words, sometimes by a loose match, while a
+  typed plate item is a needs-a-plan card): a typed item is planned only when its words exactly name a recipe or one of
+  EXPO's known spellings (`NAME_ALIASES`); otherwise it is a needs-a-plan card. Never a loose match. F2a counts how each of
+  today's typed boxes (137) is read, and every loose match is ruled before F2b switches.
+- **How it is made (C7):** EXPO's new-dish setup stays the quick path, so a supervisor can plan a dish today; EXPO shows it
+  as "not in CODEX yet". Once a CODEX record exists and DOOR's box is linked to it, CODEX's facts win and EXPO's answer is
+  set aside (kept for Undo).
+- **HUB:** the card shows the dish with no recipe button and no warning (B9b).
+- **The way out:** DOOR's "Link to …?" offers a matching recipe; after F3, a new CODEX record plans with no EXPO setup.
 
-### F2, EXPO: plan the plate from DOOR's links
-Today EXPO plans from the words, takes the main box's link as its identity (`_structuredMainIdentity`), and already measures
-every box against the words in the identity shadow (`window.__MENU_IDENTITY_SHADOW__`). F2 makes the links the plan.
-- **F2a, measure.** A census of today's published menu: for every box of every meal, does the link agree with what EXPO
-  plans from the words? Each disagreement is listed in a receipt and ruled one by one (a wrong link is fixed in DOOR; a
-  wrong word reading is the finding). No board change.
-- **F2b, switch.** For each line, every linked box is planned as its own job by its recipe ID; words are read only for
-  boxes with no link. Line versions that swap an item are planned, not turned into a needs-a-plan card. De-duplication
-  by recipe key stays, so an item on several plates is one batch. An item with no recipe ID is a needs-a-plan card.
-- Gate: `ux_diff` on today's menu shows only the changes F2a ruled, and nothing else. Both P2 gates stay green.
-- Order: F2b ships only after every F2a disagreement is ruled.
+## 5. Slices
+
+### F1a, DOOR: older pages leave a list alone
+- A DOOR page that finds a list in any list box (`platextras`, `vegextras`, `halalextras`) refuses to open that meal for
+  editing: "This meal was changed by a newer DOOR. Reload to edit it." It ships one release before F1, so every page that
+  could meet a list knows to refuse. Rex's import and the sort screen skip such a meal the same way.
+- Gate, red on `main`: a meal holding a list cannot be saved by this build; every published meal opens as before.
+
+### F1, DOOR with HUB, CODEX and EXPO: list boxes hold lists
+- **Store:** `platextras`, `vegextras` and `halalextras` hold a list of item records
+  (`[{recipeName|manual, recipeId, displayText, flags, labelUnchecked, declared, inName:false, lines}]`). A single stored
+  record is read as a list of one; Save writes the list.
+- **DOOR readers to rewrite** (each with a gate case): `_slotText`, `_buildSlotSnapshot`, `doorPlateItemsLine`, the
+  main-swap plate check, slot carry-over, the box id lists for allergens and plating, the halal plate's allergens, the
+  plate label check, the sort screen (`DOOR_SORT_BOX_IDS`), A7's lead check (`DOOR_LEAD_SLOT_IDS`), A2's removal owners,
+  A3b's answered-plate rule (one dish per item), typed-dish answers, A10's three-way merge (per item, not the whole box),
+  the stale-slots guard, the `_meal` copy dated swaps carry, the Save-ask snapshot, What changes and Rex's import.
+- **HUB, same change set:** `menuLineFlags` reads each item of `vegextras` / `halalextras`, and reads `platextras` on the
+  regular, vegan and halal lines (it leaves `platextras` out today). Gate in HUB's `contract-gates.yml`.
+- **CODEX, same change set:** its DOOR-menu readers (the menu-name lookup and the menu shelf) read each item of a list.
+- **EXPO, same change set:** `vegextras` / `halalextras` join `_MENU_SLOT_IDS`, so the identity shadow stops calling them
+  unknown; the menu hash counts each item and its line versions; the DOOR menu review lists item changes.
+- Remove the one-item refusal (`DOOR_PLATE_ITEM_FULL`). Each item asks P1's question once.
+- A linked item whose recipe has left today's list is named on the meal ("not on the recipe list").
+- Gate, red on `main`: two and three items, each asked, each line version, allergens and plate facts adding up on every
+  plate, HUB's lines, the plating sheet line, every published meal opening and saving unchanged.
+
+### F2a, EXPO: census
+For every box of every lunch and dinner on today's published menu (and the dated swaps' `_meal` slots): the link, the
+shown words, and what EXPO plans today (structure, exact name, known spelling, loose match, nothing). A receipt lists every
+disagreement and every loose match, each to be ruled. Two found already:
+- Wk3 SAT lunch: the regular main "Chicken a la King" is linked to the vegan Garden a la King (the sauce; call C2 of the
+  plate-items plan kept it so). Under F2b it must plan the sauce once, not as a vegan dish.
+- Wk1 MON lunch: the regular main "Breaded Chicken Burgers" is linked to Halal Breaded Chicken Burgers.
+
+No board change.
+
+### F2b, EXPO: plan the plate from DOOR's links
+- Every linked box is planned by its recipe ID, through the same refusals the main box uses today (`_structureWinsSeam`:
+  a work-free shell is refused, a recipe the words name is kept, an unreviewed import is refused).
+- **Not planned from boxes:** `plate` (ticks only), `softalt`, the kitchen's alternative plates (words), and breakfasts
+  (EXPO plans none).
+- Typed boxes follow §4's one rule. Line versions that swap an item are planned, not a needs-a-plan card.
+- A dated swap or special meal is planned from its `_meal` slots by the same rule, on its date.
+- De-duplication by recipe key stays, so an item on several plates is one batch.
+- Gate: `ux_diff` on today's menu shows only the changes F2a ruled. Both P2 gates stay green.
 
 ### F3, CODEX and EXPO: a new record says how it is made
-The strips needed a curated RECIPE_DB entry because EXPO imports a new CODEX record with no archetype, so it planned them as
-a Thursday cook plus a Saturday reheat.
-- EXPO's `_hubImportedRecipe` takes the archetype from the CODEX record's production facts (`chainType`, `type`, `cookSite`):
-  `purchased` with a Rex cook site is a same-day Rex cook; a stew is the advance chain; anything it can't read is a
-  needs-a-plan card, never a guess.
-- The strips' curated entry comes out once the import plans them the same (gate: one same-day Rex job, as P2's P5 check).
-- CODEX's editor asks for the production facts a new record needs before it can be shared (bought or cooked, which
-  chain, which kitchen), in kitchen words.
+The strips needed a curated RECIPE_DB entry because EXPO imports a new CODEX record with no archetype and plans it as a
+Bloor COOK.
+- **Census first:** every recipe EXPO imports from CODEX without curation, what it plans today, and what it would plan from
+  CODEX's facts. A receipt and a `ux_diff` gate.
+- `_hubImportedRecipe` takes the archetype from the record's production facts (`chainType`, `type`, `cookSite`).
+- **The fallback (C9):** a record whose facts it can't read keeps today's Bloor COOK, marked "how it's made: guessed" in
+  What the board needs; never silently. (Alternative: a needs-a-plan card.)
+- The strips' curated entry comes out once the import plans them the same (C6).
+- CODEX's editor asks for the production facts a new record needs before it is shared, in kitchen words.
 
 ### F4, data: the chili cheese dogs on DOOR's plate
-Wk1 THU dinner, through DOOR's own Edit Menu and one publish, using the dish-parts rulings R1, R3, R5, R6, R9 and R10:
-- **Regular:** Pork Sausages (main), Vegan Chili, Toppings, Seasonal Side. **Halal:** Halal Beef Sausages, Vegan Chili,
-  Toppings. **Vegan:** Vegan Hotdog, Vegan Chili, Toppings, Seasonal Side. Buns are stock, no item (R5).
-- Vegan Chili is one 80 lb batch for every plate (R1, R9), bagged and sent cold on the AM van the day before (R3). EXPO
-  already plans it that way (dish-parts P0).
-- Toppings is a CODEX record holding the cheese and the rest, with its allergens (call C3).
-- Rex's words stay ("Chili Cheese Hot Dog, Seasonal Side"). Every new item answers P1's question with "It's part of the dish".
-- Gate: the meal's allergens on each plate, the board's jobs (one chili batch, one dog job per plate), routing counts
-  unchanged.
+Wk1 THU dinner, through DOOR's Edit Menu and one stamped publish, using dish-parts rulings R1, R3, R5, R6, R9 and R10:
+- **Regular:** Pork Sausages (main, shown as "Chili Cheese Hot Dog"), Vegan Chili, Toppings, Seasonal Side.
+  **Halal:** Halal Beef Sausages, Vegan Chili, Toppings. **Vegan:** Vegan Hotdog, Vegan Chili, Toppings, Seasonal Side.
+- The main box keeps Rex's words as its shown words, so Save keeps "Chili Cheese Hot Dog, Seasonal Side" (D4).
+- Buns are stock, no item (R5): the meal keeps its Gluten in the plate box ("On the plate but no dish names it").
+- Vegan Chili is one 80 lb batch for every plate (R1, R9), bagged and sent cold on the AM van the day before (R3).
+- Toppings is one CODEX record holding the cheese and the rest, with its allergens (C3).
+- Gate: each plate's allergens (Gluten from the bun included), the board's jobs (one chili batch, one dog job per plate),
+  routing counts unchanged.
 
 ### F5, EXPO: "Made of parts" retires
-- Every entry point (What the board needs rows, the new-dish wizard, the Job panel line, the meal-parts row) offers "Change
-  what's on the plate in DOOR →" instead.
+- Every entry point offers "Change what's on the plate in DOOR →" instead.
 - Removed: the parts editor, the composition reader in `_readMealComponents`, My Changes' "Dish parts" section and the
   "parts no longer match the menu" row. A shared composition record that still arrives is refused out loud (a toast and
   the console), never applied.
 - The identity envelope keeps its other kinds (aliases, accepted plans).
-- Gate: no "Made of parts" path left; the chili cheese dogs plan from DOOR the same as F4's gate; `ux_diff` 0/0/0.
+- Gate: no "Made of parts" path left; `ux_diff` 0/0/0.
 
-### F6, CODEX and EXPO: `servedWith` retires
-- CODEX's editor no longer offers "served with"; the contract marks the field retired; the feed stops writing it.
-- EXPO's K6 (`_setDishPartsFromLibrary`, `_appendDishParts`) is removed.
-- Order: CODEX stops writing first, then EXPO stops reading. No record carries it today.
+### F6, CODEX, DOOR and EXPO: "served with" becomes a suggestion
+- **Census first:** every job K6 adds on today's board, which recipe it came from, and whether DOOR's plate already names
+  it.
+- **DOOR:** linking a main whose CODEX record lists `servedWith` offers each companion once, under the box: "Bolognese
+  Sauce usually comes with Pasta. Add it to the plate?" (Add puts it in the side box of its role, linked; Not this time
+  remembers nothing). Nothing is added by itself.
+- **EXPO's K6 narrows:** it stops adding companions to DOOR's regular, vegan and halal plates once F2b plans those plates
+  from DOOR. It keeps planning the companions of the kitchen's alternative plates (the soft plates), which DOOR keeps as
+  words, until those plates are items (C8).
+- For each of today's 8 records, the census rules where the companion lives: a DOOR box on the meals that serve it, or K6
+  for an alternative plate.
+- Gate: `ux_diff` shows only the ruled moves; no companion leaves the board without a home.
 
 ### F7, optional: HUB shows a plate item under its dish
-The P4 mockup showed the strips under Chicken a la King on HUB. EXPO would send an additive `servedWith` dish name on a
-plate item job; HUB would group it under that dish. Needs call C5. No required key, `_schemaVersion` stays 2.
+EXPO sends an additive `servedWith` dish name on a plate item job; HUB groups it under that dish. No required key;
+`_schemaVersion` stays 2. Needs C5.
 
-## 5. Order and safety
-- F1, F2a and F3 can run side by side. F2b waits for F2a's rulings. F4 waits for F1, F2b and F3. F5 waits for F4, so the
-  chili cheese dogs always have a home. F6 waits for F5.
-- Every DOOR data change goes through Edit Menu's Save and one stamped publish. EXPO is republished once after each.
+## 6. Order and safety
+- F1a first; F1 one release later. F2a and the F3 census can run alongside. F2b waits for F2a's rulings and C1. F4 waits for
+  F1, F2b and F3. F5 waits for F4 and C2. F6's EXPO part waits for F2b.
+- A change to what DOOR publishes updates HUB, CODEX and EXPO in the same change set, or fails loud.
+- Every DOOR data change goes through Edit Menu's Save and one stamped publish; EXPO is republished once after each.
 - No slice removes a warning. A typed item with no answer stays "not answered"; a label not read stays "check label".
-- Older apps: a DOOR page still on `.167` reads a list as its first item until it reloads (W3d's stale-tab reload). EXPO
-  already reads a list. HUB reads nothing new until F7.
 
-## 6. Calls for Jason
+## 7. Calls for Jason
 
 | Call | Question | Lean |
 | --- | --- | --- |
-| C1 | EXPO plans from DOOR's links, reading words only for typed boxes (F2)? | Yes, after the census |
-| C2 | Only DOOR changes what is on a plate; EXPO's parts editor goes (F5)? This drops R4's "anyone in EXPO". | Yes; leads edit in DOOR |
+| C1 | EXPO plans from DOOR's links, reading words only for typed boxes (F2b)? | Yes, after the census |
+| C2 | Only DOOR changes what is on a plate; EXPO's parts editor goes (F5)? This replaces R4's "anyone in EXPO". | Yes; leads edit in DOOR |
 | C3 | Toppings as one CODEX record (cheese and the rest), or each topping its own item? | One record |
-| C4 | Retire CODEX's `servedWith` (F6)? | Yes |
+| C4 | "Served with" becomes a DOOR suggestion, and K6 stops planning DOOR's plates (F6)? | Yes |
 | C5 | HUB groups a plate item under its dish (F7)? | Later, after F4 is in use |
-| C6 | Keep the strips' curated EXPO entry once F3 lands? | No, remove it |
+| C6 | Remove the strips' curated EXPO entry once F3 lands? | Yes |
+| C7 | A typed dish: EXPO's setup records how it is made until a CODEX record is linked? | Yes, shown as "not in CODEX yet" |
+| C8 | Make the kitchen's alternative plates (soft, gluten free, diabetic…) items too, so K6 can retire? | Later; K6 keeps them until then |
+| C9 | F3's fallback for a CODEX record EXPO can't read: Bloor COOK marked "guessed", or a needs-a-plan card? | Bloor COOK, marked |
 
-## 7. Risks
+## 8. Risks
 - **F2b moves the board.** The census turns every move into a ruled line before it ships.
-- **A wrong DOOR link plans the wrong food.** Today a wrong link only mislabels; after F2b it plans. The census, A9's check
-  and DOOR's recipe search refusals are the guard.
+- **A wrong DOOR link plans the wrong food.** Today a wrong link on a side only mislabels; after F2b it plans. The census,
+  the kept refusals, A9 and DOOR's recipe search refusals are the guard.
+- **A list read as one record somewhere not found.** F1's gate opens and saves every published meal, HUB's and CODEX's
+  readers are gated, and F1a stops older DOOR pages.
 - **More items, more questions in DOOR.** P1's question asks once per item and only when the item is not in the name.
