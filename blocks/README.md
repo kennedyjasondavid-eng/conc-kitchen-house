@@ -125,11 +125,11 @@ test(`the ${NAME} block is HOUSE's, byte for byte`, () => {
 
 ## Where each app carries them
 
-Filled in as each slice lands (the plan's §0 owns the status):
+Filled in as each slice lands (the plan's §0 owns the status; checked 2026-11-30):
 
 | App | K0 kept copies | A1 storage alarm |
 | --- | --- | --- |
-| HUB (`CONC_Production_Hub.html`) | K1 (first wave) | A1 |
-| EXPO (`index.html`) | K2 | A1 |
-| DOOR (`index.html`) | K3 | A1 |
-| CODEX (`index.html`) | K4 | A1 |
+| HUB (`CONC_Production_Hub.html`) | **carries it**: K1, conc-kitchen-hub #88 (`b2a8232`) | **carries it**: conc-kitchen-hub #89 (`3d8d3a1`) |
+| EXPO (`index.html`) | K2, not yet (next in the EXPO storage session) | not yet (next in the same session) |
+| DOOR (`index.html`) | K3, not yet (after K2) | **carries it**: conc-kitchen-door #324 (`388bf1b`, v31-standard.174) |
+| CODEX (`index.html`) | K4, not yet (blocked 2026-11-30) | not yet (blocked 2026-11-30) |

@@ -59,15 +59,15 @@ The quick wins (Q1, Q2, Q4, A1) don't depend on 1–5.
 
 | Slice | What | Repo | Frees (on Jason's Edge) | State |
 | --- | --- | --- | --- | --- |
-| H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | Merged, #151 (`f8dd06d`); second review folded |
-| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Ruled (Q-A: hold it); in progress (session started 2026-11-30) |
-| Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | In progress (this plan's session, 2026-11-30) |
-| Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | Ruled (Q-G: 90 days); in progress (session started 2026-11-30) |
-| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Ruled (Q-H: 70% / 85%, "tell Jason"); in progress (session storage-k0-a1, 2026-11-30) |
-| K0 | The kept-copy block: one IndexedDB store of published files, keyed by address | HOUSE | — | Ruled (Q-B, Q-C, Q-D); in progress (session storage-k0-a1, 2026-11-30) |
-| K1 | HUB reads its published files through the block (first wave) | HUB | about 800K | Ruled (Q-K, Q-L: first wave); not started |
-| K2–K4 | EXPO, DOOR, CODEX the same | each app | about 930K together | Not started (after K1; K2 after EXPO #705) |
-| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | unknown until counted on real data | Not started (after EXPO #705) |
+| H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | Merged, #151 (`f8dd06d`); amended by #153 (second review) and #154 (Q-M ruled) |
+| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Ruled (Q-A: hold it); in progress, EXPO #707 (v9.49.183, waiting on CI) |
+| Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | **Merged**, HUB #87 (`bff8f9c`) |
+| Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | **Merged**, DOOR #323 (`4b4af17`, v31-standard.173): the repository log went from 351,514 to 271,147 characters |
+| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Ruled (Q-H). Block **merged**, HOUSE #155 (`1197a3a`); DOOR **merged**, #324 (`388bf1b`, v31-standard.174); HUB **merged**, #89 (`3d8d3a1`); EXPO next in the Q1 session; CODEX blocked (below) |
+| K0 | The kept-copy block: one IndexedDB store of published files, keyed by repository and path | HOUSE | — | Ruled (Q-B, Q-C, Q-D); **merged**, HOUSE #155 (`1197a3a`; `blocks/`) |
+| K1 | HUB reads its published files through the block (first wave) | HUB | about 800K | Ruled (Q-K, Q-L); **merged**, HUB #88 (`b2a8232`): HUB's copies in browser storage go from 341,686 characters to 0 on the fixed example. Proven-seams row 12 is in the registry with HUB as its first user |
+| K2–K4 | EXPO, DOOR, CODEX the same | each app | about 930K together | K2 EXPO: next in the Q1 session, after A1-EXPO (and after EXPO #705). K3 DOOR: not started (after K2). K4 CODEX: **blocked**, this computer's CODEX clone is broken under OneDrive |
+| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | unknown until counted on real data | Not started; in the Q1 session after K2 (and after EXPO #705) |
 | C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | **Held until Q-F's trigger (Q-M, ruled)** |
 | C2 | ~~CODEX older recipe history to IndexedDB~~ | CODEX | — | **Dropped** (Q-J, ruled 2026-11-30) |
 
