@@ -13,7 +13,7 @@ This plan owns the line's status (§0). Each slice is one PR in its own repo, wi
 | P2a + P2b | A9 and needs-a-plan read DOOR's `platextras`; EXPO plans each such item by recipe ID (one PR if small) | EXPO | Done (EXPO #701, v9.49.179; with a curated `rexFreshCook` RECIPE_DB entry for the strips, since EXPO imports a new CODEX record with no archetype) |
 | P3 | Fajita Chicken Strips record put right: halal, bought, label `null`, chain `purchased` (no thaw, bag or Bloor step) | CODEX | Done (CODEX #442, edition 2026-11-30-fajita-strips-p3; shared-library copy `571b144`) |
 | P4 | Wk3 SAT lunch's data: the strips in "Also on the plate"; the loose Chicken tick moves onto them; EXPO's hand-added job goes | DOOR, then EXPO | DOOR done (DOOR #316, publication 74); then Jason removes EXPO's hand-added job when EXPO offers it, and republishes EXPO |
-| P5 | Retire EXPO's "Made of parts" for DOOR's plate; adding menu food in EXPO points to DOOR | EXPO | **Later, needs Jason** |
+| P5 | Retire EXPO's "Made of parts" for DOOR's plate | EXPO | **Moved:** `docs/HOUSE_PLATE_FINAL_STATE_PLAN_2026-11-30.md` owns this from here (F0 to F7) |
 
 **Independent review (FIX FIRST), folded 2026-11-30** (rulings by the coordinator, on Jason's "follow leans"):
 - P1 asks whenever the new item is not already a whole piece of the name. The share-a-word test never asked on the trigger case.
