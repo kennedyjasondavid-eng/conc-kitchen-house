@@ -32,8 +32,8 @@ Before and after mockups of every screen this plan touches: https://claude.ai/ar
 | F4 | The chili cheese dogs move onto DOOR's plate (data) | Done (DOOR #327, publication 78: Vegan Chili linked, Toppings typed and label not checked; C3 ruled 2026-11-30: Toppings stays vague, no CODEX record yet) |
 | F5 | EXPO's "Made of parts" retires; its entry points open DOOR | Done (EXPO #709, v9.49.189: editor retired; #712, v9.49.190: reader and hot dog splits removed, dog spellings, Sub Bun no-production) |
 | F6 | CODEX's "served with" becomes a suggestion in DOOR; EXPO's K6 narrows | Done (EXPO census and K6 #706, v9.49.185; DOOR #326, v31-standard.175; CODEX #446; Wk4 SUN pasta data DOOR #325, publication 77) |
-| F7 | HUB shows a plate item under its dish | EXPO, HUB | Not started (ruled C5: in scope) |
-| F8 | The kitchen's alternative plates become plate cards with items, suggested by plate logic | DOOR, EXPO, HUB | DOOR done (#320, v31-standard.170); EXPO and HUB to do |
+| F7 | HUB shows a plate item under its dish | EXPO, HUB | Done (HUB #90 reader: "Goes with <dish>" on every surface; EXPO #713, v9.49.191: `servedWith` on plate item jobs and chain steps) |
+| F8 | The kitchen's alternative plates become plate cards with items, suggested by plate logic | DOOR, EXPO, HUB | Done (DOOR #320, v31-standard.170; EXPO #714, v9.49.192: plans a plate's own items, `servedWith` names the plate; HUB needs no change, it reads `servedWith`) |
 
 **Rulings, Jason 2026-11-30:** "follow leans on all calls, implement; do C5 and C8 as part of this (system is unified, alt
 plates get the same look and feel just as optional subs with their own plate logic (suggestions) and no CODEX recipes)".
