@@ -127,6 +127,17 @@ This is why **HUB's freshness check compares menu _content_ slot-by-slot, never 
 
 ## Open cross-app lines
 
+- **Shared browser storage (2026-11-30, built 2026-12-01).** Owner: [`docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`](docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md) §0
+  (slice 2 of the 2026-11-19 storage plan). On 2026-11-30 Jason's Edge held 5,234,219 of about 5,242,880 characters in
+  133 items and CODEX said storage is full; about 1.7M were copies of published files kept two or three times, and 539K
+  an old EXPO item read by nothing. **Built:** kept copies moved to one shared IndexedDB store, one per repository and
+  path (K0 HOUSE #155; K1 HUB #88, K2 EXPO #710 and #717, K3 DOOR #328, K4 CODEX #449; proven-seams row 12); HUB keeps
+  only the routing it reads (#87); DOOR's change log keeps 90 days on the computer (#323); EXPO's old autosave is held in
+  IndexedDB (#707); every app shows the cupboard's use at 70% and on screen at 85% (A1: HUB #89, DOOR #324, EXPO #708,
+  CODEX #447). **Census 2026-12-01: 3,227,078 characters, about 62%, in 123 items.** Open: CODEX's merge-base marks
+  held until Q-F's trigger (C1, Q-M); L1b not built (about 82K, Jason to rule); EXPO's `pp_routing_cache` (227K) still
+  in the cupboard, being checked. **Q-F's trigger** (move CODEX's whole Library to IndexedDB): the Library is at 1.22M
+  of the 1.5M line. Every call ruled on its lean 2026-11-30 (C2 dropped).
 - **HOUSE walkthrough fixes (2026-11-28).** Owner: [`docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md`](docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md) §0; 110 friction points frozen in `docs/HOUSE_WALKTHROUGH_FRICTION_LOG_2026-11-28.md` (90, then 20 from the same day's deep dives). Seven P1s: five in DOOR's menu editor or the DOOR → EXPO seam (allergens stored on the main dish, typed replacements keeping old ticks, text-only halal plates, replaced dishes keeping old words, a too-late one-date change published), and two from the deep dives (a Needs Review answer lost at Generate, slice A0, first; two computers saving one meal lose a save, A10). Rulings W1–W6 on the leans. A0, A1, A2, A10, B8a and A6 done, and A5's code (DOOR #295–#300, EXPO #695, 2026-11-28); A5's data part waits on a call (the five halal dishes' allergens).
 - **Week 4 new menu (2026-11-11/12).** Rex's new Week 4 ("Week 4 Kitchen (Mod)": donburi, kimchi fried rice, tandoori moved to Tue, lasagna to Thu, tacos to Fri) is live in DOOR, CODEX, EXPO and HUB, done in-app. Notes: `Week4_Setup_Friction_Notes_2026-11-11.md` (OneDrive, a novice's view; about 35 items, the case study). DOOR's item 18 and EXPO's 26e were fixed by DOOR #189 and EXPO #617; the import items were fixed by DOOR #190 (merged, .68). Al pastor, carnitas and the bolognese pair re-timed in EXPO (Jason, 2026-11-12; HUB row above); the stray Wk4 TUE Carnitas Sauce job for Wk4 FRI lunch is gone. **Week 4 closed 2026-11-12** except: the kimchi is vegetarian (no Fish or Shellfish; Jason, 2026-11-12); the CODEX cook minutes are set (CODEX row). The kimchi shape gap is fixed (EXPO #619) and recorded in-app. **Week 4 is closed.** Follow-ups: DOOR, say which week, dates and tab an upload read (friction item 3), done by DOOR #191 (.69, 2026-11-13); HOUSE, design one guided path for a new menu week (item 28): plan `docs/HOUSE_NEW_WEEK_PATH_PLAN_2026-11-13.md` (merged #90; its 9 questions ruled on the leans by Jason 2026-11-13; slice 1, the read-only Week tracker `week.html` (linked from the HOUSE page footer), merged #92 2026-11-13; next slices are DOOR's and CODEX's "What's left" lists, plan §6).
 - **CODEX portions follow-ups (2026-11-12).** From the portions pass (CODEX row); nothing started.
@@ -243,7 +254,7 @@ not a statement that a new feed has been published.
   changes it — never automatically.
 - **localStorage = the user's live state.** Repo JSON files are snapshots the push writes for the rest
   of HOUSE to consume. Never blow away a cache on deploy. All HOUSE apps share one github.io origin, so
-  they share one origin's storage quota (3.55M of about 5M characters used on Jason's Edge, 2026-10-31):
+  they share one origin's storage quota (about 62%, 3.23M of 5.24M, on Jason's Edge 2026-12-01, after the shared storage line):
   write through each app's quota-safe seam (`HOUSE_PROVEN_SEAMS.md` row 1).
 - **Deploys / merges are Jason-gated.** Deterministic rendering: same data → same display.
 - **LOCAL-machine rule (does NOT apply in a fresh cloud/work-account clone):** on Jason's own machine
