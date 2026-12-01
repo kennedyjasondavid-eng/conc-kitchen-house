@@ -57,7 +57,7 @@ The quick wins (Q1, Q2, Q4, A1) don't depend on 1–5.
 
 ## 0. Status
 
-**Closed 2026-12-01.** Every slice Jason ruled is merged except C1 (held, Q-M) and L1b (not built; Jason to rule).
+**Closed 2026-12-01.** Every slice Jason ruled is merged except C1 (held, Q-M); L1b is skipped (Jason, 2026-12-01: "Yes, skip it"; revisit with Q-F).
 The cupboard on Jason's Edge went from **5,234,219** characters (full, 2026-11-30) to **3,227,078** (about **62%**,
 2026-12-01), below the alarm's 70% line.
 
@@ -73,7 +73,7 @@ The cupboard on Jason's Edge went from **5,234,219** characters (full, 2026-11-3
 | K2 | EXPO the same | EXPO | part of 930K | **Merged**, EXPO #710; K2b #717 (`2ceac5b`, v9.49.195) moved `pp_shared_state_cache` (the shared plan's copy) to EXPO's own store, with all 42 shared-plan gates green. `pp_routing_cache` (227,479) was still in the cupboard in the 2026-12-01 census; the EXPO session is checking why |
 | K3 | DOOR the same | DOOR | part of 930K | **Merged**, DOOR #328 (`d8a154b`, v31-standard.176) |
 | K4 | CODEX the same | CODEX | small | **Merged**, CODEX #449 (`a26ba82`) |
-| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | about 82K today | L1a **merged**, EXPO #711 (the read-only count, below). **L1b not built**: small gain; Jason to rule |
+| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | about 82K today | L1a **merged**, EXPO #711 (the read-only count, below). **L1b: Skipped (Jason, 2026-12-01: 'Yes, skip it'); revisit with Q-F** |
 | C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | **Held until Q-F's trigger (Q-M, ruled)** |
 | C2 | ~~CODEX older recipe history to IndexedDB~~ | CODEX | — | **Dropped** (Q-J, ruled 2026-11-30) |
 
@@ -93,13 +93,13 @@ The cupboard on Jason's Edge went from **5,234,219** characters (full, 2026-11-3
 
 **L1's count** (`ledgerArchiveCensus()`, Jason's Edge, 2026-12-01): 407 changes, 61 replaced, 1 old enough to
 archive, **0 archivable today**, held back by `pp_shared_acceptance_receipts` (1). L1b (moving receipts with their
-changes) would free about 82K. Not built: a small gain for a change to the shared-plan proof; Jason to rule.
+changes) would free about 82K. Skipped (Jason, 2026-12-01: 'Yes, skip it'); revisit with Q-F: a small gain for a change to the shared-plan proof.
 
 **Q-F's trigger** (move CODEX's whole Library): the Library is at **1.22M** of the 1.5M line; the cupboard is at 62%
 of the 70% line. Neither is met.
 
 The earlier estimates (made before the quick fix): quick wins alone about 84%, with K0 and K1 about 69%, the whole plan
-about 51%. The close-out reads 62% with C1 and L1b not built and `pp_routing_cache` still in the cupboard.
+about 51%. The close-out reads 62% with C1 held, L1b skipped and `pp_routing_cache` still in the cupboard.
 
 ## 1. What was measured
 

@@ -135,7 +135,7 @@ This is why **HUB's freshness check compares menu _content_ slot-by-slot, never 
   only the routing it reads (#87); DOOR's change log keeps 90 days on the computer (#323); EXPO's old autosave is held in
   IndexedDB (#707); every app shows the cupboard's use at 70% and on screen at 85% (A1: HUB #89, DOOR #324, EXPO #708,
   CODEX #447). **Census 2026-12-01: 3,227,078 characters, about 62%, in 123 items.** Open: CODEX's merge-base marks
-  held until Q-F's trigger (C1, Q-M); L1b not built (about 82K, Jason to rule); EXPO's `pp_routing_cache` (227K) still
+  held until Q-F's trigger (C1, Q-M); L1b skipped (about 82K; Jason, 2026-12-01: "Yes, skip it"; revisit with Q-F); EXPO's `pp_routing_cache` (227K) still
   in the cupboard, being checked. **Q-F's trigger** (move CODEX's whole Library to IndexedDB): the Library is at 1.22M
   of the 1.5M line. Every call ruled on its lean 2026-11-30 (C2 dropped).
 - **HOUSE walkthrough fixes (2026-11-28).** Owner: [`docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md`](docs/HOUSE_WALKTHROUGH_FIX_PLAN_2026-11-28.md) §0; 110 friction points frozen in `docs/HOUSE_WALKTHROUGH_FRICTION_LOG_2026-11-28.md` (90, then 20 from the same day's deep dives). Seven P1s: five in DOOR's menu editor or the DOOR → EXPO seam (allergens stored on the main dish, typed replacements keeping old ticks, text-only halal plates, replaced dishes keeping old words, a too-late one-date change published), and two from the deep dives (a Needs Review answer lost at Generate, slice A0, first; two computers saving one meal lose a save, A10). Rulings W1–W6 on the leans. A0, A1, A2, A10, B8a and A6 done, and A5's code (DOOR #295–#300, EXPO #695, 2026-11-28); A5's data part waits on a call (the five halal dishes' allergens).
