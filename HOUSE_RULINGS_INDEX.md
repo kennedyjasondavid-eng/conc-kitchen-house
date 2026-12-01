@@ -50,7 +50,7 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 
 ## Shared storage (2026-11-30, all on the leans)
 
-Owner of all 12: [H `docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`](docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md) §12 (Jason: "Yes, all on leans").
+Owner of all 13: [H `docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`](docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md) §12 (Jason: "Yes, all on leans").
 
 | Call | One line |
 | --- | --- |
@@ -66,6 +66,7 @@ Owner of all 12: [H `docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`](docs/HOUSE_S
 | Q-K | HUB may keep its board in the old storage only when IndexedDB can't open (HUB has no built-in board). |
 | Q-L | The kept-copy block and HUB's move go in the first wave with the quick wins. |
 | Q-M | CODEX's merge-base mark (C1) is held until the whole-Library trigger (Q-F); ruled later the same day (Jason: "follow leans"). |
+| L1b | EXPO's archive does not move acceptance receipts with old changes (about 82K); skipped 2026-12-01 (Jason: "Yes, skip it"), revisit with Q-F. |
 
 ## HOUSE walkthrough fixes (2026-11-28, all on the leans)
 

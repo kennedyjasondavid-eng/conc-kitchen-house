@@ -125,11 +125,11 @@ test(`the ${NAME} block is HOUSE's, byte for byte`, () => {
 
 ## Where each app carries them
 
-Filled in as each slice lands (the plan's §0 owns the status; checked 2026-11-30):
+Filled in as each slice lands (the plan's §0 owns the status; checked 2026-12-01):
 
 | App | K0 kept copies | A1 storage alarm |
 | --- | --- | --- |
 | HUB (`CONC_Production_Hub.html`) | **carries it**: K1, conc-kitchen-hub #88 (`b2a8232`) | **carries it**: conc-kitchen-hub #89 (`3d8d3a1`) |
-| EXPO (`index.html`) | K2, not yet (next in the EXPO storage session) | not yet (next in the same session) |
-| DOOR (`index.html`) | K3, not yet (after K2) | **carries it**: conc-kitchen-door #324 (`388bf1b`, v31-standard.174) |
-| CODEX (`index.html`) | K4, not yet (blocked 2026-11-30) | not yet (blocked 2026-11-30) |
+| EXPO (`index.html`) | **carries it**: K2, conc-kitchen-expo #710 and #717 (`2ceac5b`, v9.49.195) | **carries it**: conc-kitchen-expo #708 |
+| DOOR (`index.html`) | **carries it**: K3, conc-kitchen-door #328 (`d8a154b`, v31-standard.176) | **carries it**: conc-kitchen-door #324 (`388bf1b`, v31-standard.174) |
+| CODEX (`index.html`) | **carries it**: K4, conc-recipe-hub #449 (`a26ba82`) | **carries it**: conc-recipe-hub #447 (`3720370`) |

@@ -57,25 +57,49 @@ The quick wins (Q1, Q2, Q4, A1) don't depend on 1–5.
 
 ## 0. Status
 
+**Closed 2026-12-01.** Every slice Jason ruled is merged except C1 (held, Q-M); L1b is skipped (Jason, 2026-12-01: "Yes, skip it"; revisit with Q-F).
+The cupboard on Jason's Edge went from **5,234,219** characters (full, 2026-11-30) to **3,227,078** (about **62%**,
+2026-12-01), below the alarm's 70% line.
+
 | Slice | What | Repo | Frees (on Jason's Edge) | State |
 | --- | --- | --- | --- | --- |
-| H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | Merged, #151 (`f8dd06d`); amended by #153 (second review) and #154 (Q-M ruled) |
-| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | Ruled (Q-A: hold it); in progress, EXPO #707 (v9.49.183, waiting on CI) |
+| H0 | This plan; the 2026-11-19 plan points here for slice 2 | HOUSE | — | **Merged**, #151 (`f8dd06d`); amended by #153 (second review), #154 (Q-M ruled), #156 (status, proven-seams row 12) |
+| Q1 | EXPO moves the unread `pp_autosave` into IndexedDB once (a held copy, nothing deleted) | EXPO | 539K | **Merged**, EXPO #707 |
 | Q2 | HUB keeps only the part of the routing file it reads (both writers) | HUB | about 205K | **Merged**, HUB #87 (`bff8f9c`) |
 | Q4 | DOOR's change log keeps the newest 90 days on the computer; the repository keeps all | DOOR | about 80K | **Merged**, DOOR #323 (`4b4af17`, v31-standard.173): the repository log went from 351,514 to 271,147 characters |
-| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | Ruled (Q-H). Block **merged**, HOUSE #155 (`1197a3a`); DOOR **merged**, #324 (`388bf1b`, v31-standard.174); HUB **merged**, #89 (`3d8d3a1`); EXPO next in the Q1 session; CODEX blocked (below) |
-| K0 | The kept-copy block: one IndexedDB store of published files, keyed by repository and path | HOUSE | — | Ruled (Q-B, Q-C, Q-D); **merged**, HOUSE #155 (`1197a3a`; `blocks/`) |
-| K1 | HUB reads its published files through the block (first wave) | HUB | about 800K | Ruled (Q-K, Q-L); **merged**, HUB #88 (`b2a8232`): HUB's copies in browser storage go from 341,686 characters to 0 on the fixed example. Proven-seams row 12 is in the registry with HUB as its first user |
-| K2–K4 | EXPO, DOOR, CODEX the same | each app | about 930K together | K2 EXPO: next in the Q1 session, after A1-EXPO (and after EXPO #705). K3 DOOR: not started (after K2). K4 CODEX: **blocked**, this computer's CODEX clone is broken under OneDrive |
-| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | unknown until counted on real data | Not started; in the Q1 session after K2 (and after EXPO #705) |
+| A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | **Merged**: block HOUSE #155 (`1197a3a`); HUB #89 (`3d8d3a1`); DOOR #324 (`388bf1b`, v31-standard.174); EXPO #708; CODEX #447 (`3720370`) |
+| K0 | The kept-copy block: one IndexedDB store of published files, keyed by repository and path | HOUSE | — | **Merged**, HOUSE #155 (`1197a3a`; `blocks/`) |
+| K1 | HUB reads its published files through the block | HUB | about 800K | **Merged**, HUB #88 (`b2a8232`); proven-seams row 12's first user (#156) |
+| K2 | EXPO the same | EXPO | part of 930K | **Merged**, EXPO #710; K2b #717 (`2ceac5b`, v9.49.195) moved `pp_shared_state_cache` (the shared plan's copy) to EXPO's own store, with all 42 shared-plan gates green. `pp_routing_cache` (227,479) was still in the cupboard in the 2026-12-01 census; the EXPO session is checking why |
+| K3 | DOOR the same | DOOR | part of 930K | **Merged**, DOOR #328 (`d8a154b`, v31-standard.176) |
+| K4 | CODEX the same | CODEX | small | **Merged**, CODEX #449 (`a26ba82`) |
+| L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | about 82K today | L1a **merged**, EXPO #711 (the read-only count, below). **L1b: Skipped (Jason, 2026-12-01: 'Yes, skip it'); revisit with Q-F** |
 | C1 | CODEX keeps a checked "same as this recipe" mark instead of a second full copy in `_sharedSync.base` | CODEX | most of 242K | **Held until Q-F's trigger (Q-M, ruled)** |
 | C2 | ~~CODEX older recipe history to IndexedDB~~ | CODEX | — | **Dropped** (Q-J, ruled 2026-11-30) |
 
-The census was taken **before** the four-item quick fix Jason was given that day, so today's figure is lower; the
-sizes per item are what matters for the slices. With today's data the quick wins (Q1, Q2, Q4: about 0.82M) bring the
-cupboard to about 84%, right at the 85% line, and it grows about 65K a day. With K0 and K1 in the first wave it falls to
-about 69%; the whole plan reaches about 51%, and the files growing fastest (the Library, the menu, the board) no longer
-count against it.
+**The close-out census** (Jason's Edge, 2026-12-01, after reloading every app so each moved its old copies):
+**3,227,078 of about 5,242,880 characters, about 62%, in 123 items** (133 on 2026-11-30). The largest:
+
+| Saved item | App | Characters | Kind |
+| --- | --- | ---: | --- |
+| `concRecipeLibrary` | CODEX | 1,221,280 | working data (recipes) |
+| `pp_canonical_save` | EXPO | 288,543 | working data |
+| `concMenuChangeLog` | DOOR | 279,264 | log, newest 90 days since Q4 |
+| `pp_ledger` | EXPO | 258,535 | working data |
+| `concMenuBase` | DOOR | 247,155 | working data |
+| `pp_routing_cache` | EXPO | 227,479 | kept copy that K2 should have moved; being checked |
+| `concUploadedMenu` | DOOR | 165,726 | working data |
+| `pp_shared_acceptance_receipts` | EXPO | 137,413 | record-keeping |
+
+**L1's count** (`ledgerArchiveCensus()`, Jason's Edge, 2026-12-01): 407 changes, 61 replaced, 1 old enough to
+archive, **0 archivable today**, held back by `pp_shared_acceptance_receipts` (1). L1b (moving receipts with their
+changes) would free about 82K. Skipped (Jason, 2026-12-01: 'Yes, skip it'); revisit with Q-F: a small gain for a change to the shared-plan proof.
+
+**Q-F's trigger** (move CODEX's whole Library): the Library is at **1.22M** of the 1.5M line; the cupboard is at 62%
+of the 70% line. Neither is met.
+
+The earlier estimates (made before the quick fix): quick wins alone about 84%, with K0 and K1 about 69%, the whole plan
+about 51%. The close-out reads 62% with C1 held, L1b skipped and `pp_routing_cache` still in the cupboard.
 
 ## 1. What was measured
 
@@ -466,21 +490,11 @@ byte for byte; K0's database never changes version, so no K slice needs the othe
 - Give HUB a built-in board. Every other app already opens on its built-in copy when the kept-copy step is skipped;
   HUB, which has none, keeps its board in the cupboard when IndexedDB can't open (§4.3, Q-K).
 
-## 11. The ledger line to add
+## 11. The ledger line
 
-Under **Open cross-app lines**:
-
-> - **Shared browser storage (2026-11-30).** Owner: `docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md` §0 (slice 2 of the
->   2026-11-19 storage plan, whose slice 1 is merged in all four apps). On 2026-11-30 Jason's Edge held 5,234,219 of
->   about 5,242,880 characters in 133 items and CODEX said storage is full; about 1.7M were copies of published files,
->   kept two or three times, and 539K an old EXPO item read by nothing. Kept copies move to one shared IndexedDB store,
->   one per file address (K0–K4, proposed proven-seams row 12; HUB first); CODEX's merge-base marks are held (Q-M); DOOR's change log keeps 90 days on the computer; EXPO's archive moves old changes with their receipts; every
->   app shows the cupboard's use at 70% and on screen at 85% (A1). Every call ruled on its lean 2026-11-30 (C2 dropped).
-
-And in **Operating rules**, the localStorage bullet's "(3.55M of about 5M characters used on Jason's Edge, 2026-10-31)"
-becomes "(full on Jason's Edge on 2026-11-30, 5.23M of about 5.24M; see the shared storage line)". Neither edit is
-made in this PR: a clone on Jason's computer holds an uncommitted ledger edit, so these go in with the next ledger pass.
-**Still outstanding** (2026-11-30).
+**Added to the ledger 2026-12-01** (the close-out PR), under **Open cross-app lines**, updated to say the line is built
+and with the close-out census; and the Operating rules figure "(3.55M of about 5M characters used on Jason's Edge,
+2026-10-31)" now reads "(about 62%, 3.23M of 5.24M, on Jason's Edge 2026-12-01, after the shared storage line)".
 
 ## 12. Calls for Jason — all ruled on the leans, 2026-11-30 (Q-M later the same day)
 
