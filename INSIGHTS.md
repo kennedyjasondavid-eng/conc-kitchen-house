@@ -302,3 +302,13 @@ EXPO #565 bound scheduled work to exact recipe IDs. Its seven new gates, its bas
 - Branch on *why* something came back empty, never just on whether it is empty.
 - An empty value from a feed never replaces a filled one.
 - "All my gates pass" is a statement about the fixtures. The question to ask is which real inputs those fixtures stand in for, and whether any gate feeds them in together.
+
+## A surface rises to meet the need, and always shows the way up (2026-12-06 — DOOR meal editor)
+
+Jason's guidance, given often lately and written down here on 2026-12-06: *"I want all the control and granularity in the older version, but with a simplified interface that is only present when needed"*, and *"UI must make it clear to user how to access advanced editing; apps rise to meet the need."* It is guidance for a design pass, not a rule a gate enforces. It came out of DOOR's calmer meal panel (slices a–g). The panel held every control the old editor had and cut what showed on open by about half, but it still drew every empty box, a 25-tick grid and a date row before anyone needed them.
+
+- **Show what the work needs now.** What is settled reads as one line (a linked dish, the date choice, the meal's marks). What is empty is absent until someone adds it. What is wrong opens by itself (a red warning, a box that holds two dishes, a dish nobody has answered).
+- **Never hide control without a sign.** Every closed thing says what it holds and how many things in it need a look. Its way in is a button that names what it does: Open, Change, + Side, Change when. No icon-only controls, nothing reachable only on hover.
+- **Keep one switch that gives back everything.** A visible "Show every box" (or the app's equivalent) opens the full editor at once, for the person who wants all of it.
+- **Simplifying is never removing.** Before and after each pass, open every fold and check that every control the old screen had can still be reached. DOOR's check counted controls and inline handlers on four real meals with every card open. Nothing was lost, and the new screen had 14 more (its open and close buttons).
+- **Measure on the hardest real case.** A panel can look calm on a meal whose dishes are all answered and still be a wall on one that isn't. DOOR's Wk3 Sunday lunch (a meal typed as one line, never split into dishes) looked almost the same after seven slices. Test the fold on the meal that needs the most help.
