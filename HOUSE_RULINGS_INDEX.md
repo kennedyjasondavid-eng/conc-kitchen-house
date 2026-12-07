@@ -26,6 +26,10 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 | Plate items | 2026-11-30 | A meal is its name (Rex's words, kept as written) and what's on the plate (served items, each linking one record of what is in it). DOOR owns the name and the plate, CODEX what each item contains, EXPO how and when each is made, planning from DOOR's plate by recipe ID. | [H `docs/HOUSE_PLATE_ITEMS_PLAN_2026-11-30.md`](docs/HOUSE_PLATE_ITEMS_PLAN_2026-11-30.md) §2; hidden items sit in DOOR's "Also on the plate" box |
 | Plate final state | 2026-11-30 | One owner for what is on a plate: DOOR's plate, every plate (regular, vegan, halal and the kitchen's alternative plates as optional subs with plate-logic suggestions and no CODEX recipes). EXPO plans from DOOR's links; "Made of parts" retires; CODEX "served with" becomes a DOOR suggestion; HUB groups items under their dish. Calls C1–C9 on their leans. | [H `docs/HOUSE_PLATE_FINAL_STATE_PLAN_2026-11-30.md`](docs/HOUSE_PLATE_FINAL_STATE_PLAN_2026-11-30.md) §0, §7 |
 | DOOR counts C1–C5 | 2026-12-03 | Piece-counted cook and prep cards are sized from DOOR's plating counts × one pieces-per-plate table on the recipe (shared with the frozen order), rounded up to 5, matched on the menu's own words; full-house proteins and non-piece units stay typed for now. | [E `EXPO_DOOR_COUNTS_ACTION_PLAN_2026-12-02.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-expo/blob/main/EXPO_DOOR_COUNTS_ACTION_PLAN_2026-12-02.md) §3 |
+| Tofu packs of 2 | 2026-12-03 | Tofu rounds up to an even number (a pack gives 2 portions); every other sized dish rounds up to 5. | Same EXPO plan; EXPO #724 |
+| DOOR counts C6 | 2026-12-03 | The frozen order matches cooks by recipe, not by the card's words; vegan tenders order 1 case a service, 3 where the regular tenders aren't halal. Supervisors and cooks need to know how many; stock is theirs to sort until EXPO does more. Built later (S3 parked). | Same EXPO plan §4 S3 |
+| Oats read Gluten | 2026-11-28 | CODEX reads oats as Gluten, with gluten-free oats cleared, so DOOR's gluten-free plate warns on oat recipes; shipped as its own data edition (`2026-11-29-oats-gluten-c7`). | [C `docs/plans/CODEX_GUIDES_SECOND_PASS_PLAN_2026-11-28.md`](https://github.com/kennedyjasondavid-eng/conc-recipe-hub/blob/main/docs/plans/CODEX_GUIDES_SECOND_PASS_PLAN_2026-11-28.md) (C7) |
+| Guide tips | 2026-11-28 | A guide tip never types an oven time or temperature; it points to the recipe, which owns the numbers. | Same CODEX plan (C5, C8) |
 
 ## Sites and data seams
 
@@ -48,6 +52,40 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 | CODEX call 12 | 2026-10-21 | A cook's paper is a white page in any theme. | [C `docs/plans/CODEX_UX_WALKTHROUGH_ACTION_PLAN_2026-10-21.md`](https://github.com/kennedyjasondavid-eng/conc-recipe-hub/blob/main/docs/plans/CODEX_UX_WALKTHROUGH_ACTION_PLAN_2026-10-21.md) (call 12) |
 | DOOR readable themes | 2026-11-13 | DOOR follows K14 / K15 and call 12: every text piece reads at WCAG AA in both themes, and a dark-mode print is the paper sheet. | [D `CLAUDE.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/CLAUDE.md) (Recent, `v31-standard.72`) |
 | DOOR redesign D3 | 2026-11-19 | Edit Menu's Save stops only for halal meat that changed, an allergen coming off (kept by default) and a new anaphylactic conflict (red); everything else is a line in What changes. Refined by walkthrough W2 (2026-11-28, below). | [D `docs/DOOR_MENU_EDIT_REDESIGN_PLAN_2026-11-19.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/docs/DOOR_MENU_EDIT_REDESIGN_PLAN_2026-11-19.md) §5 |
+| DOOR rise to meet | 2026-12-06 | DOOR's meal editor keeps all the control of the older version, shown only when needed, and always shows how to reach the full editor (Show every box). | [D `docs/DOOR_MEAL_PANEL_RISE_PLAN_2026-12-06.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/docs/DOOR_MEAL_PANEL_RISE_PLAN_2026-12-06.md); lesson in `INSIGHTS.md` |
+
+## EXPO: What the board needs (2026-12-03, all on the leans)
+
+Owner of all 9: [E `EXPO_BOARD_NEEDS_ACTION_PLAN_2026-12-03.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-expo/blob/main/EXPO_BOARD_NEEDS_ACTION_PLAN_2026-12-03.md) §5 (Jason: "follow leans").
+
+| Call | One line |
+| --- | --- |
+| C1 | Food-safety rows stay holds, with the architect override. |
+| C2 | A clash with the shared plan, or this computer differing from it, stays a hold: publishing would overwrite a shared change. |
+| C3 | A row put away is put away on every computer after ⇪ Publish. |
+| C4 | The reason is optional when putting a row away (but see C9). |
+| C5 | Rows sit in three tiers (holds, fix, notes) by the plan's table; Jason may move kinds between Fix and Note. |
+| C6 | Over capacity is a note: staff manage load. |
+| C7 | A pork meal marked halal is a note under For DOOR: EXPO already plans the halal dish. |
+| C8 | Rex making a dish ahead is the cook-ahead shape made at Rex, not a new mode; hotel pans by default, bagging as an option. |
+| C9 | A food-safety fix row can be put away by anyone, with a required reason, shared and listed. |
+
+## CODEX: a quiet Library (2026-12-06, all on the leans)
+
+Owner of all 10: [C `docs/plans/CODEX_QUIET_LIBRARY_PLAN_2026-12-06.md`](https://github.com/kennedyjasondavid-eng/conc-recipe-hub/blob/main/docs/plans/CODEX_QUIET_LIBRARY_PLAN_2026-12-06.md) §5 (Jason: "Follow leans on all calls").
+
+| Call | One line |
+| --- | --- |
+| Q-A | Nobody sees an update notice on Home; a real question shows on its recipe, and History keeps the record. |
+| Q-B | When a CODEX update and the CONC Library disagree, the update settles it before it ships; safety lines and allergens always go in. |
+| Q-C | An allergen change from an update is a dated line on the recipe page for 14 days, no Home notice. |
+| Q-D | After Save, a status line under the title (HOUSE's C4 shape), no toast on success. |
+| Q-E | Ingredient label checks stay per device (or per kitchen group later), never CONC-wide and never to DOOR; only "Still in it" travels, to silence its card on the same recipe. |
+| Q-F | "Use the update's" is one press wherever the replaced version can be put back. |
+| Q-G | No rule on how often CODEX updates ship; same-day redos folded before merge where possible. |
+| Q-H | A cook's unsent edit is kept when the CONC Library changes that recipe; a field both changed becomes that recipe's question. |
+| Q-I | "Use the update's" hands a recipe back to the seed when its content then equals the seed's. |
+| Q-J | The session that writes a CODEX update runs its CONC Library settlement right after Jason merges it; Pages and the update's gate fail loudly while one is owed. |
 
 ## Shared storage (2026-11-30, all on the leans)
 
