@@ -8,6 +8,11 @@ independent review of this plan in §8.
 
 ## 0. Status
 
+**Parked** (Jason, 2026-12-07: "Let's park this for now"). Where it stood: the lean was two stages. First, an email
+button that fills in the app, version, screen, site, time and recent errors (no keys, no GitHub, nothing kept). Later,
+filing the issue through the same path every HOUSE write will need once Microsoft 365 sign-in retires keys (C6). Pick
+up from here; nothing is built.
+
 | Slice | What | Status |
 |---|---|---|
 | B0 | The shared block `blocks/house_bug_report.js`, its gate and pin | planned (plan reviewed, §8; waits on C1 to C7) |
