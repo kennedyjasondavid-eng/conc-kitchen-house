@@ -70,7 +70,7 @@ The cupboard on Jason's Edge went from **5,234,219** characters (full, 2026-11-3
 | A1 | One storage reading and alarm in all four apps (70% quiet line, 85% on screen) | HOUSE + all four | — | **Merged**: block HOUSE #155 (`1197a3a`); HUB #89 (`3d8d3a1`); DOOR #324 (`388bf1b`, v31-standard.174); EXPO #708; CODEX #447 (`3720370`) |
 | K0 | The kept-copy block: one IndexedDB store of published files, keyed by repository and path | HOUSE | — | **Merged**, HOUSE #155 (`1197a3a`; `blocks/`) |
 | K1 | HUB reads its published files through the block | HUB | about 800K | **Merged**, HUB #88 (`b2a8232`); proven-seams row 12's first user (#156) |
-| K2 | EXPO the same | EXPO | part of 930K | **Merged**, EXPO #710; K2b #717 (`2ceac5b`, v9.49.195) moved `pp_shared_state_cache` (the shared plan's copy) to EXPO's own store, with all 42 shared-plan gates green. `pp_routing_cache` (227,479) was still in the cupboard in the 2026-12-01 census; the EXPO session is checking why |
+| K2 | EXPO the same | EXPO | part of 930K | **Merged**, EXPO #710; K2b #717 (`2ceac5b`, v9.49.195) moved `pp_shared_state_cache` (the shared plan's copy) to EXPO's own store, with all 42 shared-plan gates green. `pp_routing_cache` (227,479) was still in the cupboard in the 2026-12-01 census: HUB had already kept the same routing publication minified, the block answered `same`, and EXPO compared texts, so it never removed its old copy. **Fixed** in EXPO #718 (`38dc9dd`, v9.49.196, 2026-12-01): the same parsed content counts as the same file; gate `house_kept_copies_k2_gate` check R (24/24, run 2026-12-07). The old copy leaves on each computer at EXPO's next live routing fetch |
 | K3 | DOOR the same | DOOR | part of 930K | **Merged**, DOOR #328 (`d8a154b`, v31-standard.176) |
 | K4 | CODEX the same | CODEX | small | **Merged**, CODEX #449 (`a26ba82`) |
 | L1 | EXPO's 60-day archive moves old changes **with** their recipe records and receipts (was Q3 + E1) | EXPO | about 82K today | L1a **merged**, EXPO #711 (the read-only count, below). **L1b: Skipped (Jason, 2026-12-01: 'Yes, skip it'); revisit with Q-F** |
@@ -99,7 +99,7 @@ changes) would free about 82K. Skipped (Jason, 2026-12-01: 'Yes, skip it'); revi
 of the 70% line. Neither is met.
 
 The earlier estimates (made before the quick fix): quick wins alone about 84%, with K0 and K1 about 69%, the whole plan
-about 51%. The close-out reads 62% with C1 held, L1b skipped and `pp_routing_cache` still in the cupboard.
+about 51%. The close-out reads 62% with C1 held, L1b skipped and `pp_routing_cache` still in the cupboard (fixed after the close-out by EXPO #718; about 227K more leaves at EXPO's next live routing fetch).
 
 ## 1. What was measured
 
