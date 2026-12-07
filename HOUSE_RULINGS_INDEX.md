@@ -61,6 +61,7 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 | R1 | 2026-12-07 | A staff report goes to the app's own repository as an issue, once that repository is private. | [H `docs/HOUSE_BUG_REPORT_PLAN_2026-12-07.md`](docs/HOUSE_BUG_REPORT_PLAN_2026-12-07.md) §1 |
 | R2 | 2026-12-07 | A computer with the app's key files it; one without keeps it and offers Copy and Email. | Same plan §1 |
 | R3 | 2026-12-07 | A report carries the typed words, the app's details and a picture of the screen. | Same plan §1 |
+| R4 | 2026-12-07 | Repositories move to a CONC-owned GitHub account, then go private; Microsoft 365 (Entra) sign-in then replaces connection keys. | Same plan §1 |
 
 ## EXPO: What the board needs (2026-12-03, all on the leans)
 
