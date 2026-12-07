@@ -2,13 +2,14 @@
 
 Jason, 2026-12-07: "Could we implement a bug submission feature to house apps that send them to Github repo issues?
 We're going to be rolling things out shortly and this seems like it would be useful." This plan owns the line's status
-(§0). Rulings in §1; the design in §2 to §5; slices in §6; open calls in §7.
+(§0). Rulings in §1; the design in §2 to §5; slices in §6; open calls in §7; the independent review of this plan in §8.
+**Plan only** (Jason, 2026-12-07: "Don't build anything yet, just plan"): nothing is built until the calls are ruled.
 
 ## 0. Status
 
 | Slice | What | Status |
 |---|---|---|
-| B0 | The shared block `blocks/house_bug_report.js`, its gate and pin | planned |
+| B0 | The shared block `blocks/house_bug_report.js`, its gate and pin | planned (plan reviewed, §8; waits on C1 to C5) |
 | B1 | DOOR carries it | planned |
 | B2 | HUB carries it | planned |
 | B3 | EXPO carries it | planned |
@@ -30,47 +31,80 @@ We're going to be rolling things out shortly and this seems like it would be use
   - **What did you expect?** (optional).
   - **A picture of the screen** (optional, on by default where it works):
     - **Take a picture of this screen**: the browser's own screen-share prompt, set to prefer this tab
-      (`getDisplayMedia({ preferCurrentTab: true })`), one frame, then the share stops. Not offered where the browser
-      cannot (most tablets and phones).
+      (`getDisplayMedia({ preferCurrentTab: true })`). The dialog hides itself first, one frame is taken, then the
+      share stops. Only a browser tab is kept (`track.getSettings().displaySurface === 'browser'`): a window or the
+      whole screen, which could show email or other programs, is refused and said so. Offered only where the browser
+      has `getDisplayMedia` (detected, not guessed from the device): Chrome and Edge on computers; not iPads or phones,
+      where Firefox and Safari also ignore "prefer this tab".
     - **Choose a picture**: a picture already on the device (a screenshot taken with the device's buttons, a photo).
-    - The picture is shown small before sending, with **Remove**.
+    - The picture is shown small before sending, with **Remove**, and one line under it: "The picture may show
+      residents' names. It goes only to Jason." Where the picture starts on or off is call C5.
   - **What is sent with it**, listed in the dialog so nothing is sent unseen: the app and its version, the screen, the
     site, the time, the computer's typed name, the web browser, and the last 20 errors the page logged.
   - One line: "This goes to Jason. Room numbers are fine; please don't type residents' names."
   - **Send** (primary), **Cancel**.
 - After Send: "Sent to Jason (#123)", or why it was kept on this computer and what to do (§4).
+- Each app hands the block its own reader for the computer's typed name (DOOR `getOperatorName`, EXPO its staff name,
+  HUB its staff name with no "Staff" fallback, CODEX `getReviewerName`); blank is allowed.
 
 ## 3. Sending, on a computer with a key
 
-The block knows nothing about keys. Each app hands it a function that returns its key (or none) and its repository.
+The block knows nothing about keys. Each app hands it a function that returns its key (or none) and its **own
+repository, written into the call** (`kennedyjasondavid-eng/conc-kitchen-door` and so on), never read from a setting:
+DOOR's and CODEX's repository fields can be edited, and a typo would send a report, picture included, elsewhere.
 
-1. **Check the repository is private** (`GET /repos/{repo}`, `private === true`). If it is public, nothing is sent to
-   GitHub: the report is kept and offered as Copy and Email (§4), saying "Reports go to GitHub once this app's
+Every report has an id made when it is written (time and random), kept with it, and each step that lands is recorded on
+the report (`picturePath`, `issueNumber`), so a retry repeats only what has not landed.
+
+1. **Check the repository is private** (`GET /repos/{repo}`, `private === true`). Any other answer, a failure or an
+   unexpected shape keeps the report (it fails closed). If it is public, nothing is sent to GitHub: the report is kept and offered as Copy and Email (§4), saying "Reports go to GitHub once this app's
    repository is private." So the feature can ship before R1's switch and never puts a picture or words in public.
 2. **The picture**, if any: scaled to at most 1600 px wide, JPEG at 0.8 (about 150 to 400 KB), written with the
-   Contents API to `reports/<yyyy-mm-dd>/<id>.jpg` on a branch named `bug-reports` (made from the default branch the
-   first time). No workflow in DOOR, EXPO, HUB or CODEX runs on that branch (checked 2026-12-07: every `push` trigger
+   Contents API to `reports/<yyyy-mm-dd>/<id>.jpg` on a branch named `bug-reports` (made the first time with
+   `POST /git/refs` from the default branch's head). A 422 because the file is already there counts as uploaded
+   (a retry after a lost answer). No workflow in DOOR, EXPO, HUB or CODEX runs on that branch (checked 2026-12-07: every `push` trigger
    names `main`, and CODEX also `shared-library`), so a report starts no build and no deploy, and `main` and Pages
    never hold a picture.
-3. **The issue** (`POST /repos/{repo}/issues`): title `Report: <first 60 characters of what went wrong>`, label
-   `staff-report` (made if missing; the issue is still filed if the label cannot be made), body: the typed words, a
-   details table, and the picture linked from the branch (shown to anyone with access to the private repository).
+3. **The issue.** First look for it: the recent issues labelled `staff-report` that this key filed
+   (`GET /repos/{repo}/issues?labels=staff-report&creator=<the key's user>&state=all`) holding the marker
+   `<!-- report:<id> -->`; found, it is recorded and nothing is filed again (a POST that landed but whose answer was
+   lost). Else `POST /repos/{repo}/issues`: title `Report: <first 60 characters of what went wrong>`, label
+   `staff-report` (made if missing; the issue is still filed if the label cannot be made), body: the marker, the typed
+   words in a fenced block with every `@` written as `＠` (so no one is notified and no outside image is fetched), a
+   details table, the picture shown from the branch and also as a plain link (whether a private repository's picture
+   shows in emails and the mobile app is checked once on a real private repository before B1).
 4. On success the dialog says the issue number; on failure (offline, a refused key, a GitHub error) the report is kept
    (§4) and the reason is said in plain words.
 
-**Keys:** each app's connection key needs **Issues: read and write** on its repository, besides the Contents access it
-has. Jason adds it when keys are next issued; a key without it is refused at step 3, and the report is kept.
+**Keys:** each app's connection key needs **Issues: read and write** on its repository, besides the Contents: write it
+has (the branch and the picture) and Metadata: read (every key has it; the step 1 check). Jason adds Issues when keys
+are next issued. A key without Issues is refused at step 3 and the report is kept. A key with Issues but no Contents
+write (a DOOR viewing key given Issues) files the issue without the picture and says so; the picture is kept to send by
+hand.
 
 ## 4. Kept on the computer
 
 - When there is no key, the repository is public, or sending failed, the report is kept in its own IndexedDB database
-  (`house-bug-reports`, not the 5 MB browser storage the apps share), at most 20 reports, the oldest dropped first.
+  (`house-bug-reports`, not the 5 MB browser storage the apps share). Every record carries its `app` and `repo`. The
+  apps share one origin and EXPO and HUB share one key, so a tab sends only its own app's reports, to the repository
+  written in that report, and only while holding a lock on it (the Web Locks API, else a claim with a time limit in
+  one IndexedDB transaction), so two open tabs never send one report twice.
+- **Size:** at most 20 MB and 30 reports per app. Sent reports are deleted at once (a sent report is never kept on a
+  shared kitchen computer). An unsent report is never dropped without saying so: when full, the dialog says "This
+  computer is holding N reports it couldn't send; send or copy one first" and offers Copy for the new one.
+- **No IndexedDB** (private browsing, a refused database): nothing can be kept, and the dialog says so and shows Copy
+  and Email at once.
 - The dialog then offers:
   - **Copy**: the report as text, ready to paste into a message.
   - **Email**: opens a new email with the report as text, to the address set on this computer (§7 C1). A picture
     can't go in an email link, so **Save picture** downloads it to attach by hand.
 - A kept report is sent by itself the next time the app opens on a computer that can send it, or when it comes back
   online, and the computer says "1 report sent". Reports stay on the computer they were made on.
+- **Backoff:** a report refused for a reason that won't fix itself (a 403, a missing label permission) waits longer
+  each time (1 hour, then 6, then a day) and the app shows "1 report not sent (tried 3 times): Copy" rather than
+  trying on every open.
+- **Email length:** an email link is cut to about 1,800 characters (most mail programs stop near 2,000); the typed
+  words go first, then the details, then as many errors as fit.
 
 ## 5. The shared block
 
@@ -80,7 +114,7 @@ has. Jason adds it when keys are next issued; a key without it is refused at ste
   escaped and set as text; it reads no app data and touches none of the app's storage.
 - Every call is async and never throws; a failure is said on screen and logged once.
 - The last 20 page errors: the block listens for `error` and `unhandledrejection` from the moment it loads, and keeps
-  only the message, file name and line (no stack values, no data).
+  only the message (at most 200 characters, any address cut at its `?`), file name and line (no stack values, no data).
 
 ## 6. Slices
 
@@ -97,10 +131,32 @@ has. Jason adds it when keys are next issued; a key without it is refused at ste
 - **C1, who gets the email.** The page is public on GitHub Pages even when its repository is private, so an address
   written into the page is public. Lean: no address in the page; Settings on each computer has "Email reports to", set
   once; blank means Copy only.
-- **C2, Pages on private repositories.** GitHub serves Pages from a private repository only on a paid plan (GitHub
-  Pro for a personal account), and the site itself stays public. Lean: move to GitHub Pro (or a CONC organization on
-  Team) before taking the repositories private, so DOOR, EXPO, HUB and CODEX keep serving.
+- **C2, going private costs more than Pages.** GitHub serves Pages from a private repository only on a paid plan
+  (GitHub Pro for a personal account), and the site itself stays public. Reads that use a raw GitHub address without a
+  key also stop (DOOR reads CODEX's shared Library that way; DOOR's own files already move to keyed reads, its
+  privacy line). Lean: move to GitHub Pro (or a CONC organization on Team) first, and take the repositories private
+  through each app's privacy plan, which lists those reads; this plan only needs the repositories private.
 - **C3, where the button sits.** Lean: DOOR in the sidebar footer, HUB in its header menu, EXPO in its More menu,
   CODEX in its header beside Guides.
 - **C4, who is told.** GitHub emails a repository's watchers about each new issue. Lean: Jason watches each repository
   for issues; nothing else.
+- **C5, does the picture start on?** R3 says a report carries a picture. DOOR's resident list, Compliance Review and
+  plating sheets show names and allergies, and anyone who can read a private repository's files (DOOR's viewing keys
+  included) can open the `bug-reports` branch. Those computers already show the same residents, so a picture tells
+  them nothing new. Lean: the picture starts on in every app, with the line that it may show names; in DOOR it starts
+  off on the resident list, Compliance Review and the plating sheet, where someone can still add it.
+
+## 8. Independent review of this plan (2026-12-07, FIX FIRST), folded
+
+- **P1:** a retry could file the same report twice (a POST that landed with its answer lost) or never file it (the
+  picture already uploaded): stable report ids, recorded steps, a marker looked for before filing, a 422 on the picture
+  read as uploaded (§3). The kept reports were shared by every app on the origin (and EXPO and HUB share one key): each
+  record carries its app and repository, a tab sends only its own, under a lock (§4). The private check used an
+  editable repository: each app writes its own into the call, and the check fails closed (§3). Pictures will show
+  residents: a line under the picture, sent reports deleted at once, call C5.
+- **P2:** never drop an unsent report silently; a size cap; per app (§4). The picture embed is checked once on a real
+  private repository, and a plain link is always added (§3). Screen capture: Chromium on computers only, a browser tab
+  only, the dialog hidden first (§2). Typed `@` and image links neutralised (§3). Key permissions and a key with Issues
+  but no Contents (§3). Backoff (§4). No IndexedDB (§4).
+- **P3:** email length (§4); error text trimmed (§5); each app's name reader (§2); going private also stops raw reads
+  (C2). Rate limits need nothing at this volume.
