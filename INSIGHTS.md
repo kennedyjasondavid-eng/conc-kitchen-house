@@ -12,10 +12,13 @@
 
 HOUSE exists so CONC can feed ~185–200 shelter residents (three dietary streams, multi-site, a 4-week rotation) **reliably and with dignity**, built in-house at **zero external cost** on infrastructure the non-profit already owns. The point was never "software" — it's that the money goes to *food and people, not vendors*, and that the operation **cannot quietly fail**.
 
-Two things crystallized this session:
+Three principles guide HOUSE.
 
 1. **Polish is function here, not vanity.** These tools are used by real staff *every shift* — fast, under load, in a domain where mistakes have weight (anaphylactic allergens, halal/vegan compliance, people who don't eat if the board is wrong). A calm, legible, trustworthy interface lowers cognitive load and error rate. Craft also signals care — for the staff using it, and through them, the residents. A board that looks respected gets trusted and used.
 2. **Coherence *is* the product.** "Enter the data once; generate everything downstream" means files can't disagree — there is one source of truth. In a high-stakes operation, that coherence is trust. The UI's whole job is to make that single source legible at a glance.
+3. **HOUSE absorbs complexity.** The complexity of feeding hundreds of people with different needs, across multiple kitchens, under real operational constraints is unavoidable. How much of that complexity each person must carry is a design decision. HOUSE should do the remembering, calculating, reconciling and coordinating wherever it can, leaving people to exercise the judgment their work actually requires. The ordinary task should feel simple. The exceptional task should be supported. The consequential uncertainty should be unmistakable.
+
+> **HOUSE should absorb complexity wherever it can, explain complexity wherever it must, and never conceal a consequential uncertainty.**
 
 > **The telos:** operational excellence in service of dignity — cheap enough to be sustainable for a non-profit, and crafted well enough that the people doing hard work feel *equipped, not burdened.*
 
@@ -339,3 +342,54 @@ DOOR's publisher rewrites `door_state.json`, `registry_summary.json`, `routing_b
 - **Protect a dish, not a day.** A menu check finds the dish wherever it is served and checks the warning where it acts (the meal ticks, or the vegan or halal plate's CONTAINS). A dish no longer served is reported and passes; a served dish that lost a confirmed warning fails.
 - **A scenario test starts from a frozen copy.** DOOR's browser gates read one publication frozen byte for byte (resident files reduced for the public repo), so a staff publish can't turn the next app PR red. Rules over every live meal read the live files on a page of their own.
 - **Rehearse a normal day to catch the next pin.** DOOR's churn gates move every meal a day, discharge residents and add a swap on a copy, then run every reader; a newly pinned number fails there first. Today's date is live data too: EXPO's `flow_translation_gate` read the clock and went red on Dec 4 when a cook day passed, and now runs on a fixed day.
+
+---
+
+## The system carries the complexity, the person carries the judgment (2026-12-13 — cross-HOUSE staff manual walkthrough)
+
+*Writing the staff manuals for CODEX, EXPO and DOOR exposed a recurring pattern. Each application contained considerable operational intelligence that a person could use without fully understanding how it worked. The walkthrough also exposed places where a person still had to understand the underlying system to interpret the consequences of an ordinary action.*
+
+**The complexity is real.** A cook preparing a meal should not have to understand the scheduling engine, the relationship between resident counts and production quantities, the mechanics of recipe publication, or the rules that resolve competing dietary restrictions. Wherever the answer can be derived reliably, HOUSE should carry that responsibility.
+
+**The person retains the judgment.** Is a substitution appropriate? Has someone verified the ingredient? Can the kitchen manage an exceptional production arrangement? Have we understood a resident’s instructions correctly? The system should equip the person to make those decisions, show their consequences and preserve their answers.
+
+**Simplicity has a boundary.** A simple interface can be profoundly misleading when it conceals uncertainty. The walkthrough supplied four examples.
+
+- CODEX can calculate new ingredient quantities while the written method remains tied to the original batch.
+- EXPO can successfully publish a board containing a dish for which no production work has been scheduled.
+- DOOR can present printable plating sheets while the current resident list is unavailable.
+- A recipe can be saved successfully on one device without reaching another kitchen.
+
+In each case the action can succeed on its own terms while the operational need remains unmet. The interface owes the person enough information to recognize the difference.
+
+### Eight principles for a HOUSE design pass
+
+1. **Simple by default.** The ordinary task is immediately apparent.
+2. **Complexity on demand.** Additional detail is available when needed, with a clear way to reach it.
+3. **Consequences before commitment.** The person can understand what will change, whom it affects and how long it applies.
+4. **Exceptions earn attention.** Routine success is quiet. Something requiring judgment makes itself known.
+5. **Uncertainty is visible.** Missing, stale, estimated and unverified information must remain distinguishable from confirmed information.
+6. **Mistakes are recoverable.** A person can understand what happened and how to put it right.
+7. **Knowledge belongs to the institution.** Operational expertise should survive the absence of the person who introduced it.
+8. **Every screen speaks kitchen.** The vocabulary belongs to the people performing the work.
+
+### The transferable design test
+
+For every proposed feature or redesign, ask these questions.
+
+- What work is the person actually trying to accomplish?
+- What does HOUSE already know that it could handle for them?
+- What still requires their judgment?
+- What must they understand before proceeding?
+- What happens when something goes wrong?
+- Could another competent staff member perform this task without the person who designed the system standing beside them?
+
+**The manual is itself a design diagnostic.** When explaining an ordinary task requires a lengthy account of internal mechanics, investigate whether the application is transferring work to the person that belongs in the system. When explaining a consequential decision requires detail, make that detail accessible at the point of decision.
+
+**The institutional test.** Could a competent kitchen supervisor who has never met Jason operate HOUSE confidently, recognize its uncertainties, recover from mistakes and train another employee?
+
+That is a measure of how successfully HOUSE has captured and transferred operational knowledge.
+
+> **The ultimate measure of HOUSE’s sophistication may be how little sophistication its users need to possess to do their jobs exceptionally well.**
+
+*Companion insights include The germ recurs (June 20), Known ≠ shown (June 21), Shrink the ceremony, never the boundary (August 11) and A surface rises to meet the need (December 6).*
