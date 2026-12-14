@@ -6,6 +6,10 @@
 
 Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = conc-kitchen-expo, `C` = conc-recipe-hub (CODEX), `D` = conc-kitchen-door, `H` = conc-kitchen-house (this repo).
 
+## Service readiness
+
+- 2026-12-14 · Jason requires a separate review per slice. [Review protocol](docs/service-workplan/HOUSE.md) scales the evidence to the stakes. Pilot decisions remain pending.
+
 ## Recipes, flow and food facts
 
 | Ruling | Date | One line | Owner |

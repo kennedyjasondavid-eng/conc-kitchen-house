@@ -1,4 +1,4 @@
-# Independent plan review | 14 December 2026
+# Independent plan review · historical edition 1.0 | 14 December 2026
 
 Scope — suitability of the proposed workplan. Neither agent reviewed future app diffs or authorised a pilot. The register is deliberately unsigned for all implementation work.
 
@@ -17,3 +17,11 @@ Recheck of revised 33-card draft and register — SHIP for the workplan. Impleme
 ## Packaging check
 
 PDF and HTML derived from HOUSE.md. The CSV also provides concise outcome names, PDF page numbers and conditional reminders. Page numbers apply to this edition. The card text and actual decisions control. Keep the register with any successor edition and reconcile by stable ID, never by row position.
+
+## Edition 1.1 · external review follow-up
+
+The operating premise is careful preparation before staff trials. Confirm the intended supervisor now. Jason accepts the internal run before R10. People, coverage, station instructions, actual meal evidence and the missing HUB guide now have explicit work cards. No staff commitment, menu correction or operational approval is claimed.
+
+- **Evidence checked** — main snapshots in HOUSE.md, the two CODEX owner plans and merge history, the DOOR public menu using its own slot rules, A4 history, the manual authority and successor plan, the ledger, July Stage 5, site expansion calls, guide directories, workflow configuration and the three open PRs. The EXPO/HUB integration run reproduced the two reported failures. A20 stays open.
+- **Boundaries** — no private data repository, resident records or live deployment checks. Historical counts and raised questions are prompts for accountable review. Current staff availability, actual CI routing and the existence of approved site documents still require confirmation.
+- **Independent review** — service review found F31 referenced but absent. Added the card and dependency, then received SHIP for that correction. The handoff reviewer checked the 44-card revision including the pre-trial decision and returned SHIP for planning. Separate implementation reviews remain mandatory. Register page numbers were then checked against actual PDF text and corrected.
