@@ -10,7 +10,7 @@ That tests the handover. The Purpose page asks what it is for. Use both to decid
 
 **Current state — Awaiting Jason’s go for G00.** Planning only. There is no deployment deadline and no feature freeze. Refinement continues alongside this plan. No implementation slice has started. This document grants no authority to change apps, access resident data, deploy, merge, publish a menu or send messages. Respect the active request and repository instructions. If starting a fresh conversation, supply this file, the current register and the following prompt.
 
-> Read HOUSE.md, the register and the governing files for the affected repo. Confirm Jason has authorised the work. Save N1–N5 and scale S1–S5 have merged. Start at G00 or resume the first unblocked incomplete slice. Report what already shipped, the specific failure you will prove and the boundaries you will keep. Follow the slice review protocol including an independent review of this slice. Record verification, outstanding decisions and the exact next action before stopping.
+> Read HOUSE.md, the register, README.md (its Parallel capacity section) and the governing files for the affected repo. Confirm Jason has authorised the work. Save N1–N5 and scale S1–S5 have merged. Start at G00 or resume the first unblocked incomplete slice. Report what already shipped, the specific failure you will prove and the boundaries you will keep. Follow the slice review protocol including an independent review of this slice. Record verification, outstanding decisions and the exact next action before stopping.
 
 **Route.** Read the operating rules first. Use the numbered cards as a dependency graph. Each card names its parent from the 18-ticket implementation plan. Use the register to locate a card, then the test index and release drills to execute it. Read the last page to check the intended result.
 
@@ -43,7 +43,7 @@ That tests the handover. The Purpose page asks what it is for. Use both to decid
 
 HOUSE docs/service-workplan/Register.csv on main owns the public queue. One row per child. Use private sign-off references only. Never put contact details or case facts here. The ledger and app plans own their respective facts.
 
-**Session close record** — ID and state • repo, branch, base and head • changed paths and uncommitted work • fixtures and commands • red/green/full counts • independent reviewer, verdict and fold reference • human decision • release verification • rollback point • unresolved risk • next ID and first command. No personal information or credentials. Pause before a limit with this record even for unfinished work.
+**Session close record** — ID and state • repo, branch, base and head • changed paths and uncommitted work • fixtures and commands • red/green/full counts • independent reviewer, verdict and fold reference • human decision • release verification • rollback point • unresolved risk • parallel assignments and their status (README) • next ID and first command. No personal information or credentials. Pause before a limit with this record even for unfinished work.
 
 # Baseline | Establish what is true
 
