@@ -4,6 +4,12 @@ Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdo
 
 **First decision** — Jason’s go for G00. The save and scaler work has merged. Name the intended operator early. Finish internal preparation and obtain R00 clearance before a staff sitting. The ledger’s DOOR access sequence can move independently with Jason’s authority.
 
+## Before and after
+
+[Find mockups by workplan slice](gallery/README.md) · [Part 1 · Everyday tasks (PDF)](gallery/HOUSE-1.pdf) · [Part 3 · Interruptions and recovery (PDF)](gallery/HOUSE-3.pdf)
+
+The gallery includes interactive HTML and printable copies of 36 design studies. Use them when evaluating the existing controls.
+
 ## Practical sequence
 
 1. Confirm baseline G00, coverage G10–G11 and access A10–B10. Jason retains merge and deployment decisions.

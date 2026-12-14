@@ -12,6 +12,8 @@ Use that question to decide what earns development time. A working lunch, includ
 
 > Read HOUSE.md, the register and the governing files for the affected repo. Confirm Jason has authorised the work. Save N1–N5 and scale S1–S5 have merged. Start at G00 or resume the first unblocked incomplete slice. Report what already shipped, the specific failure you will prove and the boundaries you will keep. Follow the slice review protocol including an independent review of this slice. Record verification, outstanding decisions and the exact next action before stopping.
 
+**Design references.** [Find before-and-after studies by slice](https://github.com/kennedyjasondavid-eng/conc-kitchen-house/blob/main/docs/service-workplan/gallery/README.md) for everyday tasks and recovery. Verify the current screen before proposing changes.
+
 **Route.** Read the operating rules first. Use the numbered cards as a dependency graph. Each card names its parent from the 18-ticket implementation plan. Use the register to locate a card, then the test index and release drills to execute it. Read the last page to check the intended result.
 
 **First sitting.** After Jason’s go, G00 records current evidence. Name the intended relief supervisor with Jason in G10, without scheduling a trial. Begin access readiness independently of the rehearsal build. A lead can start meal reconciliation before screen changes. No app work or service is authorised by merging this proposal.
