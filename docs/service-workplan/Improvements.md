@@ -30,5 +30,7 @@ New capability, other sites and links to other systems.
 
 | Idea | From | Owner |
 |---|---|---|
+| An end-of-shift view of what is still outstanding, for the next person. | INSIGHTS, the governing question | to assign |
+| A simple way for staff to pass on a correction and see that it was dealt with. HOUSE #173 is a first step. | INSIGHTS, the governing question | to assign |
 | Another site and its own menu. | F31 | `docs/HOUSE_MULTI_SITE_MENUS_PLAN_2026-11-18.md` |
 | The CONC account, Entra sign-in and SharePoint data. | F31 | `HOUSE_STATUS_LEDGER.md`, Direction |

@@ -11,6 +11,9 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 - 2026-12-14 · Jason requires a separate review per slice. [Review protocol](docs/service-workplan/HOUSE.md) scales the evidence to the stakes. Pilot decisions remain pending.
 - 2026-12-14 · The standard for staff readiness (Jason): "a polished and streamlined workflow that is ready for daylight and is accessible to everyone", not perfection. [Standard](docs/service-workplan/HOUSE.md), "What ready means".
 - 2026-12-14 · Iteration is the development process (Jason): "This iteration process is a strength and not a weakness at this stage." No deployment deadline; refinement continues through readiness, with no feature freeze. Questions still waiting on Jason: [Decisions](docs/service-workplan/Decisions.md).
+- 2026-12-14 · The governing question (Jason): "Can we make the experience of running a kitchen fundamentally better for the people who work in it?" Every change says whose working life it improves. Owner: [INSIGHTS](INSIGHTS.md), "A better experience of work, and earning adoption".
+- 2026-12-14 · Earn adoption (Jason): staff will ask "Why should we use your tools when we already have systems that work?"; the answer must be "Because it works better, and makes your job easier." His threshold for inviting staff: "something that I no longer struggle with using for normal tasks, and feels to me like a proper tool and not an ambition." Judged at R00 of the [workplan](docs/service-workplan/HOUSE.md).
+- 2026-12-14 · The eight principles for a HOUSE design pass are in [INSIGHTS](INSIGHTS.md), "The system carries the complexity" (was line 7 of the workplan's Decisions list).
 
 ## Recipes, flow and food facts
 

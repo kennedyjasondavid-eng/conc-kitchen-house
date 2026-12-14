@@ -12,10 +12,13 @@
 
 HOUSE exists so CONC can feed ~185–200 shelter residents (three dietary streams, multi-site, a 4-week rotation) **reliably and with dignity**, built in-house at **zero external cost** on infrastructure the non-profit already owns. The point was never "software" — it's that the money goes to *food and people, not vendors*, and that the operation **cannot quietly fail**.
 
-Two things crystallized this session:
+Three principles guide HOUSE.
 
 1. **Polish is function here, not vanity.** These tools are used by real staff *every shift* — fast, under load, in a domain where mistakes have weight (anaphylactic allergens, halal/vegan compliance, people who don't eat if the board is wrong). A calm, legible, trustworthy interface lowers cognitive load and error rate. Craft also signals care — for the staff using it, and through them, the residents. A board that looks respected gets trusted and used.
 2. **Coherence *is* the product.** "Enter the data once; generate everything downstream" means files can't disagree — there is one source of truth. In a high-stakes operation, that coherence is trust. The UI's whole job is to make that single source legible at a glance.
+3. **HOUSE absorbs complexity.** The complexity of feeding hundreds of people with different needs, across multiple kitchens, under real operational constraints is unavoidable. How much of that complexity each person must carry is a design decision. HOUSE should do the remembering, calculating, reconciling and coordinating wherever it can, leaving people to exercise the judgment their work actually requires. The ordinary task should feel simple. The exceptional task should be supported. The consequential uncertainty should be unmistakable.
+
+> **HOUSE should absorb complexity wherever it can, explain complexity wherever it must, and never conceal a consequential uncertainty.**
 
 > **The telos:** operational excellence in service of dignity — cheap enough to be sustainable for a non-profit, and crafted well enough that the people doing hard work feel *equipped, not burdened.*
 
@@ -339,3 +342,145 @@ DOOR's publisher rewrites `door_state.json`, `registry_summary.json`, `routing_b
 - **Protect a dish, not a day.** A menu check finds the dish wherever it is served and checks the warning where it acts (the meal ticks, or the vegan or halal plate's CONTAINS). A dish no longer served is reported and passes; a served dish that lost a confirmed warning fails.
 - **A scenario test starts from a frozen copy.** DOOR's browser gates read one publication frozen byte for byte (resident files reduced for the public repo), so a staff publish can't turn the next app PR red. Rules over every live meal read the live files on a page of their own.
 - **Rehearse a normal day to catch the next pin.** DOOR's churn gates move every meal a day, discharge residents and add a swap on a copy, then run every reader; a newly pinned number fails there first. Today's date is live data too: EXPO's `flow_translation_gate` read the clock and went red on Dec 4 when a cook day passed, and now runs on a fixed day.
+
+---
+
+## The system carries the complexity, the person carries the judgment (2026-12-13 — cross-HOUSE staff manual walkthrough)
+
+*Writing the staff manuals for CODEX, EXPO and DOOR exposed a recurring pattern. Each application contained considerable operational intelligence that a person could use without fully understanding how it worked. The walkthrough also exposed places where a person still had to understand the underlying system to interpret the consequences of an ordinary action.*
+
+**The complexity is real.** A cook preparing a meal should not have to understand the scheduling engine, the relationship between resident counts and production quantities, the mechanics of recipe publication, or the rules that resolve competing dietary restrictions. Wherever the answer can be derived reliably, HOUSE should carry that responsibility.
+
+**The person retains the judgment.** Is a substitution appropriate? Has someone verified the ingredient? Can the kitchen manage an exceptional production arrangement? Have we understood a resident’s instructions correctly? The system should equip the person to make those decisions, show their consequences and preserve their answers.
+
+**Simplicity has a boundary.** A simple interface can be profoundly misleading when it conceals uncertainty. The walkthrough supplied four examples.
+
+- CODEX can calculate new ingredient quantities while the written method remains tied to the original batch.
+- EXPO can successfully publish a board containing a dish for which no production work has been scheduled.
+- DOOR can present printable plating sheets while the current resident list is unavailable.
+- A recipe can be saved successfully on one device without reaching another kitchen.
+
+In each case the action can succeed on its own terms while the operational need remains unmet. The interface owes the person enough information to recognize the difference.
+
+### Eight principles for a HOUSE design pass
+
+1. **Simple by default.** The ordinary task is immediately apparent.
+2. **Complexity on demand.** Additional detail is available when needed, with a clear way to reach it.
+3. **Consequences before commitment.** The person can understand what will change, whom it affects and how long it applies.
+4. **Exceptions earn attention.** Routine success is quiet. Something requiring judgment makes itself known.
+5. **Uncertainty is visible.** Missing, stale, estimated and unverified information must remain distinguishable from confirmed information.
+6. **Mistakes are recoverable.** A person can understand what happened and how to put it right.
+7. **Knowledge belongs to the institution.** Operational expertise should survive the absence of the person who introduced it.
+8. **Every screen speaks kitchen.** The vocabulary belongs to the people performing the work.
+
+### The transferable design test
+
+For every proposed feature or redesign, ask these questions.
+
+- What work is the person actually trying to accomplish?
+- What does HOUSE already know that it could handle for them?
+- What still requires their judgment?
+- What must they understand before proceeding?
+- What happens when something goes wrong?
+- Could another competent staff member perform this task without the person who designed the system standing beside them?
+
+**The manual is itself a design diagnostic.** When explaining an ordinary task requires a lengthy account of internal mechanics, investigate whether the application is transferring work to the person that belongs in the system. When explaining a consequential decision requires detail, make that detail accessible at the point of decision.
+
+**The institutional test.** Could a competent kitchen supervisor who has never met Jason operate HOUSE confidently, recognize its uncertainties, recover from mistakes and train another employee?
+
+That is a measure of how successfully HOUSE has captured and transferred operational knowledge.
+
+> **The ultimate measure of HOUSE’s sophistication may be how little sophistication its users need to possess to do their jobs exceptionally well.**
+
+*Companion insights include The germ recurs (June 20), Known ≠ shown (June 21), Shrink the ceremony, never the boundary (August 11) and A surface rises to meet the need (December 6).*
+
+---
+
+## A better experience of work, and earning adoption (2026-12-14 — the governing question)
+
+*From Jason's statements of 2026-12-14 on what this stage is for. It names the purpose the sections above serve. The service workplan (`docs/service-workplan/HOUSE.md`) applies it and does not restate it.*
+
+> **Can we make the experience of running a kitchen fundamentally better for the people who work in it?**
+
+This is the governing question of HOUSE (Jason, 2026-12-14). Three short statements go with it:
+
+- **Design:** simplicity that hides the complexity, never the uncertainty ("HOUSE absorbs complexity", above).
+- **Interaction:** the apps rise to meet the need ("A surface rises to meet the need", 2026-12-06).
+- **Measure:** would the people using HOUSE be disappointed to have to go back?
+
+### What HOUSE is doing
+
+A menu already implies its ingredients, recipes, jobs, equipment, labour, storage, transport, dietary accommodations and, in the end, each meal. Those links exist whether or not any software does. Most of the knowledge needed to manage them usually sits in the memory of particular people and is used under pressure.
+
+HOUSE writes that knowledge down where everyone who needs it can find it, at the moment they need it, in a form they can act on. It should remember what people ought not to have to remember, show what a decision will change, keep what experience has taught, and bring forward the few things that need a person's judgment. It should make an unfamiliar job feel manageable and a familiar one feel effortless. It should respect an experienced worker, support a new one and stay open to what both can teach it.
+
+A supervisor should be able to leave at the end of a shift knowing the work is accounted for. A cook should start the morning knowing what needs doing and how. A driver should know what belongs in the van. A new colleague should find that the kitchen took the trouble to keep the knowledge they need. And the person receiving a meal should get the care of the whole organization, whoever is working that day. HOUSE is measured in the experience of those people.
+
+Judge a change across the whole service, not one app. Easing one role by loading another is not an improvement.
+
+### One sentence for every change
+
+Whoever proposes a change, and whoever reviews it, should be able to finish this in ordinary words:
+
+> **This makes the working life of ______ better because ______.**
+
+The sentence works in both directions. It finds refinements worth making, and it turns down complexity whose benefit is a guess. "Keep what is there" is a good answer when the existing screen is already clear, fast and dependable.
+
+Questions that help the judgment. They extend the eight principles above. They are a way of looking, not a form to fill in:
+
+| Ask | Look for |
+|---|---|
+| Does this make the work easier? | Less effort, less uncertainty, less needless activity. |
+| What must the person remember? | Memory, private notes, or carrying a fact from one screen to the next. |
+| What happens when they are interrupted? | They get their place back at once. |
+| Can they understand why? | The reason behind a result that matters is within reach. |
+| Can they disagree with it? | A practical way to question, correct or pass on a result that looks wrong. |
+| Can an experienced person work quickly? | Fluency, direct routes and advanced control are kept. |
+| Does this add another job? | Upkeep the software itself demands. |
+| Who benefits from the complexity? | A named person doing the work. |
+| Would they miss it if it went? | Real usefulness. |
+
+Three things deserve particular attention in a kitchen:
+
+- **Interruption.** Kitchens interrupt people constantly. Someone should be able to lose their train of thought without losing their place: what they were doing, on which meal, date, site, recipe or job, what is saved or sent, what is unresolved, and what comes next. The same holds across a change of device, shift or operator.
+- **The right to question.** A result can be consistent and plausible and still wrong for the kitchen: a wrong quantity, a job scheduled on a wrong assumption, one wrong fact repeated across several outputs. The people acting on a result should be able to see why it says what it says, what is estimated or unresolved, and who to raise it with. Their professional judgment is part of the safety system.
+- **The ordinary day.** Most days nothing goes wrong. Small friction in a frequent task adds up across people, meals and days. An uneventful service should feel calm and take very little administration.
+
+Over time, people other than Jason should be able to add what they learn: a cook's better method, a driver's better route, a receiving kitchen's packaging problem. The path is simple to state: someone notices, can say so easily, the right person reviews it, the correction lands in the one place that owns the fact, later operators benefit, and the person who raised it can see it was dealt with. This is a direction. Its ideas are on the workplan's Improvements list. HOUSE should be able to become more knowledgeable than its first author.
+
+### Earn adoption
+
+Staff will reasonably ask: *"Why should we use your tools when we already have systems that work?"* The answer has to be: *"Because it works better, and makes your job easier."* (Jason, 2026-12-14.) Management's support opens the door. Everyday usefulness has to earn the place.
+
+- **Respect what exists.** The kitchen already feeds people well. Staff are skilled in their current ways of working, including the workarounds. HOUSE asks them to give up some of that skill for a while, so it owes them a clear return. For each significant task ask how it is done today, what that way does well, what people have learned to put up with, what work HOUSE removes and what work it adds. Where the existing way is better, find out why, keep its strengths and be ready to change HOUSE. A task that takes longer can still be right when it prevents a serious mistake or removes work downstream.
+- **Each role gets its own benefit.**
+
+  | Role | What HOUSE should show them |
+  |---|---|
+  | Plating sheet operator | Enter a change once, see what it affects, and get the documents. |
+  | Cook | What to make, how much, when, and how, without chasing anyone. |
+  | Supervisor | The coming workload and its problems, without rebuilding the operation in their head. |
+  | Driver | Everything that travels is accounted for. |
+  | Receiving kitchen | What is arriving, what is left to do, and what changed. |
+  | Relief supervisor | The knowledge of the people who usually run the kitchen. |
+  | Management | Dependable information with no extra reporting from frontline staff. |
+
+  A gain for management or supervisors that adds paperwork for frontline workers needs particular scrutiny.
+- **The author is the first user.** Jason also works in the kitchen, so his own use is real feedback, though it cannot show what a newcomer will find hard to discover. His threshold for inviting staff (2026-12-14): *"It doesn't need to be perfect, but it needs to be something that I no longer struggle with using for normal tasks, and feels to me like a proper tool and not an ambition."* If the person who designed it still meets real friction in ordinary tasks, it needs more refinement. Staff are invited to improve a working tool.
+- **Design the first encounter.** Each role's introduction should show its value inside that person's own work. The reaction to aim for is something like: wait, does that mean I don't have to do that anymore? Nobody should need to understand the architecture or the future plans to see the point.
+
+### The questions in order
+
+| Stage | Question |
+|---|---|
+| Purpose | Can we make the experience of running a kitchen fundamentally better for the people who work in it? |
+| Refinement | Whose working life does this improve, and how? |
+| Internal readiness | Has HOUSE become a proper working tool that Jason uses fluently for ordinary tasks? |
+| Operational readiness | Does it meet the workplan's standard for staff readiness? |
+| Transferability | Can a supervisor who has never met Jason take over a shift? |
+| Introduction | Why should someone use HOUSE when their existing systems already work? |
+| Adoption | Would they be disappointed to have to go back? |
+
+Reducing the load of running production is not the end in itself. It gives supervisors more time beside cooks, more teaching, more recipe work and more attention for residents. Well-kept knowledge also makes more varied meals manageable, including culturally responsive food and careful dietary accommodation. The person who gains most from a better place to work is the person receiving the meal.
+
+*Companion insights: The germ recurs (June 20), Known ≠ shown (June 21), No Second Home (August 31), A surface rises to meet the need (December 6), The system carries the complexity (December 13).*
