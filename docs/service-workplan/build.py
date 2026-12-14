@@ -31,7 +31,7 @@ for i,part in enumerate(parts,1):
  else:
   content=subprocess.check_output(['pandoc','-f','markdown-smart','-t','html5','--wrap=none'],input=body,text=True)
   content=re.sub(r'<h2 id="[^"]+">([A-Z]\d\d) ·',r'<h2 id="\1">\1 ·',content)
- out+=f'<section id="p{i}"><header><strong>HOUSE</strong><small>Service workplan &nbsp; / &nbsp; 1.1</small></header><h1>{html.escape(t)}</h1>{content}<footer><a href="#p2">Contents ↑</a><span>CONC &nbsp; / &nbsp; Proposed · December 2026</span>{i:02} / {len(parts)}</footer></section>'
+ out+=f'<section id="p{i}"><header><strong>HOUSE</strong><small>Service workplan &nbsp; / &nbsp; 1.2</small></header><h1>{html.escape(t)}</h1>{content}<footer><a href="#p2">Contents ↑</a><span>CONC &nbsp; / &nbsp; Proposed · December 2026</span>{i:02} / {len(parts)}</footer></section>'
 Path('HOUSE.html').write_text(out+'</main></html>')
 
 subprocess.run(['node','render.cjs'],check=True)

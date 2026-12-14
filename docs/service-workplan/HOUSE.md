@@ -1,14 +1,14 @@
-# HOUSE | From refinement to reliable service
+# HOUSE | Refining toward reliable service
 
-**Proposed workplan 1.1 · 14 December 2026 · Christie Ossington Neighbourhood Centre**
+**Proposed workplan 1.2 · 14 December 2026 · Christie Ossington Neighbourhood Centre**
 
 > Can a supervisor who has never met Jason take over a shift, spot an incomplete instruction, recover from a mistake and teach the next person?
 
-Use that question to decide what earns development time. A working lunch, including its exceptions, is the first unit of delivery. Complete internal iteration before staff trials. Every screen in the earlier roadmap is a hypothesis. Keep a simpler existing control when the operator can prove the outcome.
+Use that question to decide what earns development time. A working lunch, including its exceptions, is the first unit of delivery. Iteration is how HOUSE gets there, and it continues through this plan. The standard on the Standard page says when a task is ready for staff. A redesigned screen is one possible answer. Keep a simpler existing control when it already meets the standard.
 
 ## Start here next session
 
-**Current state — Awaiting Jason’s go for G00.** Planning only. No implementation slice has started. This document grants no authority to change apps, access resident data, deploy, merge, publish a menu or send messages. Respect the active request and repository instructions. If starting a fresh conversation, supply this file, the current register and the following prompt.
+**Current state — Awaiting Jason’s go for G00.** Planning only. There is no deployment deadline and no feature freeze. Refinement continues alongside this plan. No implementation slice has started. This document grants no authority to change apps, access resident data, deploy, merge, publish a menu or send messages. Respect the active request and repository instructions. If starting a fresh conversation, supply this file, the current register and the following prompt.
 
 > Read HOUSE.md, the register and the governing files for the affected repo. Confirm Jason has authorised the work. Save N1–N5 and scale S1–S5 have merged. Start at G00 or resume the first unblocked incomplete slice. Report what already shipped, the specific failure you will prove and the boundaries you will keep. Follow the slice review protocol including an independent review of this slice. Record verification, outstanding decisions and the exact next action before stopping.
 
@@ -23,9 +23,9 @@ Use that question to decide what earns development time. A working lunch, includ
 1. **Claim.** Record ID, owner, dependencies and start SHA. Check workspace changes and active PRs. Read local AGENTS.md where present, CLAUDE.md, relevant owner plan, HOUSE rulings, INSIGHTS and applicable proven seam. Describe the kitchen failure, smallest change, exclusions and an observable pass. Check an ordinary case alongside the exception.
 2. **Prove.** In a clean authorised checkout branch from current main. Reproduce with invented data. Author a focused regression that fails on unchanged main for the intended reason. A broken environment is not a red test. If current behaviour already passes, attach proof and independently review the decision to retain it. For research, manual and operational slices use a documented before/after check.
 3. **Build.** One repo, one independently reversible change, one PR per change slice. Split every separate writer, reader, data change or unrelated fix into a suffixed child with its own test, review and register entry. Preserve single-file conventions and existing sources of truth. No speculative framework or duplicate store. Never ship training data.
-4. **Verify.** Run the focused check, adjacent and cross-app tests and the repo’s current full local suite before the PR. Record commands, browser, counts, skips and failures. Check the manual and printed output. A change to a label, route or consequence includes its guide correction and both applicable formats. Split large document work if needed and link it as a release dependency.
+4. **Verify.** Run the focused check, adjacent and cross-app tests and the repo’s current full local suite before the PR. Record commands, browser, counts, skips and failures. Check the manual and printed output. A slice that changes a screen or a print records the access checks on the Standard page. A change to a label, route or consequence includes its guide correction and both applicable formats. Split large document work if needed and link it as a release dependency.
 5. **Review every slice.** Send its exact diff or evidence to a fresh independent reviewer. No self-review substitute, inherited approval or batch sign-off. Include discovery, no-change, documentation, drill and follow-up slices. For safety, privacy and service decisions also require the appropriate human owner. An agent cannot approve service.
-6. **Close.** Resolve findings under the next page’s rules. Record PR, exact reviewed head, CI and authorised merge. Verify the actual deployed version separately with read-only checks. Update the owning plan and register. Only release a dependent step against the version it consumes.
+6. **Close.** Resolve findings under the next page’s rules. Record PR, exact reviewed head, CI and authorised merge. Verify the actual deployed version separately with read-only checks. Update the owning plan and register. Note which of the four Standard questions the slice moved. Only release a dependent step against the version it consumes.
 
 # Review | Make the decision auditable
 
@@ -35,7 +35,7 @@ Use that question to decide what earns development time. A working lunch, includ
 
 > Review [ID] against [base → head or dated artifact] in isolation. Read its card, parent contract, governing decisions and adjacent tests. Trace what the operator sees and what actually persists, reaches another device and prints. Try one ordinary service and the most harmful plausible exception. Look for wrong scope, hidden uncertainty, inaccessible controls, data loss and downstream regressions. Check the red test could catch the fault. Return evidence with paths or steps, impact, severity, minimal correction, missing tests, residual risk and a verdict. Do not edit. Use sanitised inputs only.
 
-**Verdicts.** FIX FIRST stops progression. SHIP WITH FIXES requires folding the findings before closure. SHIP requires the stated evidence. Treat unsafe instructions, disclosure, silent lost edits or wrong service as blockers. Significant ambiguity or broken recovery must be corrected before relying on that path. Track minor improvements with an owner and reason if deferred. Resolve disputed conclusions by reproduction and an explicit owner decision.
+**Verdicts.** FIX FIRST stops progression. SHIP WITH FIXES requires folding the findings before closure. SHIP requires the stated evidence. Treat unsafe instructions, disclosure, silent lost edits or wrong service as blockers. Significant ambiguity or broken recovery must be corrected before relying on that path. List minor improvements in Improvements.md. Resolve disputed conclusions by reproduction and an explicit owner decision.
 
 **Review fold.** For each finding record original concern, disposition, changed file or reason, test and result. Re-run affected checks and full suite on the candidate. Have the independent reviewer verify fixes against the resulting head. Re-review after material change, rebase conflict, changed input contract or new behaviour. If no reviewer is available, mark Review pending. Work may continue on independent slices.
 
@@ -85,15 +85,36 @@ Apply these eight design tests to each review as relevant. Preserve advanced cap
 
 **Test the quiet path too.** Before and after, record steps, time, prompts, wrong turns and recovery. Keep expert shortcuts. Escalate only where judgment changes the result. If a common task requires a long manual explanation, revisit its screen.
 
+# Standard | What ready means
+
+Jason, 2026-12-14: *"I'm not pursuing perfection and never was, but I am pursuing a polished and streamlined workflow that is ready for daylight and is accessible to everyone."* And: *"This iteration process is a strength and not a weakness at this stage."* There is no deployment deadline. Refinement continues before, during and after this plan.
+
+**Ask four questions of every task in scope.**
+
+- **Polished.** Nothing on the screen or the paper looks unfinished or contradicts itself.
+- **Streamlined.** The ordinary task takes few steps and asks nothing it does not need. Count the decisions.
+- **Ready for daylight.** Someone outside the project can watch it run, including a failure, with no one explaining.
+- **Accessible to everyone.** A cook on a phone, a driver with paper, a relief supervisor new to it, and a person using a keyboard, zoom or a screen reader can each do their part. The words are plain enough for someone new or reading in a second language.
+
+**Three levels.** Ready for staff trials means the internal walk meets the standard for every task in the pilot scope and Jason accepts it at R00. Ready for live service means staff have shown they can do their part and recover, through R10 to R30. Ready for wider use means sustained real shifts, F21 and F30.
+
+**What always holds a staff trial.** A food-safety or privacy problem. Lost or corrupted information. A wrong meal, quantity or instruction. An essential task that cannot be completed. A foreseeable failure with no way back. Anything else is judged against the four questions and keeps being refined. It never waits on a date.
+
+**Keep proof alive while the apps change.** Record the app version each proof ran on. When a walk passes, turn it into an automated check where a test can check it, so later refinement re-proves it. After a change, repeat only the checks it can affect. Moving a CODEX button does not reopen a DOOR plating check. Changing how CODEX tells DOOR about an allergen does.
+
+**Check access in every screen slice.** Keyboard, screen reader, 200% zoom, a narrow phone, cues that do not rely on colour, and print. R21 is where staff demonstrate it. It is not the first time it is checked.
+
+**Two lists, one copy each.** [Decisions](Decisions.md) holds what waits on Jason. When he rules, the line moves to HOUSE_RULINGS_INDEX.md, by role code or restricted reference where the answer names a person. [Improvements](Improvements.md) holds every idea the work turns up. Listing an idea keeps it. It does not postpone it.
+
 # Work cards | Decide who can run the shift
 
-**Before R00** all mentions of staff actions mean an internal walkthrough by Jason or a technical reviewer, using invented records. Human owners can approve decisions and restricted checks separately. No operational shift, relief trial or staff access to resident data is implied.
+**Before R00** all mentions of staff actions mean an internal walkthrough by Jason or a technical reviewer, using invented records. Human owners can approve decisions and restricted checks separately. No operational shift, relief trial or staff access to resident data is implied. Pending G10 in the register means the role holder is not yet named. An internal walk does not wait for it.
 
 ## G00 · Start · HOUSE maintainer · needs none
 
 After Jason’s go, compare current main, outstanding PRs and deployed copies. CODEX docs/plans records Scale S1–S5 through #475 and Save N1–N5 through #484. N5 says Built but its merge is aea8e5a. Check actual behaviour and reopen only remaining gaps. Review the earlier friction log and Stage 1 of HOUSE_PLAN_OF_ACTION_2026-07-07.md.
 
-**Exit** — Dated version, prior safety blockers and manual drift list. Check each open dependency before touching its surface. At review HUB #96 changed the driver sheet, EXPO #737 expanded guides and draft HOUSE #173 proposed reporting a problem. Record merged, held or replaced plus the exact version to test. Do not rely on an open PR.
+**Exit** — Dated version, prior safety blockers and manual drift list. For each task in the pilot scope say where today's screen stands against the standard: meets it, small gap, large gap, needs a ruling, or not software. Start with anything on the always-holds list. List in a restricted note what the private data repository from the November 17–18 trial still holds. Keeping or deleting it is Jason's decision. Check each open dependency before touching its surface. At review HUB #96 changed the driver sheet, EXPO #737 expanded guides and draft HOUSE #173 proposed reporting a problem. Record merged, held or replaced plus the exact version to test. Do not rely on an open PR.
 
 ## G10 · Start · Jason · needs G00
 
@@ -103,7 +124,7 @@ Jason is the starting decision owner. Confirm the current user roster. July Stag
 
 ## G11 · Start · Jason · needs G10
 
-Walk through Jason’s absence. Inventory control of connection and viewing keys, Pages ownership, leads list, account recovery, runner availability, merges and deployment. Confirm which jobs actually require the home runner. Demonstrate an authorised alternate or document a change freeze and manual continuity until the owner returns.
+Walk through Jason’s absence. Inventory control of connection and viewing keys, Pages ownership, leads list, account recovery, runner availability, merges and deployment. Confirm which jobs actually require the home runner. Demonstrate an authorised alternate or document a pause on changes for that absence only, with manual continuity until the owner returns.
 
 **Exit** — Named support cover can locate recovery instructions, escalate and practise a no-runner day without sharing credentials or bypassing Jason’s merge authority.
 
@@ -135,7 +156,7 @@ Phase 5 is its own reviewed DOOR change. Follow the ledger’s cleanup instructi
 
 No shared training mode was identified. Existing browsers read fixed remote addresses. Prove a small, disposable test harness first. Use two isolated browser contexts with separate storage, each loading approved static app files under paths on one local origin. Reuse existing Playwright test routing. Route absolute requests to an allowlisted fixture map and one in-memory fake destination with delayed replies and conflict controls. Deny unknown requests, service workers, external writes and network escape. No operational browser profile or credentials.
 
-**Exit** — Demonstrate a single fictional update in A, receipt in B and a deliberately unrecognised address that fails closed. Show reset and an outbound-denial check. Document paths, support owner, machine setup and cost. If a shared fake cannot reproduce the contract, stop for a design ruling. Two browser contexts establish software behaviour only.
+**Exit** — Demonstrate a single fictional update in A, receipt in B and a deliberately unrecognised address that fails closed. Show reset and an outbound-denial check. Document paths, support owner, machine setup and cost. If a shared fake cannot reproduce the contract, stop for a design ruling. Say what replaces A31 if the harness cannot drive two real devices. Two browser contexts establish software behaviour only.
 
 ## A30 · A3 · Test lead · needs A29
 
@@ -247,7 +268,7 @@ At the December snapshot #483 and #484 had merged and guide page 8 still warned 
 
 Check kitchen copy beside original, eligibility, inherited target attribution and independent DOOR counts. Try different kitchen, changed diet, added allergen, archived copy, no kitchen, missing counts and vegan conversion. Verify local save, shared history and original recipe integrity after reconnect. Check that drafts and cooking ticks do not mislead the next user.
 
-**Exit** — A simulated second cook finds only the intended shared version. Original remains selectable. No unsafe substitution or borrowed quantity appears as confirmed. Gate any copy workflow included in pilot. Defer extra lifecycle controls until repeated ownership confusion.
+**Exit** — A simulated second cook finds only the intended shared version. Original remains selectable. No unsafe substitution or borrowed quantity appears as confirmed. Gate any copy workflow included in pilot. Extra lifecycle controls go on the Improvements list. They are not a condition of this card.
 
 # Work cards | One fact across several apps
 
@@ -283,7 +304,7 @@ Check a light labour day with fridge marked unchecked and an estimate over capac
 
 Test a direct drag, Move day, Remove, Swap and staged detail edit. Distinguish This service from The dish everywhere and separately distinguish one date from recurrence. Follow dependencies over a week boundary. Compare the draft footer to a completed immediate move. Verify Undo once, panel close and Review and apply.
 
-**Exit** — Planner predicts immediate effect, affected sites and publication state. Verify both chains and unrelated work. A site filter must never imply narrower publication. Gate if moves are in scope. Additional presentation work follows observed need.
+**Exit** — Planner predicts immediate effect, affected sites and publication state. Verify both chains and unrelated work. A site filter must never imply narrower publication. Gate if moves are in scope. Further presentation ideas go on the Improvements list. They are not a condition of this card.
 
 ## H10 · H1 · Shift lead · needs E10
 
@@ -291,9 +312,23 @@ Check HUB phone, board, driver paper and monochrome print for the same date and 
 
 **Exit** — Both sites read back the same corrected work, time, dispatch and receipt. Collect old copies. Run the cross-repo check again. No second task ledger.
 
+# Work cards | Reconcile with the manual sheets
+
+The manual sheets are the kitchen's authority today. A difference does not show that DOOR is wrong. A more cautious DOOR result is not automatically right either. Where anaphylaxis is involved a qualified person reviews the difference before any service changes.
+
+## M09 · B3 · Plating lead · needs G00
+
+Start once G00 closes, alongside G10. Jason authorises the restricted setting and who may see the sheets. Compare the current manual sheets with DOOR's results for the whole rotation in a restricted setting. The October 19 comparison used the October 17 workbooks. Use current ones. Group the differences by cause. In October several hundred placements came down to five groupings. Those five are ruled and built. Do not reopen them. Start from what remains.
+
+For each group prepare one decision for Jason: what the manual sheets say, what DOOR produces and why, how many placements it affects, the evidence, what is uncertain and a recommendation. Put each on the Decisions list by restricted reference. Name no room or resident in this repository.
+
+**Exit** — Every difference sits in a group or is listed as an individual exception. After each ruling decide where the correction belongs: the recipe, the menu, the resident's instruction, a routing rule or the manual sheet. Check every affected placement. Record the reasoning in DOOR docs/DOOR_ROUTING_RULES_2026-10-18.md so the question stays answered.
+
 # Work cards | Prepare one real lunch
 
 ## M10 · B3 · Menu lead · needs G10
+
+Use three different meals for three jobs. A stress meal with hard dietary needs, advance prep and transport, to find weaknesses. A representative meal for an ordinary day. Both are rehearsed on invented dates and records. The first live meal is familiar and predictable, yet still uses plating, production, the van and the board. The rotation returns to a meal every 28 days, so name two or three candidate meals. Their dates are on the Decisions list as examples, never as targets.
 
 Choose the exact pilot week, local date, site, service, alternatives and contingency substitutions. Check the active base, overlay and dated changes. Recount typed dishes with DOOR’s own rules. On bf2918f the published menu alone yielded 87 unanswered boxes over 47 meals, three unchecked labels including one also unanswered. These are rotation counts, not a list of unsafe meals.
 
@@ -309,9 +344,9 @@ Reconcile physical stock, recipe yield and downstream batch counts for the chose
 
 # Work cards | Make the operating instructions real
 
-## M12 · B3 · Plating lead · needs M10, M11, B10
+## M12 · B3 · Plating lead · needs M09, M10, M11, B10
 
-Reconcile the pilot meal against the signed current manual sheets in an authorised restricted setting. DOOR docs/DOOR_PLATING_RECONCILIATION_ACTION_PLAN_2026-11-16.md establishes the manual authority but is frozen. Follow DOOR_BACK_ON_TRACK_PLAN_2026-11-18.md for current work. Never revive retired implementation.
+Reconcile the pilot meal against the signed current manual sheets in an authorised restricted setting. Apply M09's rulings first. DOOR docs/DOOR_PLATING_RECONCILIATION_ACTION_PLAN_2026-11-16.md establishes the manual authority but is frozen. Follow DOOR_BACK_ON_TRACK_PLAN_2026-11-18.md for current work. Never revive retired implementation.
 
 Review DOOR CLAUDE.md entries marked Raised and Open for Jason privately. Track the unresolved allergen record and breakfast restriction exception separately. The Wednesday halal sausage wording changed December 10. Verify the remaining routing and note question independently. Check every applicable person, alternative, instruction, label and count. Never infer a missing separate plate from a list.
 
@@ -329,13 +364,13 @@ Create the missing HUB staff guide and one-page quick card in HUB docs/manuals. 
 
 **Exit** — Matched accessible HTML and Letter PDF with synthetic images, tested links and offline copy. Reviewer walks both roles on paper and phone. Staff demonstrate at R21.
 
-# Work cards | Freeze the trial scope
+# Work cards | Agree the trial scope
 
 ## R00 · R1 · Service owner · needs B21, B30, D31, C11, E11, H11, M12, O10, G11, A31
 
 This is the first staff trial gate. Before it, Jason and technical reviewers simulate the tasks. No trial participant handles resident data. Confirm July Stage 1 has zero open safety blockers. Declare which changes can happen in the intended service and during reversal. Include D32 for bulk menu edits, F10 for copies and E20 for any job moves. Default to all three. For any exclusion record who approved it, how access or procedure prevents it, how the team will respond if it becomes necessary, and when the exclusion expires. Independently review and test each exclusion before R10.
 
-**Exit** — All included checks pass. Jason accepts an internal dry run of the complete script, guides and fallback before inviting the first supervisor. An unexpected need outside the agreed scope stops the affected work. A changed scope reopens R00 and the joined drills. Exclusion cannot excuse an unresolved safety defect.
+**Exit** — All included checks pass. Jason walks the complete script, guides and fallback and judges each task in scope against the four questions on the Standard page before inviting the first supervisor. Nothing on the always-holds list is open. An unexpected need outside the agreed scope stops the affected work. A changed scope reopens R00 and the joined drills. Exclusion cannot excuse an unresolved safety defect.
 
 ## Human decision points
 
@@ -361,7 +396,7 @@ Run the recovery drill. Include an old tab and a cold start, unavailable printer
 
 ## R21 · R2 · Training lead · needs R10, H11
 
-Test with cook, driver, intake worker and relief supervisor. Use keyboard, screen reader, 200% zoom, narrow phone, real printer and dark mode if offered. Check focus, spoken alerts, non-colour cues, touch targets and no hidden primary action. Verify task-level manual links for Just on, Ingredient planning only and Needs a plan, including PDF and missing connection. Keep lead tasks visibly marked.
+Each screen slice has already checked access. Here staff demonstrate it. Test with cook, driver, intake worker and relief supervisor. Use keyboard, screen reader, 200% zoom, narrow phone, real printer and dark mode if offered. Check focus, spoken alerts, non-colour cues, touch targets and no hidden primary action. Verify task-level manual links for Just on, Ingredient planning only and Needs a plan, including PDF and missing connection. Keep lead tasks visibly marked.
 
 **Exit** — Record role, accommodation and first wrong turn. Each role repeats its critical tasks without prompts or unresolved errors. Correct blocking access problems. Have a backup teach the next worker without Jason. Test all changed manuals and their printed fallback.
 
@@ -391,13 +426,13 @@ Following a positive GO only, observe the limited service. Log any reliance on f
 
 **Exit** — A separate end-of-service acceptance is required before F20 or F21. HOLD, fallback without resolution or a missing recipient confirmation stops expansion. Re-open the relevant checks and require a new decision before retry.
 
-# Work cards | Learn without overbuilding
+# Work cards | Learn from real shifts
 
-**Measure before redesign.** Keep routine work quick. Give each change an owner, a specific role and a test that would make us keep the existing screen. Revisit the change after actual use. Preserve the task names staff already recognise.
+**Measure, then keep refining.** Keep routine work quick. Give each change an owner and a specific role, and judge it against the Standard. Revisit the change after actual use. Preserve the task names staff already recognise.
 
 ## F20 · F2 · HOUSE lead · needs R31
 
-Observe a relief worker finding the driver sheet, a cook locating a recipe and a supervisor finding a week gap. Keep direct bookmarks. Try task-first portal wording only if first choices fail. Reconcile the week tracker across a rotation boundary with an intentionally incomplete item. Confirm site selection and device handover.
+Observe a relief worker finding the driver sheet, a cook locating a recipe and a supervisor finding a week gap. Keep direct bookmarks. Task-first portal wording is on the Improvements list. What staff choose first here shows whether it helps. Reconcile the week tracker across a rotation boundary with an intentionally incomplete item. Confirm site selection and device handover.
 
 **Exit** — First correct choice, prompts and wrong-site errors compared with baseline. Retain current navigation if it works. The tracker cannot declare missing work complete. Portal visibility never grants authority.
 
@@ -413,7 +448,7 @@ Retain July Stage 5. With separate authority for continued service, train side b
 
 Review the first service immediately, then weekly. Track unassisted completions out of attempts, missed exceptions, stale copies, time to recovery and manual lookups by task. Compare similar shifts. Stage breakfast, dinner and a rotation boundary separately. Additional sites require F31. Repeat release drills for the new scope.
 
-**Exit** — New scope has named owner and sign-off. One safety or privacy miss triggers immediate review. Repeated confusion across operators opens a new reviewed child. Only consider recipe approvals, summaries or automation after demonstrating that smaller changes failed.
+**Exit** — New scope has named owner and sign-off. One safety or privacy miss triggers immediate review. Repeated confusion across operators opens a new reviewed child. Larger ideas such as recipe approvals, summaries or automation go on the Improvements list with what was observed.
 
 ## F31 · F2 · HOUSE owner · needs F30
 
@@ -456,7 +491,7 @@ On Friday replace Monday’s main after some prep is complete. Carry one unresol
 - All required slices reviewed and passed, exclusions enforced. No unexplained safety, version, work or access differences. Confirm sending and receiving sites, staff brief, available printer and secure paper handling.
 - Choose GO for the named scope or HOLD with owner, correction and repeat drill. During service a mismatch returns authority to the verified fallback. Resume only by recorded duty-lead decision. Review immediately after service and before the next scope.
 
-**Invalidate prior proof** when a relevant build, menu, fixture, access boundary, staffing assumption or data format changes. Repeat affected checks and the joined rehearsal where the handoff changed.
+**Invalidate prior proof** when a relevant build, menu, fixture, access boundary, staffing assumption or data format changes. Repeat affected checks and the joined rehearsal where the handoff changed. A refinement that cannot affect a check does not reopen it.
 
 # Test index | Start with the owning repository
 
