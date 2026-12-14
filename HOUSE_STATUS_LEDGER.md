@@ -127,7 +127,7 @@ This is why **HUB's freshness check compares menu _content_ slot-by-slot, never 
 
 ## Open cross-app lines
 
-- **Service readiness (2026-12-14).** [Plan](docs/service-workplan/HOUSE.md) and [queue](docs/service-workplan/Register.csv). Edition 1.2 records Jason's standard for staff readiness and that iteration continues through it (the plan's Standard page). [Decisions waiting on Jason](docs/service-workplan/Decisions.md). G00 awaits Jason’s go. Access follows this ledger’s existing sequence. Manual plating sheets remain authoritative pending a scoped decision. July Stage 5 remains open.
+- **Service readiness (2026-12-14).** [Plan](docs/service-workplan/HOUSE.md) and [queue](docs/service-workplan/Register.csv). Edition 1.3 adds the governing question and the earn-adoption principle (owner: `INSIGHTS.md`); 1.2 recorded Jason's standard for staff readiness and that iteration continues through it. [Decisions waiting on Jason](docs/service-workplan/Decisions.md). G00 awaits Jason’s go. Access follows this ledger’s existing sequence. Manual plating sheets remain authoritative pending a scoped decision. July Stage 5 remains open.
 
 - **Shared browser storage (2026-11-30, built 2026-12-01).** Owner: [`docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md`](docs/HOUSE_SHARED_STORAGE_PLAN_2026-11-30.md) §0
   (slice 2 of the 2026-11-19 storage plan). On 2026-11-30 Jason's Edge held 5,234,219 of about 5,242,880 characters in

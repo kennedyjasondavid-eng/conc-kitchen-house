@@ -1,10 +1,10 @@
 # HOUSE | Refining toward reliable service
 
-**Proposed workplan 1.2 · 14 December 2026 · Christie Ossington Neighbourhood Centre**
+**Proposed workplan 1.3 · 14 December 2026 · Christie Ossington Neighbourhood Centre**
 
 > Can a supervisor who has never met Jason take over a shift, spot an incomplete instruction, recover from a mistake and teach the next person?
 
-Use that question to decide what earns development time. A working lunch, including its exceptions, is the first unit of delivery. Iteration is how HOUSE gets there, and it continues through this plan. The standard on the Standard page says when a task is ready for staff. A redesigned screen is one possible answer. Keep a simpler existing control when it already meets the standard.
+That tests the handover. The Purpose page asks what it is for. Use both to decide what gets built. A working lunch, including its exceptions, is the first unit of delivery. Iteration is how HOUSE gets there, and it continues through this plan. The standard on the Standard page says when a task is ready for staff. A redesigned screen is one possible answer. Keep a simpler existing control when it already meets the standard.
 
 ## Start here next session
 
@@ -20,7 +20,7 @@ Use that question to decide what earns development time. A working lunch, includ
 
 # Operating rules | One slice, one review
 
-1. **Claim.** Record ID, owner, dependencies and start SHA. Check workspace changes and active PRs. Read local AGENTS.md where present, CLAUDE.md, relevant owner plan, HOUSE rulings, INSIGHTS and applicable proven seam. Describe the kitchen failure, smallest change, exclusions and an observable pass. Check an ordinary case alongside the exception.
+1. **Claim.** Record ID, owner, dependencies and start SHA. Check workspace changes and active PRs. Read local AGENTS.md where present, CLAUDE.md, relevant owner plan, HOUSE rulings, INSIGHTS and applicable proven seam. Describe the kitchen failure, smallest change, exclusions and an observable pass. Finish the Purpose page's sentence, or say why the existing screen stays. Check an ordinary case alongside the exception.
 2. **Prove.** In a clean authorised checkout branch from current main. Reproduce with invented data. Author a focused regression that fails on unchanged main for the intended reason. A broken environment is not a red test. If current behaviour already passes, attach proof and independently review the decision to retain it. For research, manual and operational slices use a documented before/after check.
 3. **Build.** One repo, one independently reversible change, one PR per change slice. Split every separate writer, reader, data change or unrelated fix into a suffixed child with its own test, review and register entry. Preserve single-file conventions and existing sources of truth. No speculative framework or duplicate store. Never ship training data.
 4. **Verify.** Run the focused check, adjacent and cross-app tests and the repo’s current full local suite before the PR. Record commands, browser, counts, skips and failures. Check the manual and printed output. A slice that changes a screen or a print records the access checks on the Standard page. A change to a label, route or consequence includes its guide correction and both applicable formats. Split large document work if needed and link it as a release dependency.
@@ -33,7 +33,7 @@ Use that question to decide what earns development time. A working lunch, includ
 
 ## Copy for each independent reviewer
 
-> Review [ID] against [base → head or dated artifact] in isolation. Read its card, parent contract, governing decisions and adjacent tests. Trace what the operator sees and what actually persists, reaches another device and prints. Try one ordinary service and the most harmful plausible exception. Look for wrong scope, hidden uncertainty, inaccessible controls, data loss and downstream regressions. Check the red test could catch the fault. Return evidence with paths or steps, impact, severity, minimal correction, missing tests, residual risk and a verdict. Do not edit. Use sanitised inputs only.
+> Review [ID] against [base → head or dated artifact] in isolation. Read its card, parent contract, governing decisions and adjacent tests. Trace what the operator sees and what actually persists, reaches another device and prints. Try one ordinary service and the most harmful plausible exception. Look for wrong scope, hidden uncertainty, inaccessible controls, data loss, downstream regressions and work moved onto another role. Name the role whose work gets easier, or say none. Check the red test could catch the fault. Return evidence with paths or steps, impact, severity, minimal correction, missing tests, residual risk and a verdict. Do not edit. Use sanitised inputs only.
 
 **Verdicts.** FIX FIRST stops progression. SHIP WITH FIXES requires folding the findings before closure. SHIP requires the stated evidence. Treat unsafe instructions, disclosure, silent lost edits or wrong service as blockers. Significant ambiguity or broken recovery must be corrected before relying on that path. List minor improvements in Improvements.md. Resolve disputed conclusions by reproduction and an explicit owner decision.
 
@@ -47,7 +47,7 @@ HOUSE docs/service-workplan/Register.csv on main owns the public queue. One row 
 
 # Baseline | Establish what is true
 
-**Main snapshot · 14 December.** HOUSE 7a40753, DOOR bf2918f, CODEX aea8e5a, EXPO 2a33af8, HUB 8801496. Historical starting points only. The eight principles below apply the proposed INSIGHTS addition at HOUSE commit 29788c3 on work. It was absent from main at review.
+**Main snapshot · 14 December.** HOUSE 7a40753, DOOR bf2918f, CODEX aea8e5a, EXPO 2a33af8, HUB 8801496. Historical starting points only. The eight principles below are in INSIGHTS.md, "The system carries the complexity".
 
 From the workspace parent, repeat for each authorised repo. Never switch a dirty checkout under another session. Confirm remote versions again before release.
 
@@ -73,17 +73,37 @@ Keep remote output private. If unavailable label the baseline local and hold cla
 Apply these eight design tests to each review as relevant. Preserve advanced capability for the lead without taxing an ordinary shift.
 
 1. **Simple by default.** Count decisions in a routine lunch, including prompts dismissed without reading. Remove repeated data entry. Test a relief worker’s first choice in F20.
-2. **Detail on demand.** Show the outcome and a visible way to inspect evidence, including Show all details. Keep open issues visible when collapsed. D20 and E20.
+2. **Complexity on demand.** Show the outcome and a visible way to inspect evidence, including Show all details. Keep open issues visible when collapsed. D20 and E20.
 3. **Consequences before commitment.** State service, destination, recurrence, affected plates or jobs and when the change takes effect. D10, D30 and E20.
 4. **Exceptions earn attention.** Routine success is quiet. A missing job brings an action, a responsible role and a route back. H10 and B30.
-5. **Uncertainty stays visible.** Unknown, stale, estimated, suppressed and zero have different meanings. Never use confidence in transport as confidence in food safety. B20, C10 and P10.
-6. **Recovery is part of the task.** Preserve drafts and conflicting versions. Distinguish immediate undo, dated reversal and a new corrective publication. D31 and R20.
-7. **Knowledge survives turnover.** Use the existing manuals at the point of decision. Test a backup lead teaching another person. R21 and F30.
-8. **Speak kitchen.** Ask what a cook thinks the label means before explaining. Record their words. Keep identical meanings across apps but preserve local terms that work. B20 and F10.
+5. **Uncertainty is visible.** Unknown, stale, estimated, suppressed and zero have different meanings. Never use confidence in transport as confidence in food safety. B20, C10 and P10.
+6. **Mistakes are recoverable.** Preserve drafts and conflicting versions. Distinguish immediate undo, dated reversal and a new corrective publication. D31 and R20.
+7. **Knowledge belongs to the institution.** Use the existing manuals at the point of decision. Test a backup lead teaching another person. R21 and F30.
+8. **Every screen speaks kitchen.** Ask what a cook thinks the label means before explaining. Record their words. Keep identical meanings across apps but preserve local terms that work. B20 and F10.
 
 **Ownership.** CODEX owns recipe facts. DOOR owns menus and resident routing. EXPO owns planned work. HUB shows the published work. PROOF derives evidence. HOUSE links and reconciles. Derive downstream views from these sources. No second editable copy of a fact.
 
 **Test the quiet path too.** Before and after, record steps, time, prompts, wrong turns and recovery. Keep expert shortcuts. Escalate only where judgment changes the result. If a common task requires a long manual explanation, revisit its screen.
+
+# Purpose | Earn a place in the working day
+
+> Can we make the experience of running a kitchen fundamentally better for the people who work in it?
+
+The governing question of HOUSE (Jason, 2026-12-14). INSIGHTS.md, "A better experience of work, and earning adoption", owns the full statement. This page is how the plan uses it.
+
+**Where the plan asks each question.** INSIGHTS has the full list. Refinement: every slice. Internal and operational readiness: R00. Transferability: R10 to R30. Adoption: F21.
+
+**One sentence for every slice.** The person doing it and the person reviewing it finish this in ordinary words: *This makes the working life of ______ better because ______.* Or they say why the existing screen stays. Look hard at a change that eases one role by adding work for another, most of all paperwork for frontline staff.
+
+**Earn adoption.** Staff will ask why they should use HOUSE when their systems already work. In a walk, ask how the task is done today and what that way does well. Where today's way is better, change HOUSE. A slower step can still be right when it prevents a serious mistake.
+
+**Jason's threshold for inviting staff.** *"It doesn't need to be perfect, but it needs to be something that I no longer struggle with using for normal tasks, and feels to me like a proper tool and not an ambition."* He judges this at R00.
+
+**Three ways to walk a task,** inside the existing walks and rehearsals.
+
+- **The interrupted supervisor.** Break off a task that matters, do something else, come back. Can they see where they were, what is saved or sent and what comes next?
+- **The knowledgeable dissenter.** Show a result an experienced worker has reason to doubt, on invented data. Can they see why it says that and who to tell?
+- **The ordinary excellent day.** Run a whole service with nothing wrong. Watch for needless steps and moments of doubt.
 
 # Standard | What ready means
 
@@ -372,7 +392,7 @@ Create the missing HUB staff guide and one-page quick card in HUB docs/manuals. 
 
 This is the first staff trial gate. Before it, Jason and technical reviewers simulate the tasks. No trial participant handles resident data. Confirm July Stage 1 has zero open safety blockers. Declare which changes can happen in the intended service and during reversal. Include D32 for bulk menu edits, F10 for copies and E20 for any job moves. Default to all three. For any exclusion record who approved it, how access or procedure prevents it, how the team will respond if it becomes necessary, and when the exclusion expires. Independently review and test each exclusion before R10.
 
-**Exit** — All included checks pass. Jason walks the complete script, guides and fallback and judges each task in scope against the four questions on the Standard page before inviting the first supervisor. Nothing on the always-holds list is open. An unexpected need outside the agreed scope stops the affected work. A changed scope reopens R00 and the joined drills. Exclusion cannot excuse an unresolved safety defect.
+**Exit** — All included checks pass. Jason walks the complete script, guides and fallback and judges each task in scope against the four questions on the Standard page before inviting the first supervisor. He can do the ordinary tasks without struggle, and it feels like a proper tool. Nothing on the always-holds list is open. An unexpected need outside the agreed scope stops the affected work. A changed scope reopens R00 and the joined drills. Exclusion cannot excuse an unresolved safety defect.
 
 ## Human decision points
 
@@ -386,7 +406,7 @@ For A10 and B10 require the privacy owner. Use designated trainers for task demo
 
 ## R10 · R1 · Backup lead · needs R00
 
-First staff sitting, after R00 only. Run the full rehearsal twice, normal then interrupted. Apply optional dependencies D32, F10 and E20 wherever those operations are used. Record any exclusion with prevention, owner and expiry. Compare to the independently written expected sheet. Use no operational data.
+First staff sitting, after R00 only. Run the full rehearsal twice, normal then interrupted. On the normal run, watch for needless steps and doubt. Include one result the backup has reason to doubt. Apply optional dependencies D32, F10 and E20 wherever those operations are used. Record any exclusion with prevention, owner and expiry. Compare to the independently written expected sheet. Use no operational data.
 
 **Exit** — Backup completes both directions without designer coaching. All plates, quantities, work, transport and paper reconcile. Any unresolved difference returns to its producing slice.
 
@@ -442,7 +462,7 @@ Observe a relief worker finding the driver sheet, a cook locating a recipe and a
 
 ## F21 · F2 · Training lead · needs R31
 
-Retain July Stage 5. With separate authority for continued service, train side by side for one shift and observe at least ten real shifts over two weeks. Keep a dated friction log. Review, fix or assign each issue. Repeat on a second surface with a second person before claiming adoption.
+Retain July Stage 5. With separate authority for continued service, train side by side for one shift and observe at least ten real shifts over two weeks. Keep a dated friction log. Review, fix or assign each issue. Repeat on a second surface with a second person before claiming adoption. Ask each operator what they would miss, what they are glad to be rid of, what is still easier the old way, and whether they would be disappointed to go back. The answers go to the friction log and F30. They do not hold F21.
 
 **Exit** — An unassisted week for each of two operators on two surfaces. One accepted lunch grants no ongoing permission.
 

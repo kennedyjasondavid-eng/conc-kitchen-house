@@ -393,3 +393,94 @@ That is a measure of how successfully HOUSE has captured and transferred operati
 > **The ultimate measure of HOUSE’s sophistication may be how little sophistication its users need to possess to do their jobs exceptionally well.**
 
 *Companion insights include The germ recurs (June 20), Known ≠ shown (June 21), Shrink the ceremony, never the boundary (August 11) and A surface rises to meet the need (December 6).*
+
+---
+
+## A better experience of work, and earning adoption (2026-12-14 — the governing question)
+
+*From Jason's statements of 2026-12-14 on what this stage is for. It names the purpose the sections above serve. The service workplan (`docs/service-workplan/HOUSE.md`) applies it and does not restate it.*
+
+> **Can we make the experience of running a kitchen fundamentally better for the people who work in it?**
+
+This is the governing question of HOUSE (Jason, 2026-12-14). Three short statements go with it:
+
+- **Design:** simplicity that hides the complexity, never the uncertainty ("HOUSE absorbs complexity", above).
+- **Interaction:** the apps rise to meet the need ("A surface rises to meet the need", 2026-12-06).
+- **Measure:** would the people using HOUSE be disappointed to have to go back?
+
+### What HOUSE is doing
+
+A menu already implies its ingredients, recipes, jobs, equipment, labour, storage, transport, dietary accommodations and, in the end, each meal. Those links exist whether or not any software does. Most of the knowledge needed to manage them usually sits in the memory of particular people and is used under pressure.
+
+HOUSE writes that knowledge down where everyone who needs it can find it, at the moment they need it, in a form they can act on. It should remember what people ought not to have to remember, show what a decision will change, keep what experience has taught, and bring forward the few things that need a person's judgment. It should make an unfamiliar job feel manageable and a familiar one feel effortless. It should respect an experienced worker, support a new one and stay open to what both can teach it.
+
+A supervisor should be able to leave at the end of a shift knowing the work is accounted for. A cook should start the morning knowing what needs doing and how. A driver should know what belongs in the van. A new colleague should find that the kitchen took the trouble to keep the knowledge they need. And the person receiving a meal should get the care of the whole organization, whoever is working that day. HOUSE is measured in the experience of those people.
+
+Judge a change across the whole service, not one app. Easing one role by loading another is not an improvement.
+
+### One sentence for every change
+
+Whoever proposes a change, and whoever reviews it, should be able to finish this in ordinary words:
+
+> **This makes the working life of ______ better because ______.**
+
+The sentence works in both directions. It finds refinements worth making, and it turns down complexity whose benefit is a guess. "Keep what is there" is a good answer when the existing screen is already clear, fast and dependable.
+
+Questions that help the judgment. They extend the eight principles above. They are a way of looking, not a form to fill in:
+
+| Ask | Look for |
+|---|---|
+| Does this make the work easier? | Less effort, less uncertainty, less needless activity. |
+| What must the person remember? | Memory, private notes, or carrying a fact from one screen to the next. |
+| What happens when they are interrupted? | They get their place back at once. |
+| Can they understand why? | The reason behind a result that matters is within reach. |
+| Can they disagree with it? | A practical way to question, correct or pass on a result that looks wrong. |
+| Can an experienced person work quickly? | Fluency, direct routes and advanced control are kept. |
+| Does this add another job? | Upkeep the software itself demands. |
+| Who benefits from the complexity? | A named person doing the work. |
+| Would they miss it if it went? | Real usefulness. |
+
+Three things deserve particular attention in a kitchen:
+
+- **Interruption.** Kitchens interrupt people constantly. Someone should be able to lose their train of thought without losing their place: what they were doing, on which meal, date, site, recipe or job, what is saved or sent, what is unresolved, and what comes next. The same holds across a change of device, shift or operator.
+- **The right to question.** A result can be consistent and plausible and still wrong for the kitchen: a wrong quantity, a job scheduled on a wrong assumption, one wrong fact repeated across several outputs. The people acting on a result should be able to see why it says what it says, what is estimated or unresolved, and who to raise it with. Their professional judgment is part of the safety system.
+- **The ordinary day.** Most days nothing goes wrong. Small friction in a frequent task adds up across people, meals and days. An uneventful service should feel calm and take very little administration.
+
+Over time, people other than Jason should be able to add what they learn: a cook's better method, a driver's better route, a receiving kitchen's packaging problem. The path is simple to state: someone notices, can say so easily, the right person reviews it, the correction lands in the one place that owns the fact, later operators benefit, and the person who raised it can see it was dealt with. This is a direction. Its ideas are on the workplan's Improvements list. HOUSE should be able to become more knowledgeable than its first author.
+
+### Earn adoption
+
+Staff will reasonably ask: *"Why should we use your tools when we already have systems that work?"* The answer has to be: *"Because it works better, and makes your job easier."* (Jason, 2026-12-14.) Management's support opens the door. Everyday usefulness has to earn the place.
+
+- **Respect what exists.** The kitchen already feeds people well. Staff are skilled in their current ways of working, including the workarounds. HOUSE asks them to give up some of that skill for a while, so it owes them a clear return. For each significant task ask how it is done today, what that way does well, what people have learned to put up with, what work HOUSE removes and what work it adds. Where the existing way is better, find out why, keep its strengths and be ready to change HOUSE. A task that takes longer can still be right when it prevents a serious mistake or removes work downstream.
+- **Each role gets its own benefit.**
+
+  | Role | What HOUSE should show them |
+  |---|---|
+  | Plating sheet operator | Enter a change once, see what it affects, and get the documents. |
+  | Cook | What to make, how much, when, and how, without chasing anyone. |
+  | Supervisor | The coming workload and its problems, without rebuilding the operation in their head. |
+  | Driver | Everything that travels is accounted for. |
+  | Receiving kitchen | What is arriving, what is left to do, and what changed. |
+  | Relief supervisor | The knowledge of the people who usually run the kitchen. |
+  | Management | Dependable information with no extra reporting from frontline staff. |
+
+  A gain for management or supervisors that adds paperwork for frontline workers needs particular scrutiny.
+- **The author is the first user.** Jason also works in the kitchen, so his own use is real feedback, though it cannot show what a newcomer will find hard to discover. His threshold for inviting staff (2026-12-14): *"It doesn't need to be perfect, but it needs to be something that I no longer struggle with using for normal tasks, and feels to me like a proper tool and not an ambition."* If the person who designed it still meets real friction in ordinary tasks, it needs more refinement. Staff are invited to improve a working tool.
+- **Design the first encounter.** Each role's introduction should show its value inside that person's own work. The reaction to aim for is something like: wait, does that mean I don't have to do that anymore? Nobody should need to understand the architecture or the future plans to see the point.
+
+### The questions in order
+
+| Stage | Question |
+|---|---|
+| Purpose | Can we make the experience of running a kitchen fundamentally better for the people who work in it? |
+| Refinement | Whose working life does this improve, and how? |
+| Internal readiness | Has HOUSE become a proper working tool that Jason uses fluently for ordinary tasks? |
+| Operational readiness | Does it meet the workplan's standard for staff readiness? |
+| Transferability | Can a supervisor who has never met Jason take over a shift? |
+| Introduction | Why should someone use HOUSE when their existing systems already work? |
+| Adoption | Would they be disappointed to have to go back? |
+
+Reducing the load of running production is not the end in itself. It gives supervisors more time beside cooks, more teaching, more recipe work and more attention for residents. Well-kept knowledge also makes more varied meals manageable, including culturally responsive food and careful dietary accommodation. The person who gains most from a better place to work is the person receiving the meal.
+
+*Companion insights: The germ recurs (June 20), Known ≠ shown (June 21), No Second Home (August 31), A surface rises to meet the need (December 6), The system carries the complexity (December 13).*
