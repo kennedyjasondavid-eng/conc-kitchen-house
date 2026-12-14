@@ -1,7 +1,20 @@
-# Start here
+# HOUSE service readiness · edition 1.1
 
-Read [HOUSE.md](HOUSE.md) first. Use [HOUSE.html](HOUSE.html) for offline navigation or [HOUSE.pdf](HOUSE.pdf) for Letter printing. The overview contains the restart prompt. [Register.csv](Register.csv) is the editable working queue. Save your updated copy in the agreed durable location and pass it forward with the plan. Do not overwrite a later register with this starting copy.
+Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdown is the sole plan source. The register on HOUSE main owns progress. Use a branch to propose changes and reconcile by ID before merging. Keep appointments, contacts, staff records and restricted evidence outside Git. Pending G10 means assignment is unresolved. Use a role code once accepted.
 
-[REVIEW.md](REVIEW.md) records independent reviews of this plan. [Reference](Reference/) contains the older mockups and 18-ticket outline for background. Where they differ, follow the new workplan and later explicit decisions. Older screenshots predate some changes. No operational records belong in this package.
+**First decision** — Jason’s go for G00. The save and scaler work has merged. Name the intended operator early. Finish internal preparation and obtain R00 clearance before a staff sitting. The ledger’s DOOR access sequence can move independently with Jason’s authority.
 
-Development is paused until Jason finishes the CODEX save and scaler work and authorises implementation. Escalation of potential existing privacy issues remains independent.
+## Practical sequence
+
+1. Confirm baseline G00, coverage G10–G11 and access A10–B10. Jason retains merge and deployment decisions.
+2. Start the pilot meal review M10–M11, station pack O10 and offline design A29 in parallel. Use existing tests for the app checks. Skip builds where evidence passes.
+3. Require actual plate reconciliation M12, HUB guide H11, isolated technical rehearsal and approved scope in R00. Then run R10–R23. Shadow permission, live GO and continued use remain separate.
+4. Reconcile July Stage 5 before claiming adoption. The cross-site move has its own F31 gate.
+
+## Reading copies and maintenance
+
+[Offline HTML](HOUSE.html) · [Letter PDF](HOUSE.pdf) · [Review history](REVIEW.md) · [Historical design references](Reference/)
+
+The reference documents predate the current plan. They do not govern readiness. Keep P10 with reporting work. Do not use historical risk language as current evidence.
+
+After editing HOUSE.md update matching IDs, dependencies and page references in Register.csv. From this directory run `python3 build.py` with PyMuPDF, Pandoc, Node, Playwright and its Chromium installed. It checks the register and generates both reading copies. Commit the outputs with the source. Status-only changes need no regeneration. Never edit the generated files separately.
