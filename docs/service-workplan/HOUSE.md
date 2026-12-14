@@ -104,7 +104,7 @@ Jason, 2026-12-14: *"I'm not pursuing perfection and never was, but I am pursuin
 
 **Check access in every screen slice.** Keyboard, screen reader, 200% zoom, a narrow phone, cues that do not rely on colour, and print. R21 is where staff demonstrate it. It is not the first time it is checked.
 
-**Two lists, one copy each.** [Decisions](Decisions.md) holds what waits on Jason. When he rules, the line moves to HOUSE_RULINGS_INDEX.md, by role code or restricted reference where the answer names a person. [Improvements](Improvements.md) holds every idea the work turns up. Listing an idea keeps it. It does not postpone it.
+**Two lists, one copy each.** [Decisions](https://github.com/kennedyjasondavid-eng/conc-kitchen-house/blob/main/docs/service-workplan/Decisions.md) holds what waits on Jason. When he rules, the line moves to HOUSE_RULINGS_INDEX.md, by role code or restricted reference where the answer names a person. [Improvements](https://github.com/kennedyjasondavid-eng/conc-kitchen-house/blob/main/docs/service-workplan/Improvements.md) holds every idea the work turns up. Listing an idea keeps it. It does not postpone it.
 
 # Work cards | Decide who can run the shift
 
