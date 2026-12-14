@@ -14,6 +14,7 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 - 2026-12-14 · The governing question (Jason): "Can we make the experience of running a kitchen fundamentally better for the people who work in it?" Every change says whose working life it improves. Owner: [INSIGHTS](INSIGHTS.md), "A better experience of work, and earning adoption".
 - 2026-12-14 · Earn adoption (Jason): staff will ask "Why should we use your tools when we already have systems that work?"; the answer must be "Because it works better, and makes your job easier." His threshold for inviting staff: "something that I no longer struggle with using for normal tasks, and feels to me like a proper tool and not an ambition." Judged at R00 of the [workplan](docs/service-workplan/HOUSE.md).
 - 2026-12-14 · The eight principles for a HOUSE design pass are in [INSIGHTS](INSIGHTS.md), "The system carries the complexity" (was line 7 of the workplan's Decisions list).
+- 2026-12-14 · Parallel capacity (Jason): a second, smaller session may take read-only assignments the main session recommends; it is never a dependency, a gate or a substitute for a slice's review, and handles only authorised information. [README](docs/service-workplan/README.md#parallel-capacity), "Parallel capacity".
 
 ## Recipes, flow and food facts
 
