@@ -9,6 +9,8 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 ## Service readiness
 
 - 2026-12-14 · Jason requires a separate review per slice. [Review protocol](docs/service-workplan/HOUSE.md) scales the evidence to the stakes. Pilot decisions remain pending.
+- 2026-12-14 · The standard for staff readiness (Jason): "a polished and streamlined workflow that is ready for daylight and is accessible to everyone", not perfection. [Standard](docs/service-workplan/HOUSE.md), "What ready means".
+- 2026-12-14 · Iteration is the development process (Jason): "This iteration process is a strength and not a weakness at this stage." No deployment deadline; refinement continues through readiness, with no feature freeze. Questions still waiting on Jason: [Decisions](docs/service-workplan/Decisions.md).
 
 ## Recipes, flow and food facts
 
