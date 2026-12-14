@@ -94,7 +94,7 @@ Jason, 2026-12-14: *"I'm not pursuing perfection and never was, but I am pursuin
 - **Polished.** Nothing on the screen or the paper looks unfinished or contradicts itself.
 - **Streamlined.** The ordinary task takes few steps and asks nothing it does not need. Count the decisions.
 - **Ready for daylight.** Someone outside the project can watch it run, including a failure, with no one explaining.
-- **Accessible to everyone.** A cook on a phone, a driver with paper, a relief supervisor new to it, and a person using a keyboard, zoom or a screen reader can each do their part. The words are plain enough for someone new or reading in a second language.
+- **Accessible to everyone.** A cook on a phone, a driver with paper, a relief supervisor new to it, and a person using a keyboard, zoom or a screen reader can each do their part. The words are plain enough for someone new, rushed, uneasy with computers, reading in a second language or covering an unfamiliar job. No instruction makes them stop to work out what the app means.
 
 **Three levels.** Ready for staff trials means the internal walk meets the standard for every task in the pilot scope and Jason accepts it at R00. Ready for live service means staff have shown they can do their part and recover, through R10 to R30. Ready for wider use means sustained real shifts, F21 and F30.
 
@@ -108,13 +108,13 @@ Jason, 2026-12-14: *"I'm not pursuing perfection and never was, but I am pursuin
 
 # Work cards | Decide who can run the shift
 
-**Before R00** all mentions of staff actions mean an internal walkthrough by Jason or a technical reviewer, using invented records. Human owners can approve decisions and restricted checks separately. No operational shift, relief trial or staff access to resident data is implied. Pending G10 in the register means the role holder is not yet named. An internal walk does not wait for it.
+**Before R00** all mentions of staff actions mean an internal walkthrough by Jason or a technical reviewer, using invented records. Human owners can approve decisions and restricted checks separately. No operational shift, relief trial or staff access to resident data is implied. An internal walk does not wait for G10.
 
 ## G00 · Start · HOUSE maintainer · needs none
 
 After Jason’s go, compare current main, outstanding PRs and deployed copies. CODEX docs/plans records Scale S1–S5 through #475 and Save N1–N5 through #484. N5 says Built but its merge is aea8e5a. Check actual behaviour and reopen only remaining gaps. Review the earlier friction log and Stage 1 of HOUSE_PLAN_OF_ACTION_2026-07-07.md.
 
-**Exit** — Dated version, prior safety blockers and manual drift list. For each task in the pilot scope say where today's screen stands against the standard: meets it, small gap, large gap, needs a ruling, or not software. Start with anything on the always-holds list. List in a restricted note what the private data repository from the November 17–18 trial still holds. Keeping or deleting it is Jason's decision. Check each open dependency before touching its surface. At review HUB #96 changed the driver sheet, EXPO #737 expanded guides and draft HOUSE #173 proposed reporting a problem. Record merged, held or replaced plus the exact version to test. Do not rely on an open PR.
+**Exit** — Dated version, prior safety blockers and manual drift list. For each task in the pilot scope say where today's screen stands against the standard: meets it, small gap, large gap, needs a ruling, or not software. Start with anything on the always-holds list. Label gallery screens as Decisions line 9 says. List in a restricted note what the November 17–18 private data repository still holds. Jason decides whether to keep it. Check each open dependency before touching its surface. Record whether HUB #96 (driver sheet), EXPO #737 (guides) and HOUSE #173 (report a problem) merged, held or were replaced, plus the exact version to test. Do not rely on an open PR.
 
 ## G10 · Start · Jason · needs G00
 
@@ -322,7 +322,9 @@ Start once G00 closes, alongside G10. Jason authorises the restricted setting an
 
 For each group prepare one decision for Jason: what the manual sheets say, what DOOR produces and why, how many placements it affects, the evidence, what is uncertain and a recommendation. Put each on the Decisions list by restricted reference. Name no room or resident in this repository.
 
-**Exit** — Every difference sits in a group or is listed as an individual exception. After each ruling decide where the correction belongs: the recipe, the menu, the resident's instruction, a routing rule or the manual sheet. Check every affected placement. Record the reasoning in DOOR docs/DOOR_ROUTING_RULES_2026-10-18.md so the question stays answered.
+**Exit** — The comparison is complete: every difference is found, sits in a group or is listed as an individual exception, and has an owner. This card closes there. It does not wait for every ruling. After each ruling decide where the correction belongs: the recipe, the menu, the resident's instruction, a routing rule or the manual sheet. Check every affected placement. Record the reasoning in DOOR docs/DOOR_ROUTING_RULES_2026-10-18.md so the question stays answered.
+
+**Three finish lines.** Comparison complete, here. Pilot meal reconciled, at M12: every difference that touches the pilot service is resolved and checked. Rotation reconciled, at F30: a meal's remaining differences are resolved before that meal is served from HOUSE. An open question about another meal does not hold the pilot. A safety problem that could apply to any meal holds every meal it could reach.
 
 # Work cards | Prepare one real lunch
 
@@ -350,7 +352,7 @@ Reconcile the pilot meal against the signed current manual sheets in an authoris
 
 Review DOOR CLAUDE.md entries marked Raised and Open for Jason privately. Track the unresolved allergen record and breakfast restriction exception separately. The Wednesday halal sausage wording changed December 10. Verify the remaining routing and note question independently. Check every applicable person, alternative, instruction, label and count. Never infer a missing separate plate from a list.
 
-**Exit** — Lead signs the comparison, exceptions cleared or affected service held. Use an authorised comparison of sources without a live trial send. Record only a restricted reference. Revalidate after late changes and again at shadow.
+**Exit** — Lead signs the comparison for the pilot service, its exceptions cleared or the affected service held. Differences on other meals stay with their owners from M09. Use an authorised comparison of sources without a live trial send. Record only a restricted reference. Revalidate after late changes and again at shadow.
 
 ## O10 · R2 · Service owner · needs G10
 
@@ -446,7 +448,7 @@ Retain July Stage 5. With separate authority for continued service, train side b
 
 ## F30 · F2 · Operations lead · needs R31, F21
 
-Review the first service immediately, then weekly. Track unassisted completions out of attempts, missed exceptions, stale copies, time to recovery and manual lookups by task. Compare similar shifts. Stage breakfast, dinner and a rotation boundary separately. Additional sites require F31. Repeat release drills for the new scope.
+Review the first service immediately, then weekly. Track unassisted completions out of attempts, missed exceptions, stale copies, time to recovery and manual lookups by task. Compare similar shifts. Stage breakfast, dinner and a rotation boundary separately. Before a meal is served from HOUSE, resolve its remaining differences from M09. Additional sites require F31. Repeat release drills for the new scope.
 
 **Exit** — New scope has named owner and sign-off. One safety or privacy miss triggers immediate review. Repeated confusion across operators opens a new reviewed child. Larger ideas such as recipe approvals, summaries or automation go on the Improvements list with what was observed.
 
