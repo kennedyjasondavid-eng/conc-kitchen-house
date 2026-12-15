@@ -187,7 +187,7 @@ class Completion(unittest.TestCase):
         for st in ('Done', 'Withdrawn'):
             rows = self.base()
             a = row_index(rows, 'G00a')
-            rows[a] = done(rows[a]) if st == 'Done' else dict(rows[a], Status='Withdrawn')
+            rows[a] = done(rows[a]) if st == 'Done' else dict(rows[a], Status='Withdrawn', **{'Findings and fold': 'not needed'})
             g10 = row_index(rows, 'G10')
             rows[g10] = done(rows[g10])
             self.assertEqual(errs(rows), [], st)
@@ -204,6 +204,51 @@ class Completion(unittest.TestCase):
         e = errs(rows)
         self.assertIn('Register.csv line 2 (G00): Done needs Reviewer', e)
         self.assertIn('Register.csv line 2 (G00): Done needs a SHIP or SHIP WITH FIXES verdict', e)
+
+
+    def test_moved_child_no_longer_holds(self):
+        # A finding that does not affect G10 is withdrawn from G00 and filed under F30.
+        rows = self.base()
+        a = row_index(rows, 'G00a')
+        rows[a] = dict(rows[a], Status='Withdrawn', **{'Findings and fold': 'moved to F30a'})
+        rows = insert_after(rows, 'F30', child(rows, 'F30', 'a', Requires='none'))
+        g10 = row_index(rows, 'G10')
+        rows[g10] = done(rows[g10])
+        self.assertEqual(errs(rows), [])
+
+    def test_withdrawn_needs_a_reason(self):
+        rows = self.base(Status='Withdrawn')
+        one_error(self, rows, 'Withdrawn needs the reason')
+
+    def test_ship_with_fixes_needs_the_fold(self):
+        rows = copy.deepcopy(ROWS)
+        g = row_index(rows, 'G00')
+        rows[g] = done(rows[g], Verdict='SHIP WITH FIXES 2026-12-15')
+        e = errs(rows)
+        self.assertIn('Register.csv line 2 (G00): SHIP WITH FIXES needs Findings and fold (the fold, rechecked)', e)
+        self.assertIn('Register.csv line 2 (G00): SHIP WITH FIXES needs Recheck head (the fold, rechecked)', e)
+        rows[g] = done(rows[g], Verdict='SHIP WITH FIXES 2026-12-15',
+                       **{'Findings and fold': '2 folded', 'Recheck head': 'abc1234'})
+        self.assertEqual(errs(rows), [])
+
+    def test_junk_verdicts_fail(self):
+        for v in ('SHIPPED? no - FIX FIRST', 'FIX FIRST', 'ship', 'SHIPWITH FIXES'):
+            rows = copy.deepcopy(ROWS)
+            g = row_index(rows, 'G00')
+            rows[g] = done(rows[g], Verdict=v)
+            one_error(self, rows, 'Done needs a SHIP or SHIP WITH FIXES verdict')
+
+
+class Messages(unittest.TestCase):
+    def test_capital_child_letter(self):
+        rows = insert_after(ROWS, 'B20', child(ROWS, 'B20', 'A'))
+        one_error(self, rows, 'a child ID ends in a lowercase letter (B20a)')
+
+    def test_each_skipped_card_is_named(self):
+        rows = [r for r in ROWS if r['Slice'] not in ('B20', 'B21')]
+        e = errs(rows)
+        self.assertIn('Register.csv: card B21 has no row', e)
+        self.assertTrue(any('expected card B20 here' in x for x in e), e)
 
 
 class CommandLine(unittest.TestCase):

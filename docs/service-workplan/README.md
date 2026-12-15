@@ -23,7 +23,7 @@ Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdo
 
 The reference documents predate the current plan. They do not govern readiness. Keep P10 with reporting work. Do not use historical risk language as current evidence.
 
-After editing HOUSE.md update matching IDs, dependencies and page references in Register.csv. `python3 register_check.py` checks the register on its own, with plain Python, and names the right page when one is wrong. CI runs it and its tests (`workplan-gate`) on every change here. From this directory run `python3 build.py` with PyMuPDF, Pandoc, Node, Playwright and its Chromium installed. It runs the same check and generates both reading copies. Commit the outputs with the source. Status-only changes and new child rows need no regeneration. Never edit the generated files separately.
+After editing HOUSE.md update matching IDs, dependencies and page references in Register.csv. `python3 register_check.py` checks the register on its own, with plain Python, and names the right page when one is wrong. CI runs it and its tests (`workplan-gate`) on every change here. From this directory run `python3 build.py` with PyMuPDF, Pandoc, Node, Playwright and its Chromium installed. It runs the same check and generates both reading copies. Commit the outputs with the source. Status-only changes and new child rows need no regeneration, unless HOUSE.md changes too. Never edit the generated files separately.
 
 ## Child slices
 
@@ -32,10 +32,13 @@ A card's separate fixes, writers, readers and data changes are tracked as childr
 - **Its ID** is the card's plus one lowercase letter, in order: B20a, then B20b. A child withdrawn keeps its row and letter.
 - **Its row** goes straight after its card and that card's earlier children. It copies its card's Parent and PDF page. Its Owner role can differ.
 - **Requires** names rows above it, or none. When a later card depends on a child's fix in particular, its needs line in HOUSE.md names the child, as it names a card.
-- **Status** is one of Proposed, Awaiting go, In progress, Review pending, Done or Withdrawn (the reason in Findings and fold).
-- **Done** means that row's own outcome passed its independent review: the row names its evidence, its reviewer and a SHIP or SHIP WITH FIXES verdict.
+- **Status** is one of Proposed, Awaiting go, In progress, Review pending, Done or Withdrawn. A withdrawn row gives its reason in Findings and fold. Withdrawn counts as finished for the rows that depend on it, so the reason has to say why nothing is left that affects them.
+- **Done** means that row's own outcome passed its independent review: the row names its evidence, its reviewer and the verdict, SHIP or SHIP WITH FIXES, then a date or note if wanted. With SHIP WITH FIXES the row also records the fold in Findings and fold and the head the reviewer rechecked it on in Recheck head.
 
-**A card and its children.** A card can be Done when its own work is: an investigation, say, that found a defect and opened a child to correct it. The card's requirement is met only when its children are finished too. So a row that requires a card cannot be Done while any child of that card is still open. Work on it can start; it waits only to close. A child that turns out not to affect it is withdrawn, or moved to a card that does not hold up the dependent work, with the reason recorded. `register_check.py` enforces this.
+**A card and its children.** A card can be Done when its own work is: an investigation, say, that found a defect and opened a child to correct it. The card's requirement is met only when its children are finished too. So a row that requires a card cannot be Done while any child of that card is still open. Work on it can start; it waits only to close. `register_check.py` enforces this.
+
+- **A child that does not affect the dependent work** moves to a card that does not hold it up. Mark it Withdrawn with "moved to" and the new ID in Findings and fold, then add it as a child of that card. For example, M09 closes without waiting for every ruling, and M12 must not wait for a meal outside the pilot. So a correction for such a meal is withdrawn from M09's children and filed under F30, which owns later scope.
+- **A finding against work already closed** opens a child as usual. Any row that depends on the card and was Done goes back to In progress, with the reason in Findings and fold, until the child finishes or moves. The check names each one.
 
 ## Parallel capacity
 

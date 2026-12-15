@@ -13,7 +13,9 @@ Rules (README.md, "Child slices"):
   in HOUSE.md may name a child, as long as the child's row is above.
 - Status is one of STATUSES. A row is Done only when every row it requires
   is finished, and, when it requires a card, every child of that card too.
-  A Done row names its evidence, its reviewer and a SHIP verdict.
+  A Done row names its evidence, its reviewer and a SHIP verdict; with SHIP
+  WITH FIXES, the fold and the head it was rechecked on. A Withdrawn row
+  gives its reason in Findings and fold.
 """
 import csv
 import re
@@ -22,6 +24,8 @@ from pathlib import Path
 
 CARD = re.compile(r'^## ([A-Z]\d\d) · (.*?) · (.*?) · needs (.*)$', re.M)
 CHILD_ID = re.compile(r'^([A-Z]\d\d)([a-z])$')
+BAD_CHILD_ID = re.compile(r'^[A-Z]\d\d[A-Z]$')
+VERDICT = re.compile(r'^(SHIP WITH FIXES|SHIP)(?=$|[\s,;:.(])')
 STATUSES = ('Proposed', 'Awaiting go', 'In progress', 'Review pending', 'Done', 'Withdrawn')
 FINISHED = ('Done', 'Withdrawn')
 
@@ -61,6 +65,9 @@ def check(md, rows):
         if sid in above:
             errors.append(f'{where}: duplicate row ID')
             continue
+        if BAD_CHILD_ID.match(sid):
+            errors.append(f'{where}: a child ID ends in a lowercase letter ({sid[:3]}{sid[3].lower()})')
+            continue
         if child:
             card_id, letter = child.groups()
             if card_id not in by_card:
@@ -90,6 +97,8 @@ def check(md, rows):
             if sid != k:
                 errors.append(f'{where}: expected card {k} here (cards follow HOUSE.md order)')
                 if sid in ids[next_card:]:
+                    for skipped in ids[next_card + 1:ids.index(sid)]:
+                        errors.append(f'Register.csv: card {skipped} has no row')
                     next_card = ids.index(sid)
                     k, parent, owner, req, page = cards[next_card]
                 else:
@@ -135,8 +144,17 @@ def check(md, rows):
         for col in ('Evidence reference', 'Reviewer'):
             if not row.get(col, '').strip():
                 errors.append(f'{where}: Done needs {col}')
-        if not row.get('Verdict', '').strip().upper().startswith('SHIP'):
+        verdict = VERDICT.match(row.get('Verdict', '').strip())
+        if not verdict:
             errors.append(f'{where}: Done needs a SHIP or SHIP WITH FIXES verdict')
+        elif verdict.group(1) == 'SHIP WITH FIXES':
+            for col in ('Findings and fold', 'Recheck head'):
+                if not row.get(col, '').strip():
+                    errors.append(f'{where}: SHIP WITH FIXES needs {col} (the fold, rechecked)')
+    for n, row in enumerate(rows, 2):
+        if row.get('Status') == 'Withdrawn' and not row.get('Findings and fold', '').strip():
+            errors.append(f'Register.csv line {n} ({row.get("Slice")}): Withdrawn needs the reason '
+                          f'in Findings and fold')
     return errors
 
 
