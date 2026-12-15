@@ -49,6 +49,7 @@ Refinements we already know are worth making.
 | Plain words across apps ("u", "cs", "hotels", the chips, "Menu: Embedded", "Re-derive", "Rex" and "REXDALE"); recipe links named "Recipe: <dish>"; section names as headings. | Finished-product assessment (independent) | to assign |
 | One visual family for kitchen stations (CODEX defaults to dark; HUB and DOOR are light). | Finished-product assessment (primary) | to assign |
 | HUB's CLAUDE.md still describes portion-aware recipe links and role buttons that the page no longer has. | Finished-product assessment (independent) | HUB, next change |
+| HUB: day-popup notes (addDayNote) and swaps lose their words on a failed save as general notes did before H10g; a delete re-inserts at its old place after a conflict; the conflict alert says "make your change again" though the words may now be in the box. Gate ideas: a 409 and a network error keeping the words; Ctrl+Enter. | H10g review | to assign |
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 
 ## To learn from staff
