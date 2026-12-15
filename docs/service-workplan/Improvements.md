@@ -39,6 +39,7 @@ Refinements we already know are worth making.
 | DOOR: in the Edit Menu week grid the current week's past days show this week's dates, not the next date that meal is served (as before D10a); a change for their next turn shows as a note. | D10a review | to assign |
 | DOOR: a week-grid card's spoken name gives day, date, meal and dish but not its badges (allergens, edited, changed today); Escape does not close an open meal. | D10b review | to assign |
 | DOOR: the auto-send off note is revealed by `hidden`, so some screen readers may not announce it (the tile's own state is announced); keep the status element present and change its text instead. | B20a recheck | to assign |
+| DOOR: the Settings read line and the no-key notice end "p.m.." (the date format's full stop and the sentence's). | B30b review | to assign |
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 
 ## To learn from staff
