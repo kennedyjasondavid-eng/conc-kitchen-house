@@ -134,7 +134,7 @@ Jason, 2026-12-14: *"I'm not pursuing perfection and never was, but I am pursuin
 
 After Jason’s go, compare current main, outstanding PRs and deployed copies. CODEX docs/plans records Scale S1–S5 through #475 and Save N1–N5 through #484 (N5 merged as aea8e5a). Check actual behaviour and reopen only remaining gaps. Review the earlier friction log and Stage 1 of HOUSE_PLAN_OF_ACTION_2026-07-07.md.
 
-**Exit** — Dated version, prior safety blockers and manual drift list. For each task in the pilot scope say where today's screen stands against the standard: meets it, small gap, large gap, needs a ruling, or not software. Start with anything on the always-holds list. Label gallery screens as Decisions line 9 says. List in a restricted note what the November 17–18 private data repository still holds. Jason decides whether to keep it. Check each open dependency before touching its surface. Record whether HUB #96 (driver sheet), EXPO #737 (guides) and HOUSE #173 (report a problem) merged, held or were replaced, plus the exact version to test. Do not rely on an open PR.
+**Exit** — Dated version, prior safety blockers and manual drift list. For each task in the pilot scope say where today's screen stands against the standard: meets it, small gap, large gap, needs a ruling, or not software. Start with anything on the always-holds list. Gallery labels follow Decisions line 9 (waived for G00, 15 December). Check each open dependency before touching its surface. Record whether HUB #96 (driver sheet), EXPO #737 (guides) and HOUSE #173 (report a problem) merged, held or were replaced, plus the exact version to test. Do not rely on an open PR.
 
 ## G10 · Start · Jason · needs G00
 
@@ -156,7 +156,7 @@ Use HOUSE_STATUS_LEDGER.md, DOOR resident-data privacy, as owner. Phases 1–2 w
 
 Independent of training or app redesign. Confirm current phase and authority with Jason. On his approval, follow phase 3 using the existing rehearsal switch, a viewing key and one designated computer. Check entitled read, denied state and access after restart. Then provision the approved viewing stations. Never copy keys into evidence.
 
-**Exit** — Record station coverage and missing access privately. Jason signs the phase 3 result. Do not proceed to cutover on an untested station.
+**Exit** — Record station coverage and missing access privately. In a restricted note, list what the November 17–18 private data repository still holds, for Jason to keep, archive or delete (moved from G00, 15 December). Jason signs the phase 3 result. Do not proceed to cutover on an untested station.
 
 ## A11 · A1 · Jason · needs A10
 
