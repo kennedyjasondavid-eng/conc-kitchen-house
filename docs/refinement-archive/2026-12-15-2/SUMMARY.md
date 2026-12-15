@@ -17,7 +17,7 @@ The screenshots were taken on isolated copies of the apps. They use invented roo
 ## The four changes most worth seeing
 
 1. **[The anaphylactic banner names only the rooms the meal is held from](#the-anaphylactic-banner-names-the-right-rooms-b30c)** (B30c). It used to name every anaphylactic room, including rooms whose allergy wasn't in the meal.
-2. **[The anaphylactic warning goes on HUB's paper](#hubs-printouts-carry-the-anaphylactic-warning-h10f)** (H10f). The board showed it, but every printed sheet left it behind.
+2. **[The anaphylactic warning goes on HUB's paper](#hubs-printouts-carry-the-anaphylactic-warning-h10f)** (H10f). The board showed it, but the day, task and driver sheets left it behind.
 3. **[DOOR's auto-send tile tells the truth](#doors-auto-send-tile-shows-its-real-state-b20a)** (B20a). Its tick never changed, and its first click did nothing.
 4. **[A HUB note that fails to save keeps its words](#a-failed-hub-note-keeps-its-words-h10g)** (H10g). It used to vanish, and had to be typed again from memory.
 
@@ -44,7 +44,7 @@ The screenshots were taken on isolated copies of the apps. They use invented roo
 
 ![After: Room T905a (No Dairy); Room T905b (roommate of T905a), and what they get](images/b30c_after.png)
 
-**Why it helps.** The plating lead and the servers read one line and know exactly which rooms not to serve and what those rooms get, with no false holds to check against the section below.
+**Why it helps.** The plating lead and the servers read one line and know exactly which rooms not to serve and what those rooms get, with no room on the banner that the meal isn't held from.
 
 ### DOOR's auto-send tile shows its real state (B20a)
 
@@ -108,7 +108,7 @@ HOUSE was assessed twice, apart, as a finished product: once by the implementati
 
 Two of this edition's changes, B30c and H10f, came straight from it.
 
-The independent assessment also confirmed that DOOR's public repository holds the resident list. Jason ruled that DOOR keeps publishing and can go private at any time. What has to move with that switch is listed under A11a, and DOOR's tests can now run on Jason's own machine once it is private ([DOOR #389](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/pull/389)).
+The independent assessment also found that DOOR's repository should not stay public. Jason ruled that DOOR keeps publishing and can go private at any time. What has to move with that switch is listed under A11a, and DOOR's tests can now run on Jason's own machine once it is private ([DOOR #389](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/pull/389)).
 
 ---
 
