@@ -144,8 +144,10 @@ def check(md, rows):
         for col in ('Evidence reference', 'Reviewer'):
             if not row.get(col, '').strip():
                 errors.append(f'{where}: Done needs {col}')
-        verdict = VERDICT.match(row.get('Verdict', '').strip())
-        if not verdict:
+        text = row.get('Verdict', '').strip()
+        verdict = VERDICT.match(text)
+        rest = text[verdict.end():].strip().upper() if verdict else ''
+        if not verdict or 'FIX FIRST' in rest or (verdict.group(1) == 'SHIP' and rest.startswith('WITH')):
             errors.append(f'{where}: Done needs a SHIP or SHIP WITH FIXES verdict')
         elif verdict.group(1) == 'SHIP WITH FIXES':
             for col in ('Findings and fold', 'Recheck head'):

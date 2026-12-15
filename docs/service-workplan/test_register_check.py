@@ -232,7 +232,7 @@ class Completion(unittest.TestCase):
         self.assertEqual(errs(rows), [])
 
     def test_junk_verdicts_fail(self):
-        for v in ('SHIPPED? no - FIX FIRST', 'FIX FIRST', 'ship', 'SHIPWITH FIXES'):
+        for v in ('SHIPPED? no - FIX FIRST', 'FIX FIRST', 'ship', 'SHIPWITH FIXES', 'SHIP WITH FIX', 'SHIP - FIX FIRST'):
             rows = copy.deepcopy(ROWS)
             g = row_index(rows, 'G00')
             rows[g] = done(rows[g], Verdict=v)
