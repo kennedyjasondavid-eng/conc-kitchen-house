@@ -15,6 +15,7 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 - 2026-12-14 · Earn adoption (Jason): staff will ask "Why should we use your tools when we already have systems that work?"; the answer must be "Because it works better, and makes your job easier." His threshold for inviting staff: "something that I no longer struggle with using for normal tasks, and feels to me like a proper tool and not an ambition." Judged at R00 of the [workplan](docs/service-workplan/HOUSE.md).
 - 2026-12-14 · The eight principles for a HOUSE design pass are in [INSIGHTS](INSIGHTS.md), "The system carries the complexity" (was line 7 of the workplan's Decisions list).
 - 2026-12-14 · Parallel capacity (Jason): a second, smaller session may take read-only assignments the main session recommends; it is never a dependency, a gate or a substitute for a slice's review, and handles only authorised information. [README](docs/service-workplan/README.md#parallel-capacity), "Parallel capacity".
+- 2026-12-15 · Go for G00 and, separately, the workplan builder correction (Jason, the implementation authorization of 2026-12-15): reading, verifying and documenting only; no app code, operational or resident data, private repository, access change, merge, deployment or publication. Was Decisions line 1. [G00 evidence](docs/service-workplan/G00_BASELINE_2026-12-15.md).
 
 ## Recipes, flow and food facts
 

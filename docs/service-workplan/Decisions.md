@@ -8,7 +8,6 @@ Name no resident, room, staff member or contact here. This repository is public.
 
 | # | Question | Needed by | Recommendation | State |
 |---|---|---|---|---|
-| 1 | Go for G00, the baseline? | G00 | Go. The CODEX save and scaling work has merged. | Waiting |
 | 2 | Who is the first relief supervisor, their backup, first task and device? | G10 | Name them now. No trial is scheduled by naming them. | Waiting |
 | 3 | Approve the phase 3 viewing-key rehearsal on one computer? | A10 | Approve. It runs apart from the rehearsal build. | Waiting |
 | 4 | When does the DOOR repository become private (phase 4)? | A11 | After phase 3 passes on every station that shows plating sheets. | Waiting |
