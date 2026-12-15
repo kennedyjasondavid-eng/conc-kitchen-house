@@ -40,6 +40,16 @@ Refinements we already know are worth making.
 | DOOR: a week-grid card's spoken name gives day, date, meal and dish but not its badges (allergens, edited, changed today); Escape does not close an open meal. | D10b review | to assign |
 | DOOR: the auto-send off note is revealed by `hidden`, so some screen readers may not announce it (the tile's own state is announced); keep the status element present and change its text instead. | B20a recheck | to assign |
 | DOOR: the Settings read line and the no-key notice end "p.m.." (the date format's full stop and the sentence's). | B30b review | to assign |
+| HUB reheat and bag cards carry a core temperature and use-by, read from CODEX's owner tables. | Finished-product assessment (both) | to assign |
+| One rule for half-done work in every app: CODEX Cook mode keeps its step and ticks across a reload and Leave asks first; EXPO job edits and DOOR's half-entered change survive a close; each says so on return. | Finished-product assessment (both) | to assign |
+| DOOR: say why Halal residents eat the standard plate on a halal meal (Review "Regular — this meal is halal"; the sheet's Halal row names them). Review previews every meal today a change affects. After a save, today's and tomorrow's sheets come first and the headline says where the save is. | Finished-product assessment (primary) | to assign |
+| DOOR: mark anaphylactic on Registry rows; day and meal tabs on Plating Sheets reachable by keyboard; one "Print today's sheets"; the Add button within reach on a long form; the screen-only "not reached the kitchen" bar not printed. | Finished-product assessment (independent) | to assign |
+| One driver sheet: HUB's, with amount, diet mark, serving day, use-by, tick box and a load-temperature line; EXPO's "planning preview" sheet retired or pointed to it ("12u+6u no cooler" reads as 18). | Finished-product assessment (independent) | to assign |
+| The key-holder bottleneck: DOOR says when the staff board is not yet updated after a menu change and who can publish; EXPO groups Your changes by person and warns about unpublished changes on this computer. | Finished-product assessment (independent) | to assign |
+| EXPO: send cards show their destination in full; passed days collapse; header warnings in words at desktop widths; at 200% zoom it no longer opens on a "use HUB instead" screen. Check the fridge figures (21 to 28 of 22 units on days graded light). | Finished-product assessment (both) | to assign |
+| Plain words across apps ("u", "cs", "hotels", the chips, "Menu: Embedded", "Re-derive", "Rex" and "REXDALE"); recipe links named "Recipe: <dish>"; section names as headings. | Finished-product assessment (independent) | to assign |
+| One visual family for kitchen stations (CODEX defaults to dark; HUB and DOOR are light); a task-first HOUSE landing page for a relief supervisor. | Finished-product assessment (primary) | to assign |
+| HUB's CLAUDE.md still describes portion-aware recipe links and role buttons that the page no longer has. | Finished-product assessment (independent) | HUB, next change |
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 
 ## To learn from staff
