@@ -1,0 +1,23 @@
+# HOUSE refinement archive
+
+How HOUSE has changed for the people who use it: the supervisor, cook, driver and planner. Each edition is a dated retrospective written at a natural stopping point in the refinement work. It explains, in kitchen words and with before-and-after screenshots, what people ran into before, what happens now, why it helps and where to see it.
+
+An edition is a record of its period. Once written it is not rewritten as HOUSE moves on: a later change gets its own edition. Progress, decisions and ideas are kept elsewhere, each in one place: the [service workplan register](../service-workplan/Register.csv), the [Decisions list](../service-workplan/Decisions.md) and [Improvements](../service-workplan/Improvements.md). This archive adds no tracking and no approval step.
+
+Each edition has a Markdown file, which is the source, and a PDF made from it for reading away from GitHub. Screenshots are taken on isolated copies of the apps with invented data, never real residents.
+
+## Editions
+
+| Date | Read | What it covers | DOOR | EXPO | HUB | CODEX | Total |
+|---|---|---|---|---|---|---|---|
+| 2026-12-15 | [Markdown](2026-12-15/SUMMARY.md) · [PDF](2026-12-15/SUMMARY.pdf) | The first refinement batch: intake work kept across a reload, the anaphylactic allergy named, plating sheets that can't hide a missing list, van sends filed under their service, and the menu shelf showing dishes without a recipe. | 9 | 2 | 5 | 3 | 19 |
+
+## Adding an edition
+
+At a natural stopping point (a batch of refinements finished, or a session handing over), the main session writes a new edition. It is a retrospective of that period, not a report for every slice.
+
+1. Make a folder named for the date, `YYYY-MM-DD/`, holding `SUMMARY.md`, `SUMMARY.pdf` and `images/`.
+2. Lead with the three to five changes most worth seeing. Then group every change by app. For each, say what happened before, what happens now, why it helps and where to see it, with its workplan ID and pull request. Mark each one: worth seeing, needed Jason's judgement, or handled. End with what was still open at the time, dated.
+3. Take screenshots on isolated copies with invented data. Check each picture and its text before committing: no resident, room, staff name, contact, credential or private record. Give each image a caption and alternative text.
+4. Make the PDF from the Markdown with `node docs/refinement-archive/make_pdf.cjs YYYY-MM-DD` (Pandoc and Playwright's Chromium). It writes portrait US Letter with the images embedded. Look at the pages before committing.
+5. Add a row to the table above, newest last.
