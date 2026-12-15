@@ -82,7 +82,7 @@ M09,Group manual-sheet differences by cause,19,,B3,Plating lead,G00,Pending G10,
 M10,Resolve pilot menu evidence and sorting,20,,B3,Menu lead,G10,Pending G10,Proposed,,,,,,,,,,,"Decisions 5 ruled 2026-12-16: three provisional candidates in order (Wk4 WED, Wk2 FRI, Wk4 THU lunch); recheck everything before proposing a date; each service separately authorized."
 M11,Reconcile quantities with actual stock,20,,C1,Recipe lead,G10,Pending G10,Proposed,,,,,,,,,,,
 M12,Compare with authoritative manual sheets,21,,B3,Plating lead,"M09, M10, M11, B10",Pending G10,Proposed,,,,,,,,,,,
-O10,Approve the station pack and contacts,21,,R2,Service owner,G10,Pending G10,Proposed,,,,,,,,,,,
+O10,Approve the station pack and contacts,21,,R2,Service owner,G10,Pending G10,Proposed,,,,,,,,,,,"Decisions 18 ruled 2026-12-16: preserve work through interruptions, show stale data and failed sync, keep printed fallbacks; revisit offline with the station pack."
 H11,Publish HUB staff guide and quick card,21,,H1,Training lead,"H10, G10",Pending G10,Proposed,,,,,,,,,,,
 H11a,"EXPO #737's staff guide checked against today's screens, updated and incorporated",21,,H1,Training lead,none,Claude session (refinement),Proposed,,"Jason's consolidated rulings, 2026-12-16 (HOUSE_RULINGS_INDEX.md)",,,,,,,,,Decisions 8.
 R00,Lock scope and exclusions,22,D32 F10 E20 pass or approved tested exclusion before R10,R1,Service owner,"B21, B30, D31, C11, E11, H11, M12, O10, G11, A31",Pending G10,Proposed,,,,,,,,,,,
