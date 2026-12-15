@@ -1,0 +1,28 @@
+# HOUSE service workplan gate: Register.csv against HOUSE.md (register_check.py) and its tests.
+# Standard-library Python only; the full build (Pandoc, PyMuPDF, Playwright) stays local and its test skips here.
+name: workplan-gate
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/service-workplan/**', '.github/workflows/workplan-gate.yml']
+  pull_request:
+    branches: [main]
+    paths: ['docs/service-workplan/**', '.github/workflows/workplan-gate.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: docs/service-workplan
+    steps:
+      - uses: actions/checkout@v6
+      - name: Register matches the workplan
+        run: python3 register_check.py
+      - name: Register check tests
+        run: python3 -m unittest -v test_register_check
