@@ -59,6 +59,8 @@ fs.writeFileSync(html, page);
     await p.goto(pathToFileURL(html).href);
     const broken = await p.evaluate(() => [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.alt));
     if (broken.length) throw new Error('Images that did not load: ' + broken.join(' | '));
+    // A tall picture (a phone screen, a long form) is held to about half a page, so a before-and-after pair can share one.
+    await p.evaluate(() => { for (const i of document.images) if (i.naturalHeight > 1.2 * i.naturalWidth) i.style.maxHeight = '4.3in'; });
     await p.pdf({path: pdf, format: 'Letter', printBackground: true, tagged: true, outline: true, preferCSSPageSize: true,
       displayHeaderFooter: true, headerTemplate: '<span></span>',
       footerTemplate: '<div style="font:8px Arial;color:#557;width:100%;padding:0 0.65in;display:flex;justify-content:space-between"><span>HOUSE refinement archive · ' + date + '</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'});

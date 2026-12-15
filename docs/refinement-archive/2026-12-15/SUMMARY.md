@@ -10,7 +10,7 @@ The technical record of each change lives elsewhere: its row in the [service wor
 - ⚖ **Needed Jason's judgement.** A design or operational call that was his to make.
 - ✓ **Handled.** A correction verified by tests and an independent reviewer. Nothing to look at.
 
-Every change had its own independent review. Two of them (B31d, B30a) also needed Jason's approval as food-safety owner before they went live. All of them except C12a, which changed only tests, were live on the apps' websites by 19:19 UTC that day.
+Every change had its own independent review. Two of them (B31d, B30a) also needed Jason's approval as food-safety owner before they went live. All of them except C12a, which changed only tests, were live on the apps' websites by 2:19 p.m. Toronto time that day.
 
 The screenshots were taken on isolated copies of the apps, with invented rooms (T201 to T210) and test dishes. No real resident appears in any of them.
 
@@ -19,7 +19,7 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
 ## The five changes most worth seeing
 
 1. **[DOOR names the allergy that is anaphylactic](#recording-which-allergy-is-anaphylactic-b31d)** (B31d). The red alert used to name every allergy a resident had. Now it names the dangerous one.
-2. **[A plating sheet with no resident list can't pass for a quiet service](#no-list-versus-a-real-zero-on-every-plating-output-b30a)** (B30a). The sheet says in red that its counts are not real.
+2. **[A plating sheet with no resident list can't pass for a quiet service](#no-list-versus-a-real-zero-on-every-plating-output-b30a)** (B30a). The sheet says in red that its counts are not real. (One gap remained: see B30b at the end.)
 3. **[Each van send on HUB says which service it is for](#each-van-send-says-which-service-its-for-h10a)** (H10a). Tomorrow's raw chicken no longer sits under today's lunch heading.
 4. **[The day's intake changes survive a reload](#the-days-changes-survive-a-reload-b31b)** (B31b). An interrupted supervisor doesn't lose the queue.
 5. **[CODEX's menu shelf shows the dishes it has no recipe for](#the-menu-shelf-names-dishes-it-has-no-recipe-for-c10c)** (C10c). A missing main is visible, not silently left out.
@@ -57,15 +57,15 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
 👀 Worth seeing · ⚖ approved by Jason as food-safety owner · DOOR #382
 
 - **Before:** the anaphylactic switch applied to the whole resident. A resident with a peanut epi-pen and an ordinary dairy restriction printed "ANAPHYLACTIC ALERT (No Dairy)", and a cook could read dairy as the dangerous one.
-- **Now:** switching Anaphylactic on asks which of the ticked allergies is the anaphylactic one, and the alert names only that one. If none is ticked, DOOR still treats every ticked allergy as anaphylactic and says so on the form. It never narrows protection silently.
+- **Now:** switching Anaphylactic on asks which of the ticked allergies is the anaphylactic one, and the alert names only that one. If none is chosen, DOOR treats every allergy ticked above as anaphylactic, and says so on the form. It never narrows protection silently. (One route still lacks the question: the Intake Portal, which keeps that safe fallback.)
 - **Why it helps:** the red alert names the allergy that matters.
 - **Where:** Enter Changes. Tick two allergies, then switch "Confirmed Anaphylactic" on.
 
-![DOOR's intake form before the change: No Dairy and No Peanuts are ticked and the Confirmed Anaphylactic switch is on, with no way to say which allergy it applies to.](images/door_b31d_before.png)
+![The lower half of DOOR's intake form before the change: No Peanuts is ticked (No Dairy is ticked higher up the form) and the Confirmed Anaphylactic switch is on, with no way to say which allergy it applies to.](images/door_b31d_before.png)
 
 *Before: one switch for the whole resident, so DOOR can't tell which allergy is anaphylactic.*
 
-![DOOR's intake form after the change: under the Confirmed Anaphylactic switch, a box asks to tick each allergy that is anaphylactic, offering No Peanuts and No Dairy, and explains what happens if none is chosen.](images/door_b31d_after.png)
+![The lower half of DOOR's intake form after the change: under the Confirmed Anaphylactic switch, a box asks to tick each allergy that is anaphylactic, offering No Peanuts and No Dairy, and explains what happens if none is chosen.](images/door_b31d_after.png)
 
 *Now: tick each allergy that is anaphylactic. An allergy left unticked stays an ordinary allergy.*
 
@@ -93,10 +93,11 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
   - A saved list with nobody on it was described on screen as "no resident list".
   - Download All could stop on a raw "Bad range (0): A1:H0" message.
 - **Now:**
-  - Every downloaded sheet carries one red line. With no list: "NO RESIDENT LIST ON THIS COMPUTER: these counts are not real. Do not plate from this sheet." With an empty saved list: "The resident list saved (date) has no residents."
+  - The downloaded plating sheets, lists and labels carry one red line. With no list: "NO RESIDENT LIST ON THIS COMPUTER: these counts are not real. Do not plate from this sheet." With an empty saved list: "The resident list saved (date) has no residents."
+  - Two gaps remained, both open as B30b at the end: a computer that holds an old list but can't reach the kitchen's (no viewing key) still prints sheets with no such line, and the HTML label print has none.
   - The screen tells the two cases apart.
   - Download All works, and its errors are in kitchen words.
-- **Why it helps:** a sheet from a computer without the list can't pass for a quiet service.
+- **Why it helps:** a sheet from a computer with no list at all can't pass for a quiet service.
 - **Where:** Plating Sheets.
 
 ![DOOR's Plating Sheets screen before the change: a computer whose saved resident list is empty is told it has no resident list, above a sheet of zeros.](images/door_b30a_before.png)
@@ -187,7 +188,7 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
 👀 Worth seeing · HUB #99
 
 - **Before:** the same screen said "AM DELIVERY (~10:00)" in one place and "AM van (~9:00)" in another. The 10:00 arrival was made up: no app publishes one.
-- **Now:** every view says "AM van, leaves Bloor ~9:00 a.m." (PM: "~2:00 p.m."). If a run also brings food back from Rex, it says so.
+- **Now:** every HUB heading and sheet says "AM van, leaves Bloor ~9:00 a.m." (PM: "~2:00 p.m."). If a run also brings food back from Rex, it says so. The note under each send, written by EXPO, gives the same ~9:00.
 - **Where:** the day panel. Choose the Rex or Driver view.
 
 ![HUB's Rex view before the change: the van band reads AM DELIVERY (~10:00) while the send below it reads AM van (~9:00).](images/hub_h10e_rex_before.png)
@@ -251,7 +252,7 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
 - **Why it helps:** a cook no longer reads the shelf as complete when a main is missing, and the recipe lead can see which dishes still need a recipe.
 - **Where:** Library, then On the menu.
 
-![CODEX's menu shelf before the change: six dishes are listed for the next 7 days, with nothing to say others were left out.](images/codex_c10c_before.png)
+![CODEX's menu shelf before the change: the first six of its 18 dishes for the next 7 days, with nothing to say other menu dishes were left out.](images/codex_c10c_before.png)
 
 *Before: dishes CODEX can't match are silently missing.*
 
@@ -268,7 +269,7 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
 ### A test suite that can be trusted (C12a)
 ✓ Handled · tests only, no visible change · CODEX #499
 
-Three of CODEX's tests had been failing for reasons unrelated to the app, one of them at random. That made a real failure easy to mistake for noise. The causes were found and fixed: two count checks were out of date after a recipe update, one check read only part of a receipt, and one test reloaded old data. They now pass reliably. Nothing in the app changed.
+Three of CODEX's tests had been failing for reasons unrelated to the app, one of them at random. That made a real failure easy to mistake for noise. The causes were found and fixed: two count checks were out of date after a recipe update, one check read only part of the record a recipe update leaves behind, and one test reloaded old data. They now pass reliably. Nothing in the app changed.
 
 ---
 
@@ -276,8 +277,8 @@ Three of CODEX's tests had been failing for reasons unrelated to the app, one of
 
 These were waiting on Jason's judgement, or still being investigated, when this edition was written. Their current state is in the [Decisions list](../../service-workplan/Decisions.md) and the [register](../../service-workplan/Register.csv).
 
-- **DOOR's auto-send setting (B20a).** The setting is not remembered: it switches itself back on at every reload, whatever was chosen. Its tick is always drawn, and the first click changes nothing. The Notifications card ("can notify client care staff automatically") sends nothing. Whether to keep that card was Jason's call.
-- **Outdated plating sheets (B30b).** A computer whose resident list is days old, or can't be refreshed, prints sheets with no warning that the list may be out of date. It was being treated as a possible blocker for service readiness.
+- **DOOR's auto-send setting (B20a).** Its tick is always drawn, and the first click changes nothing. While tracing it on December 15 (not yet recorded on the register), two more things were found: the setting is not remembered, so it is back on after every reload, and the Notifications card ("can notify client care staff automatically") sends nothing. Whether to keep that card is a question for Jason.
+- **Outdated plating sheets (B30b).** A computer whose resident list is days old, or can't be refreshed (for example without a viewing key), prints sheets with no warning that the list may be out of date, and the HTML label print carries no list warning at all. It was being treated as a possible blocker for service readiness.
 - **Unanswered dishes at Save and on the sheets (Decisions 27 and 28).** Should a menu Save be held when an anaphylactic resident eats a dish nobody has answered? Should the printed sheets treat such a dish as unknown?
 - **Coolers in the van (Decisions 25).** Which items may ride without a cooler, and must the van line say which?
 - **One date or every 4 weeks (Decisions 21).** Should an EXPO drag ask "just this date or every time" first, instead of saving every 4 weeks?
