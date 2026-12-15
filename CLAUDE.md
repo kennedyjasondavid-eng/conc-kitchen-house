@@ -40,7 +40,7 @@ Pipeline: **MISE/CODEX → DOOR / EXPO → HUB**, with PROOF reading the publish
 **What lives elsewhere (this repo points, never restates):** cross-app STATUS (versions/phases/schema seams) → `HOUSE_STATUS_LEDGER.md` (this repo's one status doc; it is not restated elsewhere). The product/ecosystem "why" → the V42 vision HTML under `~CONC Project Management Tool~`.
 
 ## Every app's `CLAUDE.md` has one shape (aligned 2026-12-15)
-This file owns the shape; each app's `CLAUDE.md` follows it, and a session that changes one app's shared lines changes them in every active repo (DOOR, EXPO, HUB, CODEX, HOUSE; PROOF when it is next worked on) in the same sitting.
+This file owns the shape; each app's `CLAUDE.md` follows it, and a session that changes one app's shared lines changes them in every active repo (DOOR, EXPO, HUB, CODEX, PROOF, HOUSE) in the same sitting.
 1. **Title:** `# APP — full name`.
 2. **Banner:** the one blockquote above, word for word, as the first paragraph.
 3. **`## HOUSE context`:** one sentence on the app's role, then these bullets, in this order: **Pipeline** (the ledger's words), **Apps** (all six repos), **Status** (the ledger for cross-app facts; the app's own status owner), **Rulings** (`HOUSE_RULINGS_INDEX.md`), **Design lessons** (`INSIGHTS.md`), **Proven seams** (`HOUSE_PROVEN_SEAMS.md`, with the rows this app owns, carries and still lacks), **Vision** (the V42 file in Jason's OneDrive). (This umbrella file's "What this is" and doc table take that place here.) Then **HOUSE-wide rules**: the same four bullets in every app (cross-repo data contracts, clones, Jason-gated merges, shared storage), pointing to the ledger's "Operating rules that hold across every app" for the rest.
