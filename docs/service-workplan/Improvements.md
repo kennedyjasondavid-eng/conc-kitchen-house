@@ -17,7 +17,7 @@ Refinements we already know are worth making.
 | One true save message on a computer without a key, in every app (CODEX's three messages disagree; DOOR gives the wrong reason). | G00 | to assign |
 | Warn before a reload loses work: DOOR's change queue, CODEX and EXPO drafts. | G00 | to assign |
 | EXPO: the anaphylactic check unavailable said in words, in the header and in Today / Tomorrow. | G00 | to assign |
-| DOOR Settings: the auto-send and send-at-once tiles always draw their tick, and the first click changes nothing (the tick is drawn by inline style, the class starts unset, and the form helpers strip the class from every tile). | B31c review | auto-send: B20a; send-at-once: waits on Decisions 30 |
+| DOOR Settings: the auto-send and send-at-once tiles always draw their tick, and the first click changes nothing (the tick is drawn by inline style, the class starts unset, and the form helpers strip the class from every tile). | B31c review | auto-send: B20a; send-at-once: B20b (Decisions 30 ruled) |
 | CODEX: Escape to leave Guides, opened from a recipe, also closes the Library page, so the cook does not get back to the recipe (on main too). | C10d review | to assign |
 | HUB: search results open a day on mouse-down only; `/` focuses search behind an open day panel; the arrows do not change day from a van box. | H10b review | to assign |
 | CODEX: `house_kept_copies_k4_gate` (B7–B9) fails about one run in three on main as well as on branches (offline kept copies); find the race. | C10c full suite | done: C12a (CODEX #499; it re-seeded old data on reload) |
