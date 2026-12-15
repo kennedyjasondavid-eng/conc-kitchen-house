@@ -61,11 +61,11 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
 - **Why it helps:** the red alert names the allergy that matters.
 - **Where:** Enter Changes. Tick two allergies, then switch "Confirmed Anaphylactic" on.
 
-![The lower half of DOOR's intake form before the change: No Peanuts is ticked (No Dairy is ticked higher up the form) and the Confirmed Anaphylactic switch is on, with no way to say which allergy it applies to.](images/door_b31d_before.png)
+![The anaphylactic part of DOOR's intake form before the change, for a resident with No Peanuts and No Dairy ticked: the Confirmed Anaphylactic switch is on, and nothing asks which allergy it applies to.](images/door_b31d_before.png)
 
 *Before: one switch for the whole resident, so DOOR can't tell which allergy is anaphylactic.*
 
-![The lower half of DOOR's intake form after the change: under the Confirmed Anaphylactic switch, a box asks to tick each allergy that is anaphylactic, offering No Peanuts and No Dairy, and explains what happens if none is chosen.](images/door_b31d_after.png)
+![The anaphylactic part of DOOR's intake form after the change: under the Confirmed Anaphylactic switch, a box asks to tick each allergy that is anaphylactic, offering No Peanuts and No Dairy, and explains what happens if none is chosen.](images/door_b31d_after.png)
 
 *Now: tick each allergy that is anaphylactic. An allergy left unticked stays an ordinary allergy.*
 
@@ -94,7 +94,7 @@ The screenshots were taken on isolated copies of the apps, with invented rooms (
   - Download All could stop on a raw "Bad range (0): A1:H0" message.
 - **Now:**
   - The downloaded plating sheets, lists and labels carry one red line. With no list: "NO RESIDENT LIST ON THIS COMPUTER: these counts are not real. Do not plate from this sheet." With an empty saved list: "The resident list saved (date) has no residents."
-  - Two gaps remained, both open as B30b at the end: a computer that holds an old list but can't reach the kitchen's (no viewing key) still prints sheets with no such line, and the HTML label print has none.
+  - Two gaps remained. A computer that holds an old list but can't reach the kitchen's (no viewing key) still prints sheets with no such line: that is open as B30b, at the end. The HTML label print has no such line either, noted in B30a's review.
   - The screen tells the two cases apart.
   - Download All works, and its errors are in kitchen words.
 - **Why it helps:** a sheet from a computer with no list at all can't pass for a quiet service.
@@ -278,7 +278,7 @@ Three of CODEX's tests had been failing for reasons unrelated to the app, one of
 These were waiting on Jason's judgement, or still being investigated, when this edition was written. Their current state is in the [Decisions list](../../service-workplan/Decisions.md) and the [register](../../service-workplan/Register.csv).
 
 - **DOOR's auto-send setting (B20a).** Its tick is always drawn, and the first click changes nothing. While tracing it on December 15 (not yet recorded on the register), two more things were found: the setting is not remembered, so it is back on after every reload, and the Notifications card ("can notify client care staff automatically") sends nothing. Whether to keep that card is a question for Jason.
-- **Outdated plating sheets (B30b).** A computer whose resident list is days old, or can't be refreshed (for example without a viewing key), prints sheets with no warning that the list may be out of date, and the HTML label print carries no list warning at all. It was being treated as a possible blocker for service readiness.
+- **Outdated plating sheets (B30b).** A computer whose resident list is days old, or can't be refreshed (for example without a viewing key), prints sheets with no warning that the list may be out of date. (B30a's review also noted that the HTML label print carries no list warning at all.) It was being treated as a possible blocker for service readiness.
 - **Unanswered dishes at Save and on the sheets (Decisions 27 and 28).** Should a menu Save be held when an anaphylactic resident eats a dish nobody has answered? Should the printed sheets treat such a dish as unknown?
 - **Coolers in the van (Decisions 25).** Which items may ride without a cooler, and must the van line say which?
 - **One date or every 4 weeks (Decisions 21).** Should an EXPO drag ask "just this date or every time" first, instead of saving every 4 weeks?
