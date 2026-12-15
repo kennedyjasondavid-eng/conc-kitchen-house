@@ -14,6 +14,16 @@ Refinements we already know are worth making.
 |---|---|---|
 | The method warning sits beside the planned quantity in CODEX, not farther down the page. | C10 | to assign |
 | EXPO's draft footer does not say "No changes yet" after a move that took effect at once. | E20 | to assign |
+| One true save message on a computer without a key, in every app (CODEX's three messages disagree; DOOR gives the wrong reason). | G00 | to assign |
+| Warn before a reload loses work: DOOR's change queue, CODEX and EXPO drafts. | G00 | to assign |
+| EXPO: the anaphylactic check unavailable said in words, in the header and in Today / Tomorrow. | G00 | to assign |
+| EXPO: collapse duplicate Needs rows; "production facts aren't compiling" in kitchen words; keep the panel on the job just edited. | G00 | to assign |
+| Mark a count that fell back as an estimate on EXPO and HUB cards. | G00 | to assign |
+| HUB: one AM and PM time across panel, van sheet and prints; no "Click to retry" on the stale-age line; say why a card has no Recipe button. | G00 | to assign |
+| CODEX: no raw ISO date on the Cook's Card; a weight beside "1 case"; the 390 px "(for 135)" wrap; a note when a draft is restored. | G00 | to assign |
+| DOOR: Skip works without a name; one resident total across Review, the confirmation and the sidebar; the "Donuri" menu typo. | G00 | to assign |
+| Follow-ups the walkthrough fix plan deferred: EXPO #697 P3-5, #698 P3-4/5/6/8; CODEX #439 per-line skip; HUB #84 P3-6/7/8; CODEX friction items 76, 77, 83. | G00 (friction log) | to assign |
+| DOOR gate comment `tests/plate_list_guard_f1a_gate.mjs` line 10 points to CLAUDE.md for open questions now in the archive. | G00 | DOOR, next change |
 
 ## To learn from staff
 
@@ -23,6 +33,9 @@ Ideas we think will help. Real use decides.
 |---|---|---|
 | Task-first wording on the HOUSE page ("What are you here to do?"). | F20 | Relief staff pick the wrong app first. |
 | Short help beside the task, without leaving a draft. | R21 | Staff leave a task to look something up. |
+| A read-only "today's plates" view for a shift supervisor in DOOR. | G00 (D4) | Supervisors open the editor only to read. |
+| "I have X kg of this ingredient" on CODEX's cook view. | G00 (C2) | Cooks scale from what is on hand. |
+| A reheat temperature on every HUB reheat card. | G00 (H5) | Cooks ask what temperature to reheat to. |
 
 ## Larger work
 
