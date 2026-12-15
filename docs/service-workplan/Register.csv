@@ -4,6 +4,7 @@ G10,Name second operator and duty coverage,9,,Start,Jason,G00,Jason,Proposed,,,,
 G11,Prove continuity without Jason,9,,Start,Jason,G10,Jason,Proposed,,,,,,,,,,,
 A10,Rehearse viewing access under phase 3,10,Separate Jason approval,A1,Jason,none,Jason,Proposed,,,,,,,,,,,
 A11,Confirm authorised visibility cutover,10,,A1,Jason,A10,Jason,Proposed,,,,,,,,,,,
+A11a,"Everything that must move when DOOR's repository goes private is listed, with an order: readers in EXPO, HUB, CODEX and PROOF, Pages, keyless reads, keys, and DOOR's CI on Jason's VM",10,,A1,HOUSE maintainer,none,Claude session (refinement),In progress,,"Finished-product assessment 2026-12-15, independent H1; Jason's ruling 2026-12-15 (rulings index)",,,,,,,,,Read-only inventory from code and workflows; no access change. The switch itself stays Jason's.
 B10,Complete phase 5 and verify readers,10,,B1,DOOR maintainer,A11,Jason to designate,Proposed,,,,,,,,,,,
 A29,Prove the isolated test design,11,,A3,Test lead,G00,Pending G10,Proposed,,,,,,,,,,,
 A30,Implement resettable joined fixtures,11,,A3,Test lead,A29,Pending G10,Proposed,,,,,,,,,,,

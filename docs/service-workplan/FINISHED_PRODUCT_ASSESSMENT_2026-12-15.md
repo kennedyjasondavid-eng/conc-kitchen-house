@@ -23,7 +23,7 @@ Each finding below is marked **verified** (checked by the implementation session
 
 | # | Finding | Check | Disposition |
 |---|---|---|---|
-| H1 | DOOR's repository is public and `door_state.json` in it carries the resident list (`buildStateJSON` writes `REGISTRY_LIST`); the keyless read is on until the repository is private, while screens speak of a viewing key. | **Verified** in code and repository settings; the file was not opened. | **Ruling: Decisions 33.** The access sequence (A10, A11, Decisions 3 and 4) already owns making it private; 33 asks whether to act before it. |
+| H1 | DOOR's repository is public and `door_state.json` in it carries the resident list (`buildStateJSON` writes `REGISTRY_LIST`); the keyless read is on until the repository is private, while screens speak of a viewing key. | **Verified** in code and repository settings; the file was not opened. | **Ruled** (Jason, 2026-12-15; rulings index): DOOR keeps publishing as it does; the repository can go private at any time once the moves that come with it are known. **Child A11a** inventories them (readers, Pages, keyless reads, CI on Jason's VM). |
 | H2 | When a meal conflicts, the plating banner lists every anaphylactic room (`REGISTRY_LIST.filter(doorIsAnaphResident)`), not the rooms in conflict, under "Do not deliver to these rooms"; the workbook does the same. | **Verified** in code (`buildPlatingHtml`, `buildDaySheet`). The allergens are filtered to the meal; the rooms are not. | **Child B30c.** A safety output change: Jason's approval before merge. |
 | H3 | HUB's printed day, task and driver sheets carry no anaphylactic conflict line; `hubConflictLinesHTML` is called only for the screen. | **Verified** in code (`buildPr`, `buildTaskSheet`). | **Child H10f.** A safety output change: Jason's approval before merge. |
 | H4 | Different "cook this many" numbers between HUB and CODEX; Cook mode cooks only the written batch. | **Verified** (primary walk, F3.1). | **Child C10e** (the scaled method and Cook mode at the scaled batch). Carrying the card's count in HUB's link is part of C12 (one fact across apps). |
@@ -35,7 +35,7 @@ Each finding below is marked **verified** (checked by the implementation session
 
 ## Ranked changes, combined
 
-1. Make resident data private, and make the words true until then (H1; Decisions 33).
+1. Make resident data private (H1): ruled, the repository can go private at any time; A11a lists what moves with it, and the viewing-key words are corrected with the switch.
 2. One anaphylactic sentence on every surface that leaves the screen, naming only the rooms in conflict and what they get instead (B30c, H10f; anaphylactic on DOOR's Registry rows to Improvements).
 3. One "cook this many today" number from HUB's card into CODEX; the method and Cook mode at that number (C10e, C12).
 4. Use-by, core temperature and label instructions on the Cook's Card, in Cook mode and on HUB cards (C10a, Decisions 22, Improvements).
