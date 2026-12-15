@@ -24,6 +24,8 @@ Four themes run through every slice:
 
 Protect what the investigations found working well, and look for where its design principle would help another workflow. Each finding is classed as a demonstrated defect, a design shortcoming, an incomplete test condition, or a matter for an operational ruling, and its cause is found before a fix is chosen.
 
+**The finished-product assessment** (Jason, 2026-12-15) is a substantial and distinct part of the refinement pass, not a closing check. It has latitude to recommend meaningful design and workflow improvements beyond the identified defects, while preserving what already serves people well. When it is reached, Jason may commission a parallel independent finished-product assessment before the primary assessment's conclusions are shared with it, so the two stay independent.
+
 1. Confirm baseline G00. Jason retains merge and deployment decisions.
 2. **Refine the apps and their joined workflows.** These cards hold the work: B20, B21, B31, B30, D10–D32, C10–C12, F10, A20, E10, E11, E20 and H10, plus the defects and opportunities G00 found, each tracked as a reviewed child. Verify with each repo's existing gates and isolated local walks on invented data. Necessary operational preparation can run alongside: G10–G11, access A10–B10, the manual-sheet comparison M09, the pilot meal review M10–M11 and station pack O10. Skip builds where evidence passes.
 3. **Then the rehearsal work:** A29–A31, then M12, H11 (a draft may start earlier; H10 verifies it), the isolated technical rehearsal and approved scope in R00. Then R10–R23. Shadow permission, live GO and continued use remain separate.
@@ -46,6 +48,8 @@ A card's separate fixes, writers, readers and data changes are tracked as childr
 - **Requires** names rows above it, or none. When a later card depends on a child's fix in particular, its needs line in HOUSE.md names the child, as it names a card.
 - **Status** is one of Proposed, Awaiting go, In progress, Review pending, Done or Withdrawn. A withdrawn row gives its reason in Findings and fold. Withdrawn counts as finished for the rows that depend on it, so the reason has to say why nothing is left that affects them.
 - **Done** means that row's own outcome passed its independent review: the row names its evidence, its reviewer and the verdict, SHIP or SHIP WITH FIXES, then a date or note if wanted. With SHIP WITH FIXES the row also records the fold in Findings and fold and the head the reviewer rechecked it on in Recheck head.
+
+**Reviewer workspace** (2026-12-15, after a reviewer emptied the shared scratch folder). Every independent reviewer, and any helper session, works in a folder of its own made for it (for example `mktemp -d` under the scratch folder), and at the end deletes only that folder. It never deletes or empties anything else: other work, long test runs among it, writes there. Each review brief says so.
 
 **A card and its children.** A card can be Done when its own work is: an investigation, say, that found a defect and opened a child to correct it. The card's requirement is met only when its children are finished too. So a row that requires a card cannot be Done while any child of that card is still open. Work on it can start; it waits only to close. `register_check.py` enforces this.
 
