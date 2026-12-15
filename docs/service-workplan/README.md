@@ -23,7 +23,19 @@ Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdo
 
 The reference documents predate the current plan. They do not govern readiness. Keep P10 with reporting work. Do not use historical risk language as current evidence.
 
-After editing HOUSE.md update matching IDs, dependencies and page references in Register.csv. From this directory run `python3 build.py` with PyMuPDF, Pandoc, Node, Playwright and its Chromium installed. It checks the register and generates both reading copies. Commit the outputs with the source. Status-only changes need no regeneration. Never edit the generated files separately.
+After editing HOUSE.md update matching IDs, dependencies and page references in Register.csv. `python3 register_check.py` checks the register on its own, with plain Python, and names the right page when one is wrong. CI runs it and its tests (`workplan-gate`) on every change here. From this directory run `python3 build.py` with PyMuPDF, Pandoc, Node, Playwright and its Chromium installed. It runs the same check and generates both reading copies. Commit the outputs with the source. Status-only changes and new child rows need no regeneration. Never edit the generated files separately.
+
+## Child slices
+
+A card's separate fixes, writers, readers and data changes are tracked as children (Operating rules, Build). A child keeps its own evidence, status, review and verification on its own row.
+
+- **Its ID** is the card's plus one lowercase letter, in order: B20a, then B20b. A child withdrawn keeps its row and letter.
+- **Its row** goes straight after its card and that card's earlier children. It copies its card's Parent and PDF page. Its Owner role can differ.
+- **Requires** names rows above it, or none. When a later card depends on a child's fix in particular, its needs line in HOUSE.md names the child, as it names a card.
+- **Status** is one of Proposed, Awaiting go, In progress, Review pending, Done or Withdrawn (the reason in Findings and fold).
+- **Done** means that row's own outcome passed its independent review: the row names its evidence, its reviewer and a SHIP or SHIP WITH FIXES verdict.
+
+**A card and its children.** A card can be Done when its own work is: an investigation, say, that found a defect and opened a child to correct it. The card's requirement is met only when its children are finished too. So a row that requires a card cannot be Done while any child of that card is still open. Work on it can start; it waits only to close. A child that turns out not to affect it is withdrawn, or moved to a card that does not hold up the dependent work, with the reason recorded. `register_check.py` enforces this.
 
 ## Parallel capacity
 

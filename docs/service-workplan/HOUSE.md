@@ -41,7 +41,7 @@ That tests the handover. The Purpose page asks what it is for. Use both to decid
 
 ## Status and handoff
 
-HOUSE docs/service-workplan/Register.csv on main owns the public queue. One row per child. Use private sign-off references only. Never put contact details or case facts here. The ledger and app plans own their respective facts.
+HOUSE docs/service-workplan/Register.csv on main owns the public queue. One row per child, under the rules in README.md, "Child slices". Use private sign-off references only. Never put contact details or case facts here. The ledger and app plans own their respective facts.
 
 **Session close record** — ID and state • repo, branch, base and head • changed paths and uncommitted work • fixtures and commands • red/green/full counts • independent reviewer, verdict and fold reference • human decision • release verification • rollback point • unresolved risk • parallel assignments and their status (README) • next ID and first command. No personal information or credentials. Pause before a limit with this record even for unfinished work.
 
