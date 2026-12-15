@@ -10,7 +10,8 @@ let chromium;
 try { ({chromium} = require('playwright')); } catch (e) { ({chromium} = require('/opt/node-tools/node_modules/playwright')); }
 
 const date = process.argv[2];
-if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) { console.error('Give the edition date, YYYY-MM-DD.'); process.exit(1); }
+// A second edition on the same day takes a number: YYYY-MM-DD-2.
+if (!/^\d{4}-\d{2}-\d{2}(-\d+)?$/.test(date || '')) { console.error('Give the edition date, YYYY-MM-DD (or YYYY-MM-DD-2 for a second that day).'); process.exit(1); }
 const dir = path.join(__dirname, date);
 const md = path.join(dir, 'SUMMARY.md');
 const html = path.join(dir, 'SUMMARY.print.html');
@@ -35,7 +36,7 @@ table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6pt 0 10
 th, td { border: 0.75pt solid #abc3b8; padding: 4pt 5pt; vertical-align: top; text-align: left; }
 th { background: #e1f1e6; }
 p:has(> img) { margin: 8pt 0 2pt; break-inside: avoid; break-after: avoid; text-align: center; }
-img { max-width: 100%; max-height: 8.2in; border: 0.75pt solid #c9d6cf; }
+img { max-width: 100%; max-height: 4.6in; border: 0.75pt solid #c9d6cf; }
 p:has(> img) + p > em:only-child { display: block; text-align: center; font-size: 9pt; color: #405b54; }
 p:has(> img) + p { margin-top: 0; break-before: avoid; }
 * { print-color-adjust: exact; }
