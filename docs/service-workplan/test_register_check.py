@@ -21,8 +21,9 @@ MD, LIVE_ROWS = rc.load(HERE)
 # The rule tests start from a neutral copy: the live register's structure with
 # every row Proposed and no review recorded, so progress on main never changes
 # what a test means. test_main_is_good checks the live register itself.
+# The live children are left out too, so a test free to invent B20a never meets a real one (2026-12-15).
 PROGRESS = ('Evidence reference', 'Reviewer', 'Verdict', 'Findings and fold', 'Recheck head')
-ROWS = [dict(r, Status='Proposed', **{c: '' for c in PROGRESS}) for r in LIVE_ROWS]
+ROWS = [dict(r, Status='Proposed', **{c: '' for c in PROGRESS}) for r in LIVE_ROWS if not rc.CHILD_ID.match(r['Slice'])]
 
 
 def row_index(rows, sid):
