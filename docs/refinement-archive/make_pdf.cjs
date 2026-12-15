@@ -10,7 +10,8 @@ let chromium;
 try { ({chromium} = require('playwright')); } catch (e) { ({chromium} = require('/opt/node-tools/node_modules/playwright')); }
 
 const date = process.argv[2];
-if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) { console.error('Give the edition date, YYYY-MM-DD.'); process.exit(1); }
+// A second edition on the same day takes a number: YYYY-MM-DD-2.
+if (!/^\d{4}-\d{2}-\d{2}(-\d+)?$/.test(date || '')) { console.error('Give the edition date, YYYY-MM-DD (or YYYY-MM-DD-2 for a second that day).'); process.exit(1); }
 const dir = path.join(__dirname, date);
 const md = path.join(dir, 'SUMMARY.md');
 const html = path.join(dir, 'SUMMARY.print.html');
