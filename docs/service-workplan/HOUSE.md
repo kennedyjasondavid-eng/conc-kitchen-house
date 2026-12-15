@@ -8,13 +8,13 @@ That tests the handover. The Purpose page asks what it is for. Use both to decid
 
 ## Start here next session
 
-**Current state — Awaiting Jason’s go for G00.** Planning only. There is no deployment deadline and no feature freeze. Refinement continues alongside this plan. No implementation slice has started. This document grants no authority to change apps, access resident data, deploy, merge, publish a menu or send messages. Respect the active request and repository instructions. If starting a fresh conversation, supply this file, the current register and the following prompt.
+**Current state — G00 under way** (Jason’s go, 15 December; status on its register row). There is no deployment deadline and no feature freeze. Refinement continues alongside this plan. No implementation slice has started. This document grants no authority to change apps, access resident data, deploy, merge, publish a menu or send messages. Respect the active request and repository instructions. If starting a fresh conversation, supply this file, the current register and the following prompt.
 
-> Read HOUSE.md, the register, README.md (its Parallel capacity section) and the governing files for the affected repo. Confirm Jason has authorised the work. Save N1–N5 and scale S1–S5 have merged. Start at G00 or resume the first unblocked incomplete slice. Report what already shipped, the specific failure you will prove and the boundaries you will keep. Follow the slice review protocol including an independent review of this slice. Record verification, outstanding decisions and the exact next action before stopping.
+> Read HOUSE.md, the register, README.md (its Practical sequence and Parallel capacity sections) and the governing files for the affected repo. Confirm Jason has authorised the work. After G00, refinement precedes rehearsal work. Resume the first unblocked incomplete slice. Report what already shipped, the specific failure you will prove and the boundaries you will keep. Follow the slice review protocol including an independent review of this slice. Record verification, outstanding decisions and the exact next action before stopping.
 
 **Route.** Read the operating rules first. Use the numbered cards as a dependency graph. Each card names its parent from the 18-ticket implementation plan. Use the register to locate a card, then the test index and release drills to execute it. Read the last page to check the intended result.
 
-**First sitting.** After Jason’s go, G00 records current evidence. Name the intended relief supervisor with Jason in G10, without scheduling a trial. Begin access readiness independently of the rehearsal build. A lead can start meal reconciliation before screen changes. No app work or service is authorised by merging this proposal.
+**First sitting.** After Jason’s go, G00 records current evidence. Name the intended relief supervisor with Jason in G10, without scheduling a trial. App refinement then precedes A29–A31 (Jason, 15 December); access, meal reconciliation and the station pack can run alongside. No app work or service is authorised by merging this proposal.
 
 **Authority.** Current manual plating sheets govern what staff serve until a specific live handover. If they are missing, ambiguous or inconsistent with current instructions, stop the affected decision for the authorised lead. Do not resolve conflicts by trusting whichever copy is newer.
 
@@ -132,9 +132,9 @@ Jason, 2026-12-14: *"I'm not pursuing perfection and never was, but I am pursuin
 
 ## G00 · Start · HOUSE maintainer · needs none
 
-After Jason’s go, compare current main, outstanding PRs and deployed copies. CODEX docs/plans records Scale S1–S5 through #475 and Save N1–N5 through #484. N5 says Built but its merge is aea8e5a. Check actual behaviour and reopen only remaining gaps. Review the earlier friction log and Stage 1 of HOUSE_PLAN_OF_ACTION_2026-07-07.md.
+After Jason’s go, compare current main, outstanding PRs and deployed copies. CODEX docs/plans records Scale S1–S5 through #475 and Save N1–N5 through #484 (N5 merged as aea8e5a). Check actual behaviour and reopen only remaining gaps. Review the earlier friction log and Stage 1 of HOUSE_PLAN_OF_ACTION_2026-07-07.md.
 
-**Exit** — Dated version, prior safety blockers and manual drift list. For each task in the pilot scope say where today's screen stands against the standard: meets it, small gap, large gap, needs a ruling, or not software. Start with anything on the always-holds list. Label gallery screens as Decisions line 9 says. List in a restricted note what the November 17–18 private data repository still holds. Jason decides whether to keep it. Check each open dependency before touching its surface. Record whether HUB #96 (driver sheet), EXPO #737 (guides) and HOUSE #173 (report a problem) merged, held or were replaced, plus the exact version to test. Do not rely on an open PR.
+**Exit** — Dated version, prior safety blockers and manual drift list. For each task in the pilot scope say where today's screen stands against the standard: meets it, small gap, large gap, needs a ruling, or not software. Start with anything on the always-holds list. Gallery labels follow Decisions line 9 (waived for G00, 15 December). Check each open dependency before touching its surface. Record whether HUB #96 (driver sheet), EXPO #737 (guides) and HOUSE #173 (report a problem) merged, held or were replaced, plus the exact version to test. Do not rely on an open PR.
 
 ## G10 · Start · Jason · needs G00
 
@@ -156,7 +156,7 @@ Use HOUSE_STATUS_LEDGER.md, DOOR resident-data privacy, as owner. Phases 1–2 w
 
 Independent of training or app redesign. Confirm current phase and authority with Jason. On his approval, follow phase 3 using the existing rehearsal switch, a viewing key and one designated computer. Check entitled read, denied state and access after restart. Then provision the approved viewing stations. Never copy keys into evidence.
 
-**Exit** — Record station coverage and missing access privately. Jason signs the phase 3 result. Do not proceed to cutover on an untested station.
+**Exit** — Record station coverage and missing access privately. In a restricted note, list what the November 17–18 private data repository still holds, for Jason to keep, archive or delete (moved from G00, 15 December). Jason signs the phase 3 result. Do not proceed to cutover on an untested station.
 
 ## A11 · A1 · Jason · needs A10
 
@@ -282,7 +282,7 @@ Compare the final scaler contract with the earlier example of planning 26 from 2
 
 At the December snapshot #483 and #484 had merged and guide page 8 still warned about differing copy yield. Verify the final screen. If retained, replace that tip with the scaled page’s Save as new dish… route into Edit. Confirm failed scaling stops the copy. For a detailed panel explanation include Scale to N only where offered. At N4 it opened the scale step for a known single-kitchen target. Applying it and saving were separate.
 
-**Exit** — Walk the corrected text and screenshot against shipped main. Preserve Diet in recipe entry. Check affected quick start, matched HTML/PDF, clickable paths and Letter print. Do not change embedded Guides or workbook vocabulary incidentally.
+**Exit** — Walk the corrected text and screenshot against shipped main. Use Dietary stream, as the app does (Jason, 2026-12-14). Check affected quick start, matched HTML/PDF, clickable paths and Letter print. Do not change embedded Guides or workbook vocabulary incidentally.
 
 ## F10 · F1 · Recipe lead · needs C10, B20
 
@@ -294,7 +294,7 @@ Check kitchen copy beside original, eligibility, inherited target attribution an
 
 ## C12 · C1 · Recipe and menu leads · needs C10, D20
 
-In the isolated rehearsal, change an ingredient on a shared test recipe. Keep a different recipe with the same display name, an explicit kitchen restriction and one local draft. Delay the new public projection, then deliver it to DOOR. Inspect recipe identity and source on a second device. Compare the original, replacement and independent kitchen marks.
+With the existing gates listed below, change an ingredient on a shared test recipe. The joined demonstration on the rehearsal stations belongs to R10 (Jason, 2026-12-15). Keep a different recipe with the same display name, an explicit kitchen restriction and one local draft. Delay the new public projection, then deliver it to DOOR. Inspect recipe identity and source on a second device. Compare the original, replacement and independent kitchen marks.
 
 **Exit** — The correct change is visible where expected. The namesake and draft remain untouched. Missing evidence stays unknown. No kitchen restriction silently clears. Recheck the complete plate and regenerated label. Compare HUB identity and paper in H10. Verify which earlier sheets must be withdrawn. Correct each producer or reader under its own child ID.
 
@@ -370,7 +370,7 @@ Reconcile physical stock, recipe yield and downstream batch counts for the chose
 
 Reconcile the pilot meal against the signed current manual sheets in an authorised restricted setting. Apply M09's rulings first. DOOR docs/DOOR_PLATING_RECONCILIATION_ACTION_PLAN_2026-11-16.md establishes the manual authority but is frozen. Follow DOOR_BACK_ON_TRACK_PLAN_2026-11-18.md for current work. Never revive retired implementation.
 
-Review DOOR CLAUDE.md entries marked Raised and Open for Jason privately. Track the unresolved allergen record and breakfast restriction exception separately. The Wednesday halal sausage wording changed December 10. Verify the remaining routing and note question independently. Check every applicable person, alternative, instruction, label and count. Never infer a missing separate plate from a list.
+Review the entries marked Raised and Open for Jason in DOOR docs/archive/DOOR_CLAUDE_MD_FULL_2026-12-14.md privately. Track the unresolved allergen record and breakfast restriction exception separately. The Wednesday halal sausage wording changed December 10. Verify the remaining routing and note question independently. Check every applicable person, alternative, instruction, label and count. Never infer a missing separate plate from a list.
 
 **Exit** — Lead signs the comparison for the pilot service, its exceptions cleared or the affected service held. Differences on other meals stay with their owners from M09. Use an authorised comparison of sources without a live trial send. Record only a restricted reference. Revalidate after late changes and again at shadow.
 

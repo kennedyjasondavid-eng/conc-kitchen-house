@@ -17,7 +17,12 @@ from pathlib import Path
 import register_check as rc
 
 HERE = Path(__file__).parent
-MD, ROWS = rc.load(HERE)
+MD, LIVE_ROWS = rc.load(HERE)
+# The rule tests start from a neutral copy: the live register's structure with
+# every row Proposed and no review recorded, so progress on main never changes
+# what a test means. test_main_is_good checks the live register itself.
+PROGRESS = ('Evidence reference', 'Reviewer', 'Verdict', 'Findings and fold', 'Recheck head')
+ROWS = [dict(r, Status='Proposed', **{c: '' for c in PROGRESS}) for r in LIVE_ROWS]
 
 
 def row_index(rows, sid):
@@ -61,6 +66,9 @@ def one_error(test, rows, fragment, md=MD):
 
 class ParentCards(unittest.TestCase):
     def test_main_is_good(self):
+        self.assertEqual(errs(LIVE_ROWS), [])
+
+    def test_neutral_copy_is_good(self):
         self.assertEqual(errs(ROWS), [])
 
     def test_wrong_page_names_the_right_one(self):
@@ -195,7 +203,7 @@ class Completion(unittest.TestCase):
     def test_done_needs_its_requirements_done(self):
         rows = copy.deepcopy(ROWS)
         rows[row_index(rows, 'G10')] = done(rows[row_index(rows, 'G10')])
-        one_error(self, rows, 'requires unfinished G00 (Awaiting go)')
+        one_error(self, rows, 'requires unfinished G00 (Proposed)')
 
     def test_done_needs_review_and_evidence(self):
         rows = copy.deepcopy(ROWS)
@@ -258,7 +266,7 @@ class CommandLine(unittest.TestCase):
                 shutil.copy(HERE / name, d)
             ok = subprocess.run(['python3', 'register_check.py'], cwd=d, capture_output=True, text=True)
             self.assertEqual(ok.returncode, 0, ok.stderr)
-            self.assertIn('45 cards, 0 children', ok.stdout)
+            self.assertRegex(ok.stdout, r'Register good: \d+ cards, \d+ children')
             reg = Path(d, 'Register.csv')
             reg.write_text(reg.read_text(encoding='utf-8-sig').replace('G00,Confirm baseline after Jason’s go,9,',
                                                                      'G00,Confirm baseline after Jason’s go,8,'),
