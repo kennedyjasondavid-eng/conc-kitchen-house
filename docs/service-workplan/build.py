@@ -1,18 +1,16 @@
 from pathlib import Path
-import re,subprocess,csv,html
+import re,subprocess,csv,html,sys
+import register_check
 s=Path('HOUSE.md').read_text()
 parts=re.split(r'^# ',s,flags=re.M)[1:]
-cards=re.findall(r'^## ([A-Z]\d\d) · (.*?) · (.*?) · needs (.*)$',s,re.M)
-seen=set()
-for k,t,o,d in cards:
- assert k not in seen and (d=='none' or set(d.split(', '))<=seen),(k,d)
- seen.add(k)
-print(len(cards),len(parts))
-rows=list(csv.DictReader(Path('Register.csv').open(encoding='utf-8-sig')))
-assert len(rows)==len(cards)
-for row,(k,t,o,d) in zip(rows,cards):
- assert [row[x] for x in ['Slice','Parent','Owner role','Requires']]==[k,t,o,d],k
- assert int(row['PDF page'])==1+len(re.findall('^# ',s.split('## '+k+' ·')[0],re.M)),k
+# The register rules live in register_check.py, which needs no Pandoc,
+# PyMuPDF or Playwright. Stop here, with every error and the right page.
+md,rows=register_check.load()
+errors=register_check.check(md,rows)
+if errors:
+ sys.exit('\n'.join(errors+[f'{len(errors)} register error(s)']))
+cards=register_check.cards_of(s)
+print(len(cards),len(parts),len(rows))
 css=Path('print.css').read_text()+'''
 body{font:17px/1.41 Arial,sans-serif}section{padding:42px 52px 35px}h1{font-size:33px;margin:21px 0 12px}h2{font:bold 19px/1.22 Arial;color:#115e4e;margin:13px 0 6px}p,ul,ol{margin:5px 0}li{margin:0 0 8px}ul,ol{padding-left:23px}strong{font:inherit;font-weight:bold;letter-spacing:0;color:#145245}header strong{font:bold 22px Arial;letter-spacing:2px}blockquote{margin:8px 0;padding:11px 17px;background:#e7f4eb;border-left:4px solid #217052}pre{font:14px/1.4 monospace;background:#eef3ef;padding:10px;white-space:pre-wrap;margin:6px 0}footer{margin-top:auto}section{overflow-wrap:anywhere}.toc a{display:block;border-top:1px solid #cbded6;padding:1px 2px;text-decoration:none;font-size:15px}.toc b{display:inline-block;width:35px}.toc{margin:12px 0}.toc a:hover{background:#dbeee4}section:last-child p{font:23px/1.44 Georgia;margin:12px 0}section:last-child p:last-of-type{background:#114739;color:white;padding:23px}section:last-child strong{color:white}section:last-child h1{font-size:40px}.dense{font-size:16px;line-height:1.35}.dense h2{font-size:18px}.dense p{margin:4px 0}
 @media screen and (max-width:740px){section{padding:23px 5%}header small{font-size:11px}h1{font-size:30px}}
@@ -46,4 +44,4 @@ with fitz.open('HOUSE.pdf') as pdf:
         assert 1 in [link.get('page') for link in page.get_links()]
     for row in rows:
         text = pdf[int(row['PDF page']) - 1].get_text()
-        assert row['Slice'] + ' · ' in text, row['Slice']
+        assert register_check.card_of(row['Slice']) + ' · ' in text, row['Slice']
