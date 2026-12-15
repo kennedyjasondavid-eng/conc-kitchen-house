@@ -27,7 +27,7 @@ The plan already stands in the ledger ("DOOR resident-data privacy", phases 1 to
    - Its `paths-ignore` skips only logs and docs. But `scripts/ci_door_scope.mjs` already skips the browser gates on an ordinary data publish, so most of those runs are short Node-only runs. The long ones come with app changes.
    - Port the variable CODEX and EXPO already use: `runs-on: ${{ fromJSON(vars.GATE_RUNS_ON || '"ubuntu-24.04"') }}`.
    - Register a runner for `conc-kitchen-door` on the `conc-ci` VM. The steps are in EXPO's `docs/CI_SELF_HOSTED_RUNNER.md`; a personal account needs one runner per repository.
-   - Install the gates' tools there: Node 22, Playwright 1.56.1 with Chromium, and a local copy of xlsx-js-style 1.2.0 where DOOR's browser gates look for it (they serve the library from a local folder in place of the CDN, for example `DOOR_PLATING_LIB_DIR` in `anaph_output_readiness.mjs`).
+   - Install the gates' tools there: Node 22, Playwright 1.56.1 with Chromium, and a local copy of xlsx-js-style 1.2.0 where DOOR's browser gates look for it (for example the pinned JSZip and XLSX copies `DOOR_PLATING_LIB_DIR` points `anaph_output_readiness.mjs` at; without them that gate skips its saved-workbook check).
    - Change the browser install step. `npx --no-install playwright install --with-deps chromium` runs apt as root. Do as EXPO does (`--with-deps` only on GitHub's runner) or as CODEX does (install Chromium, then `install-deps` only if it will not launch).
    - Set `GATE_RUNS_ON`. The CI Switch applet then covers DOOR too. Deleting the variable falls back to GitHub's runner.
    - `pages.yml` is short and can stay on GitHub's runner, or take the same variable.
