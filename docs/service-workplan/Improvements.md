@@ -20,9 +20,9 @@ Refinements we already know are worth making.
 | DOOR Settings: the auto-send and send-at-once tiles always draw their tick, and the first click changes nothing (the tick is drawn by inline style, the class starts unset, and the form helpers strip the class from every tile). | B31c review | to assign |
 | CODEX: Escape to leave Guides, opened from a recipe, also closes the Library page, so the cook does not get back to the recipe (on main too). | C10d review | to assign |
 | HUB: search results open a day on mouse-down only; `/` focuses search behind an open day panel; the arrows do not change day from a van box. | H10b review | to assign |
-| CODEX: `house_kept_copies_k4_gate` (B7–B9) fails about one run in three on main as well as on branches (offline kept copies); find the race. | C10c full suite | to assign |
+| CODEX: `house_kept_copies_k4_gate` (B7–B9) fails about one run in three on main as well as on branches (offline kept copies); find the race. | C10c full suite | done: C12a (CODEX #499; it re-seeded old data on reload) |
 | DOOR: plating sheets downloaded on a computer without a viewing key carry no sentence that the list may be out of date; the HTML label print has no no-list sentence. | B30a review | to assign |
-| CODEX: `raw_send_card_gate` B1 and `v27_routes_gate` C8 and M4 fail on main (the 2026-11-08 Library card counts have moved on); re-pin with a dated note or read the counts from the data. | C10d full suite | to assign |
+| CODEX: `raw_send_card_gate` B1 and `v27_routes_gate` C8 and M4 fail on main (the 2026-11-08 Library card counts have moved on); re-pin with a dated note or read the counts from the data. | C10d full suite | done: C12a (CODEX #499; re-pinned with a dated note) |
 | EXPO: collapse duplicate Needs rows; "production facts aren't compiling" in kitchen words; keep the panel on the job just edited. | G00 | to assign |
 | Mark a count that fell back as an estimate on EXPO and HUB cards. | G00 | to assign |
 | HUB: one AM and PM time across panel, van sheet and prints; no "Click to retry" on the stale-age line; say why a card has no Recipe button. | G00 | to assign |
@@ -34,6 +34,10 @@ Refinements we already know are worth making.
 | DOOR: the confirm screen's green tick when some changes were not applied; the "none applied" headline when auto-discharges did apply. (B31a's receipt already names what was not applied; this is the polish its reviewer left.) | B31a review | to assign |
 | EXPO: the Rex-only view still heads each day with Bloor's fridge numbers. | Relief walk | to assign |
 | HUB: the pin star in the day panel's Print menu does nothing visible on a phone (pinned prints are hidden under 700 px); the H10d gate could also run Day Driver with a stubbed print. | H10d review | to assign |
+| EXPO: a "Vegan X" or "Halal X" dish could take a "Make it like X" guess naming the general recipe, so a diet line would follow the general dish's steps (nothing on the menu hits it today). | A20a review | to assign |
+| CODEX: `rf2b_fail_loud`, `rf5a_menu_names` and `rf5b_batch_targets` seed through the same sessionStorage guard k4 had; none reloads today, so none flakes, but a reload added later would re-seed. | C12a review | to assign |
+| DOOR: in the Edit Menu week grid the current week's past days show this week's dates, not the next date that meal is served (as before D10a); a change for their next turn shows as a note. | D10a review | to assign |
+| DOOR: a week-grid card's spoken name gives day, date, meal and dish but not its badges (allergens, edited, changed today); Escape does not close an open meal. | D10b review | to assign |
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 
 ## To learn from staff
