@@ -20,6 +20,8 @@ Refinements we already know are worth making.
 | DOOR Settings: the auto-send and send-at-once tiles always draw their tick, and the first click changes nothing (the tick is drawn by inline style, the class starts unset, and the form helpers strip the class from every tile). | B31c review | to assign |
 | CODEX: Escape to leave Guides, opened from a recipe, also closes the Library page, so the cook does not get back to the recipe (on main too). | C10d review | to assign |
 | HUB: search results open a day on mouse-down only; `/` focuses search behind an open day panel; the arrows do not change day from a van box. | H10b review | to assign |
+| CODEX: `house_kept_copies_k4_gate` (B7–B9) fails about one run in three on main as well as on branches (offline kept copies); find the race. | C10c full suite | to assign |
+| DOOR: plating sheets downloaded on a computer without a viewing key carry no sentence that the list may be out of date; the HTML label print has no no-list sentence. | B30a review | to assign |
 | CODEX: `raw_send_card_gate` B1 and `v27_routes_gate` C8 and M4 fail on main (the 2026-11-08 Library card counts have moved on); re-pin with a dated note or read the counts from the data. | C10d full suite | to assign |
 | EXPO: collapse duplicate Needs rows; "production facts aren't compiling" in kitchen words; keep the panel on the job just edited. | G00 | to assign |
 | Mark a count that fell back as an estimate on EXPO and HUB cards. | G00 | to assign |
