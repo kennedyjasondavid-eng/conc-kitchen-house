@@ -12,9 +12,11 @@ Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdo
 
 ## Practical sequence
 
-1. Confirm baseline G00, coverage G10–G11 and access A10–B10. Jason retains merge and deployment decisions.
-2. Start the manual-sheet comparison M09, the pilot meal review M10–M11, station pack O10 and offline design A29 in parallel. Use existing tests for the app checks. Skip builds where evidence passes.
-3. Require actual plate reconciliation M12, HUB guide H11, isolated technical rehearsal and approved scope in R00. Then run R10–R23. Shadow permission, live GO and continued use remain separate.
+**Refinement first** (Jason, 2026-12-15). After G00, a comprehensive refinement pass over each app and the workflows between them comes before the rehearsal work, including building the rehearsal environment (A29–A31). Each task is judged against the Standard's four questions and the governing question: ordinary usability, clear screens, needless decisions and steps, accessibility, visual consistency, discoverability, expert workflows, error prevention, recovery, and the experience across apps. Internal walkthroughs, isolated testing and technical verification continue throughout. Safety requirements, the review cadence and every card's acceptance criteria are unchanged. Every handoff carries this order.
+
+1. Confirm baseline G00. Jason retains merge and deployment decisions.
+2. **Refine the apps and their joined workflows.** These cards hold the work: B20, B21, B31, B30, D10–D32, C10–C12, F10, A20, E10, E11, E20 and H10, plus the defects and opportunities G00 found, each tracked as a reviewed child. Verify with each repo's existing gates and isolated local walks on invented data. Necessary operational preparation can run alongside: G10–G11, access A10–B10, the manual-sheet comparison M09, the pilot meal review M10–M11 and station pack O10. Skip builds where evidence passes.
+3. **Then the rehearsal work:** A29–A31, then M12, H11 (a draft may start earlier; H10 verifies it), the isolated technical rehearsal and approved scope in R00. Then R10–R23. Shadow permission, live GO and continued use remain separate.
 4. Reconcile July Stage 5 before claiming adoption. The cross-site move has its own F31 gate.
 
 ## Reading copies and maintenance
