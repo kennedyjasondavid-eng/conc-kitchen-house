@@ -17,7 +17,7 @@ Refinements we already know are worth making.
 | One true save message on a computer without a key, in every app (CODEX's three messages disagree; DOOR gives the wrong reason). | G00 | to assign |
 | Warn before a reload loses work: DOOR's change queue, CODEX and EXPO drafts. | G00 | to assign |
 | EXPO: the anaphylactic check unavailable said in words, in the header and in Today / Tomorrow. | G00 | to assign |
-| DOOR Settings: the auto-send and send-at-once tiles always draw their tick, and the first click changes nothing (the tick is drawn by inline style, the class starts unset, and the form helpers strip the class from every tile). | B31c review | to assign |
+| DOOR Settings: the auto-send and send-at-once tiles always draw their tick, and the first click changes nothing (the tick is drawn by inline style, the class starts unset, and the form helpers strip the class from every tile). | B31c review | auto-send: B20a; send-at-once: waits on Decisions 30 |
 | CODEX: Escape to leave Guides, opened from a recipe, also closes the Library page, so the cook does not get back to the recipe (on main too). | C10d review | to assign |
 | HUB: search results open a day on mouse-down only; `/` focuses search behind an open day panel; the arrows do not change day from a van box. | H10b review | to assign |
 | CODEX: `house_kept_copies_k4_gate` (B7–B9) fails about one run in three on main as well as on branches (offline kept copies); find the race. | C10c full suite | done: C12a (CODEX #499; it re-seeded old data on reload) |
@@ -38,6 +38,8 @@ Refinements we already know are worth making.
 | CODEX: `rf2b_fail_loud`, `rf5a_menu_names` and `rf5b_batch_targets` seed through the same sessionStorage guard k4 had; none reloads today, so none flakes, but a reload added later would re-seed. | C12a review | to assign |
 | DOOR: in the Edit Menu week grid the current week's past days show this week's dates, not the next date that meal is served (as before D10a); a change for their next turn shows as a note. | D10a review | to assign |
 | DOOR: a week-grid card's spoken name gives day, date, meal and dish but not its badges (allergens, edited, changed today); Escape does not close an open meal. | D10b review | to assign |
+| DOOR: the auto-send off note is revealed by `hidden`, so some screen readers may not announce it (the tile's own state is announced); keep the status element present and change its text instead. | B20a recheck | to assign |
+| DOOR: the Settings read line and the no-key notice end "p.m.." (the date format's full stop and the sentence's). | B30b review | to assign |
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 
 ## To learn from staff
