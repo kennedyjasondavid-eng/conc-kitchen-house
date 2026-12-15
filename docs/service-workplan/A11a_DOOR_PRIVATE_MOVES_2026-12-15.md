@@ -16,15 +16,19 @@ The plan already stands in the ledger ("DOOR resident-data privacy", phases 1 to
 
 ## Moves, in order
 
-1. **Viewing keys first (phase 3).**
+1. **Viewing keys first (phase 3), and the fallback off at the switch.**
    - Today a computer without a key reads the resident list from the public repository (`DOOR_PUBLIC_RAW_FALLBACK = true`).
-   - Once the repository is private, that read is refused. Any computer still without a key then shows the red "can't read the list" notice and prints from its own older copy (B30b).
+   - Once the repository is private, that address answers 404, and DOOR's reader turns a 404 into "absent", not "no key" (`doorReadKitchenFile`).
+   - So while the fallback is still on, a keyless computer does not show the red "can't read the list" notice. It says, in grey, "No saved list in the kitchen yet" (or "Nothing to get yet" on Refresh list). Every other kitchen file it reads looks missing too, for example "the kitchen has no change history yet". It then prints from its own older copy (B30b) with no warning.
    - So every computer that shows plating sheets needs its viewing key, and a rehearsal on one of them, before the switch.
+   - Phase 5's removal of the fallback moves to the switch itself. Then a keyless computer says it needs a key. Until that release ships, turn on the rehearsal switch on any computer still without a key.
 2. **DOOR's CI to Jason's VM.**
-   - `door-tests.yml` runs on GitHub's `ubuntu-24.04`, with a 40-minute cap because of the browser gates. On a private repository every run is billed, and DOOR's publishes push to `main` many times a day (its `paths-ignore` skips only logs and docs).
+   - `door-tests.yml` runs on GitHub's `ubuntu-24.04`, with a 40-minute cap because of the browser gates. On a private repository every run is billed, and DOOR's publishes push to `main` many times a day.
+   - Its `paths-ignore` skips only logs and docs. But `scripts/ci_door_scope.mjs` already skips the browser gates on an ordinary data publish, so most of those runs are short Node-only runs. The long ones come with app changes.
    - Port the variable CODEX and EXPO already use: `runs-on: ${{ fromJSON(vars.GATE_RUNS_ON || '"ubuntu-24.04"') }}`.
    - Register a runner for `conc-kitchen-door` on the `conc-ci` VM. The steps are in EXPO's `docs/CI_SELF_HOSTED_RUNNER.md`; a personal account needs one runner per repository.
-   - Install the gates' tools there: Node 22, Playwright 1.56.1 with Chromium, and xlsx-js-style for the plating-library gate where it is pointed at it.
+   - Install the gates' tools there: Node 22, Playwright 1.56.1 with Chromium, and a local copy of xlsx-js-style 1.2.0 where DOOR's browser gates look for it (they serve the library from a local folder in place of the CDN, for example `DOOR_PLATING_LIB_DIR` in `anaph_output_readiness.mjs`).
+   - Change the browser install step. `npx --no-install playwright install --with-deps chromium` runs apt as root. Do as EXPO does (`--with-deps` only on GitHub's runner) or as CODEX does (install Chromium, then `install-deps` only if it will not launch).
    - Set `GATE_RUNS_ON`. The CI Switch applet then covers DOOR too. Deleting the variable falls back to GitHub's runner.
    - `pages.yml` is short and can stay on GitHub's runner, or take the same variable.
    - This can land before the switch: it changes nothing while the variable is unset.
@@ -39,7 +43,7 @@ The plan already stands in the ledger ("DOOR resident-data privacy", phases 1 to
 
 ## Not checked
 
-- PROOF (not in this session).
+- PROOF: this session cannot read it, so whether it reads DOOR other than through Pages is open.
 - The account's plan and its Actions minutes.
 - The VM's room for a third runner.
 - Whether `special_meals` and `meal_swaps` carry a room field. `registry_summary` carries counts and tags only (`buildRegistrySummaryJSON`).
