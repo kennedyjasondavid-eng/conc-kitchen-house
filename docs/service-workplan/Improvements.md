@@ -27,6 +27,8 @@ Refinements we already know are worth making.
 | EXPO: a skip link to today's cards (73 Tabs to reach one in the walk); job names not cut off at 200% zoom; a refusal message never hidden behind the side panel. | Relief walk | to assign |
 | DOOR: the confirm screen's green tick when some changes were not applied; the "none applied" headline when auto-discharges did apply. (B31a's receipt already names what was not applied; this is the polish its reviewer left.) | B31a review | to assign |
 | EXPO: the Rex-only view still heads each day with Bloor's fridge numbers. | Relief walk | to assign |
+| HUB: the pin star in the day panel's Print menu does nothing visible on a phone (pinned prints are hidden under 700 px); the H10d gate could also run Day Driver with a stubbed print. | H10d review | to assign |
+| DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 
 ## To learn from staff
 
