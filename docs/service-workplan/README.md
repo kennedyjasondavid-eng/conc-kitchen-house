@@ -8,7 +8,7 @@ Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdo
 
 **Two lists** — [Decisions](Decisions.md) holds what waits on Jason. [Improvements](Improvements.md) holds every idea the work turns up.
 
-**First decision** — the top of the Decisions list. The save and scaler work has merged. Name the intended operator early. Finish internal preparation and obtain R00 clearance before a staff sitting. The ledger’s DOOR access sequence can move independently with Jason’s authority.
+**Decisions** — Jason ruled every open question on 2026-12-16 (rulings index); the list starts again with the next question. The save and scaler work has merged. Name the intended operator early. Finish internal preparation and obtain R00 clearance before a staff sitting. The ledger’s DOOR access sequence can move independently with Jason’s authority.
 
 ## Practical sequence
 
