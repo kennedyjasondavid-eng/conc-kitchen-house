@@ -299,7 +299,7 @@ class FullBuild(unittest.TestCase):
             Path(d, 'Register.csv').write_text(out.getvalue(), encoding='utf-8')
             r = subprocess.run(['python3', 'build.py'], cwd=d, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertIn('45 31 46', r.stdout)
+            self.assertIn(f'{len(rc.cards_of(MD))} {len(MD.split(chr(10) + "# ")) } {len(rows)}', r.stdout)
 
 
 if __name__ == '__main__':

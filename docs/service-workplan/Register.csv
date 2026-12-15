@@ -9,23 +9,35 @@ A29,Prove the isolated test design,11,,A3,Test lead,G00,Pending G10,Proposed,,,,
 A30,Implement resettable joined fixtures,11,,A3,Test lead,A29,Pending G10,Proposed,,,,,,,,,,,
 A31,Prove two physical training stations,11,,A3,Training lead,"A30, G10",Pending G10,Proposed,,,,,,,,,,,
 A20,Explain unmatched jobs and time cue,12,,A2,Planner,G00,Pending G10,Proposed,,,,,,,,,,,
+A20a,EXPO offers no fragment match as the main button,12,,A2,Planner,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,"Confirm on the deployed EXPO first (G00 §4 item 10, walk build only)."
 B20,Define reliable delivery messages,12,,B2,HOUSE maintainer,G00,Pending G10,Proposed,,,,,,,,,,,
 B21,Recover under shared storage pressure,13,,B2,HOUSE maintainer,B20,Pending G10,Proposed,,,,,,,,,,,
 B31,Reconcile intake changes across devices,14,,B3,Intake lead,B20,Pending G10,Proposed,,,,,,,,,,,
+B31a,DOOR refuses or asks about a change for an unknown room; no false receipt,14,,B3,DOOR maintainer,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,First refinement slice. G00 §4 item 1 and the discharge note.
+B31b,DOOR keeps the day’s change queue across a reload and warns before leaving,14,,B3,DOOR maintainer,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,G00 §4 item 3.
+B31c,"DOOR restriction, allergen and anaphylactic controls work by keyboard and screen reader",14,,B3,DOOR maintainer,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,G00 §4 item 6.
 B30,Check every plating output,14,,B3,Plating lead,B31,Pending G10,Proposed,,,,,,,,,,,
+B30a,Every plating output tells no list from a verified zero; no raw error,14,,B3,Plating lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,G00 §4 item 5.
 D10,Choose the exact service,14,,D1,Menu lead,B20,Pending G10,Proposed,,,,,,,,,,,
 D20,Trace whole plates and alternatives,15,,D2,Menu lead,B31,Pending G10,Proposed,,,,,,,,,,,
 D30,Preview and confirm the save,15,,D3,Menu lead,"D10, D20",Pending G10,Proposed,,,,,,,,,,,
 D31,Reverse the right change,15,,D3,Menu lead,D30,Pending G10,Proposed,,,,,,,,,,,
 D32,Manage grouped edits and imports,15,,D3,Menu lead,D30,Pending G10,Proposed,,,,,,,,,,,
 C10,Verify quantities and method,16,,C1,Recipe lead,G00,Pending G10,Proposed,,,,,,,,,,,
+C10a,"The Cook’s Card carries core temperature, cooling and use-by from the owner tables",16,,C1,Recipe lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,G00 §4 item 8; ruling needed first on Decisions 22.
+C10b,Seed method temperatures read °F (°C),16,,C1,Recipe lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,Data edition; G00 §4 item 8 (about 72 steps).
+C10c,CODEX’s menu shelf names a menu dish it has no recipe for,16,,C1,Recipe lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,"G00 §4 item 9, seen on the deployed copy."
 C11,Correct the recipe guide,16,,C1,Documentation lead,C10,Pending G10,Proposed,,,,,,,,,,,
 F10,Distinguish kitchen copies and sharing,16,,F1,Recipe lead,"C10, B20",Pending G10,Proposed,,,,,,,,,,,
+F10a,A vegan copy cannot save while its method names an animal product,16,,F1,Recipe lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,Waits on Decisions 19 (block or warn). G00 §4 item 2.
 C12,Trace a recipe correction into DOOR,17,,C1,Recipe and menu leads,"C10, D20",Pending G10,Proposed,,,,,,,,,,,
 E10,Reconcile menu and production work,18,,E1,Planner,"A20, B20, C12",Pending G10,Proposed,,,,,,,,,,,
 E11,Confirm capacity coverage,18,,E1,Planner,E10,Pending G10,Proposed,,,,,,,,,,,
 E20,Move and undo linked work,18,,F1,Planner,E10,Pending G10,Proposed,,,,,,,,,,,
 H10,Check staff board and driver paper,18,,H1,Shift lead,E10,Pending G10,Proposed,,,,,,,,,,,
+H10a,HUB files each send under the service it is for,18,,H1,Shift lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,"Confirm on the deployed HUB first (G00 §4 item 4, walk build only)."
+H10b,"HUB day cards and panel work by keyboard, with focus moved and returned",18,,H1,Shift lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,G00 §4 item 6.
+H10c,"A stale or failed board warning shows where the cook is, on a phone too",18,,H1,Shift lead,none,Claude session (refinement),Proposed,,docs/service-workplan/G00_BASELINE_2026-12-15.md,,,,,,,,,G00 §4 item 7.
 M09,Group manual-sheet differences by cause,19,,B3,Plating lead,G00,Pending G10,Proposed,,,,,,,,,,,
 M10,Resolve pilot menu evidence and sorting,20,,B3,Menu lead,G10,Pending G10,Proposed,,,,,,,,,,,
 M11,Reconcile quantities with actual stock,20,,C1,Recipe lead,G10,Pending G10,Proposed,,,,,,,,,,,
