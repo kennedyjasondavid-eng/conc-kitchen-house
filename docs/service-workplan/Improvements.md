@@ -50,6 +50,9 @@ Refinements we already know are worth making.
 | One visual family for kitchen stations (CODEX defaults to dark; HUB and DOOR are light). | Finished-product assessment (primary) | to assign |
 | HUB's CLAUDE.md still describes portion-aware recipe links and role buttons that the page no longer has. | Finished-product assessment (independent) | HUB, next change |
 | HUB: day-popup notes (addDayNote) and swaps lose their words on a failed save as general notes did before H10g; a delete re-inserts at its old place after a conflict; the conflict alert says "make your change again" though the words may now be in the box. Gate ideas: a 409 and a network error keeping the words; Ctrl+Enter. | H10g review | to assign |
+| DOOR: the anaphylactic banner (B30c) is not yet run in a browser on a dated swap or special meal; no gate asserts that counts and routing are unchanged; the shared anaphylactic alternative is not checked against a roommate's own allergens (pre-existing). | B30c review | to assign |
+| HUB: the Week overview print and Print Menu carry no anaphylactic line (nor does the screen overview); a driver manifest that runs onto a second page has none on that page. | H10f review | to assign |
+| EXPO's docs/CI_SELF_HOSTED_RUNNER.md names DOOR as public and lists only the expo and recipe-hub runners; update it, and add DOOR to the CI Switch applet, when DOOR goes private. | DOOR #389 review | with A11a |
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 
 ## To learn from staff
