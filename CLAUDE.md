@@ -1,6 +1,6 @@
 # HOUSE — umbrella repo
 
-> **Cross-app status may be stale here — single source of truth for cross-app facts (versions, phases, schema seams) is the HOUSE status ledger, [`HOUSE_STATUS_LEDGER.md`](HOUSE_STATUS_LEDGER.md) in this repo.**
+> **Cross-app status may be stale here — the single source of truth for cross-app facts (versions, phases, schema seams, and the operating rules every app keeps) is the HOUSE status ledger, `conc-kitchen-house/HOUSE_STATUS_LEDGER.md` (moved there from `~/.claude/CLAUDE.md` on 2026-10-29 so cloud sessions can read it).**
 
 ## What this is
 `conc-kitchen-house` is the **HOUSE umbrella repo**: the landing page (`index.html`) that links the apps, and — as of 2026-06-21 — the **home of the HOUSE-level governance + knowledge docs** that apply to every app (they were previously accreted in the HUB repo and relocated here, where a cross-HOUSE fact's owner should live).
@@ -12,7 +12,7 @@ HOUSE (Hospitality Operations Unified System Engine) is CONC's unified kitchen-o
 - **MISE / Recipe Hub / CODEX** (`conc-recipe-hub`) — recipe library + the recipe/allergen/cost feed
 - **PROOF** (`conc-kitchen-proof`) — board/funder reporting
 
-Pipeline: **MISE/CODEX → DOOR/EXPO → HUB**; DOOR is upstream of EXPO, HUB downstream of EXPO.
+Pipeline: **MISE/CODEX → DOOR / EXPO → HUB**, with PROOF reading the published feeds. DOOR is upstream of everything (residents and the menu); EXPO turns DOOR's menu into the schedule; HUB renders EXPO's schedule and never computes it.
 
 ## HOUSE-level docs this repo owns (single owner per fact)
 | Doc | Role |
@@ -38,7 +38,18 @@ Pipeline: **MISE/CODEX → DOOR/EXPO → HUB**; DOOR is upstream of EXPO, HUB do
 
 **What lives elsewhere (this repo points, never restates):** cross-app STATUS (versions/phases/schema seams) → `HOUSE_STATUS_LEDGER.md` (this repo's one status doc; it is not restated elsewhere). The product/ecosystem "why" → the V42 vision HTML under `~CONC Project Management Tool~`.
 
+## Every app's `CLAUDE.md` has one shape (aligned 2026-12-15)
+This file owns the shape; each app's `CLAUDE.md` follows it, and a session that changes one app's shared lines changes them in every active repo (DOOR, EXPO, HUB, CODEX, HOUSE; PROOF when it is next worked on) in the same sitting.
+1. **Title:** `# APP — full name`.
+2. **Banner:** the one blockquote above, word for word, as the first paragraph.
+3. **`## HOUSE context`:** one sentence on the app's role, then these bullets, in this order: **Pipeline** (the ledger's words), **Apps** (all six repos), **Status** (the ledger for cross-app facts; the app's own status owner), **Rulings** (`HOUSE_RULINGS_INDEX.md`), **Design lessons** (`INSIGHTS.md`), **Proven seams** (`HOUSE_PROVEN_SEAMS.md`, with the rows this app owns, carries and still lacks), **Vision** (the V42 file in Jason's OneDrive). (This umbrella file's "What this is" and doc table take that place here.) Then **HOUSE-wide rules**: the same four bullets in every app (cross-repo data contracts, clones, Jason-gated merges, shared storage), pointing to the ledger's "Operating rules that hold across every app" for the rest.
+4. **App sections**, named the same way where they exist: `## What this is`, `## Architecture`, data contracts, `## Rules`, `## Footguns`.
+5. **Recent, pointers only:** one line each (date, what changed for staff, version, owner plan and §); the detail lives in the owner plan, a receipt or a dated archive copy under `docs/archive/`. When the list grows past the app's limit (EXPO five, the others about fifteen), move the older lines to a dated archive file. An app whose status lives in a roadmap (CODEX) keeps no Recent.
+
+A fact in the shared bullets has one owner (the ledger, this repo's docs, or the plan named): fix it there and copy the bullet, never let one app's copy say something the others don't. A gate that reads a `CLAUDE.md` (EXPO's `vac_hold_10_gate` reads its archive link; CODEX's `rf7a_dormant_lines_gate` forbids naming the old push applet) keeps passing.
+
 ## Rules
 - Single-file HTML landing page; no build tools. Graceful degradation from `file://`.
 - `git fetch` + compare to `origin/main` before writing any owner doc here (clones drift).
 - Deploys / merges are Jason-gated.
+- On Jason's own computer this repo lives in OneDrive only, never a second clone; in a cloud or work-account session the clone is the working copy.
