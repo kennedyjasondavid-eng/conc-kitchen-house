@@ -24,6 +24,9 @@ Refinements we already know are worth making.
 | DOOR: Skip works without a name; one resident total across Review, the confirmation and the sidebar; the "Donuri" menu typo. | G00 | to assign |
 | Follow-ups the walkthrough fix plan deferred: EXPO #697 P3-5, #698 P3-4/5/6/8; CODEX #439 per-line skip; HUB #84 P3-6/7/8; CODEX friction items 76, 77, 83. | G00 (friction log) | to assign |
 | DOOR gate comment `tests/plate_list_guard_f1a_gate.mjs` line 10 points to CLAUDE.md for open questions now in the archive. | G00 | DOOR, next change |
+| EXPO: a skip link to today's cards (73 Tabs to reach one in the walk); job names not cut off at 200% zoom; a refusal message never hidden behind the side panel. | Relief walk | to assign |
+| DOOR: the confirm screen's green tick when some changes were not applied; the "none applied" headline when auto-discharges did apply. | B31a review | to assign |
+| EXPO: the Rex-only view still heads each day with Bloor's fridge numbers. | Relief walk | to assign |
 
 ## To learn from staff
 
