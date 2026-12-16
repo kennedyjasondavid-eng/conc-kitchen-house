@@ -28,6 +28,18 @@ Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdo
 
 Ordinary successful workflows are evaluated as thoroughly as exceptions and failure states. Meaningful changes come with before-and-after visual proposals, and Jason reviews significant design directions before implementation. Reuse the finished-product assessments and existing findings; do not repeat completed investigations or create unnecessary governance overhead. The governing question remains: can we make the experience of running a kitchen fundamentally better for the people who work in it? Jason: "We're deliberately protecting the distinction between an application that works correctly and one that people genuinely enjoy using. Both are necessary for HOUSE." Its first finding is on [Improvements](Improvements.md) (EXPO's two names for one DOOR check). Every handoff carries this pass.
 
+**Cross-application consistency audit** (Jason, 2026-12-16). A dedicated audit, alongside the everyday usability pass, is part of the remaining pre-rehearsal refinement work. Its governing question: *can the applications each function exactly as designed and still disagree about something that matters to the kitchen?* Across CODEX, DOOR, EXPO and HUB, wherever applicable, it investigates:
+- allergens, dietary accommodations and incomplete declarations;
+- recipe identity, linking and deliberate local overrides;
+- production quantities, portions, pieces, rounding, yields and container counts;
+- menu and service identity, substitutions and dated exceptions;
+- data currency and the meaning of saved, published, current and confirmed;
+- preparation, transport, storage, reheating and service instructions;
+- consistency between screens and printed outputs;
+- failure, interruption and recovery behaviour.
+
+Trace representative kitchen scenarios through every relevant application and output, ordinary successful workflows as well as exceptions. For each consequential fact, name its authoritative source, how it travels, where it is independently interpreted and where disagreement can arise; tell legitimate role-specific presentation apart from contradictory information. Look especially for cases where every automated test could pass while the kitchen instructions stay inconsistent. The Beef Stew correction (C10f) is the first documented case study; H10m is the first investigation within the audit, and its findings are reused, not repeated. The deliverable is an evidence-based assessment with prioritized findings, proposed remedies and regression-test recommendations. Reuse existing investigations, integration tests and assessments; preserve working mechanisms; add no unnecessary governance. H10m proceeds once commissioned; the rest of the audit and the everyday usability pass begin on Jason's explicit go. Every handoff carries this audit.
+
 Four themes run through every slice:
 1. **Preserve working context.** Interruptions are ordinary in a kitchen. People return to their work without rebuilding it.
 2. **Coherent operational answers.** Where the app holds related facts, it does the reconciling, so the person has as little as possible to do in their head.
