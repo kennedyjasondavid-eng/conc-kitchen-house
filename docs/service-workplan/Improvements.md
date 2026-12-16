@@ -60,6 +60,8 @@ Refinements we already know are worth making.
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
 | EXPO: "Check DOOR for menu changes" and "Review DOOR menu" run the same function under two names; and "Menu is up to date" can be read as saying HUB is current, when it speaks only of EXPO's copy of DOOR's menu. One name for the action, and words that say what is current and what is still to publish. | Jason, 2026-12-16 (first finding of the everyday usability pass, README) | to assign |
 | DOOR: the Compliance audit workbook carries "Generated [date and time]", following the HOUSE-wide Dates on paper convention; no revision number, and no list check (outside B30b's verification scope). | Decisions 44 (Jason, 2026-12-16) | to assign |
+| DOOR: the HTML label print header shows today's date with the meal, not the date the meal is served, and does not lead with the service (the HOUSE Dates on paper convention). | B30b rulings-fold review, 2026-12-16 | to assign |
+| DOOR: on the kitchen printers, check that the label page-top line (about 0.19 in from the top edge, inside the 12.7 mm margin) is not clipped; with the existing tablet check of Print Sheet's words. | B30b rulings-fold review, 2026-12-16 | to assign |
 
 ## To learn from staff
 
