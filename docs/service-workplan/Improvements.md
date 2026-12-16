@@ -58,6 +58,7 @@ Refinements we already know are worth making.
 | HUB: the Week overview print and Print Menu carry no anaphylactic line (nor does the screen overview); a driver manifest that runs onto a second page has none on that page. | H10f review | to assign |
 | EXPO's docs/CI_SELF_HOSTED_RUNNER.md names DOOR as public and lists only the expo and recipe-hub runners; update it, and add DOOR to the CI Switch applet, when DOOR goes private. | DOOR #389 review | with A11a |
 | DOOR: the Intake Portal route (direct save, commitIntakeQueue) gets the same "which allergy is anaphylactic" picker as Enter Changes. Until then its intakes keep the every-allergy fallback (safe direction). | B31d review | to assign |
+| EXPO: "Check DOOR for menu changes" and "Review DOOR menu" run the same function under two names; and "Menu is up to date" can be read as saying HUB is current, when it speaks only of EXPO's copy of DOOR's menu. One name for the action, and words that say what is current and what is still to publish. | Jason, 2026-12-16 (first finding of the everyday usability pass, README) | to assign |
 
 ## To learn from staff
 
