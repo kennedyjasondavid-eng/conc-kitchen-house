@@ -17,7 +17,7 @@ The screenshots were taken on isolated copies of the apps. They use invented roo
 ## The two changes most worth seeing
 
 1. **[Beef Stew says it contains milk](#beef-stew-declares-milk-c10f)** (C10f). Its roux was made with butter, but the recipe, its allergens and every feed left the butter out.
-2. **[Auto-send stays off when DOOR is reopened](#doors-auto-send-stays-off-b20c)** (B20c). Turning it off used to last only until DOOR was reopened, and then the waiting changes went.
+2. **[Auto-send stays off when DOOR is reopened](#doors-auto-send-stays-off-b20c)** (B20c). Turning it off used to last only until DOOR was reopened, and then the waiting changes were sent.
 
 ## At a glance
 
@@ -31,6 +31,8 @@ The screenshots were taken on isolated copies of the apps. They use invented roo
 ## CODEX
 
 ### Beef Stew declares milk (C10f)
+
+**Where:** CODEX, the Library → Beef Stew. Once linked, DOOR's Plating Sheets for Week 4 Wednesday dinner.
 
 👀 ⚖ · [CODEX #500](https://github.com/kennedyjasondavid-eng/conc-recipe-hub/pull/500) and one CONC Library save · decided by Jason as food-safety owner (Decisions 42(a))
 
@@ -59,6 +61,8 @@ The screenshots were taken on isolated copies of the apps. They use invented roo
 ## DOOR
 
 ### DOOR's auto-send stays off (B20c)
+
+**Where:** DOOR, Settings → Kitchen connection; turn the tile off, then reopen DOOR.
 
 👀 ⚖ · [DOOR #391](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/pull/391) · Jason's call on Decisions 32
 
