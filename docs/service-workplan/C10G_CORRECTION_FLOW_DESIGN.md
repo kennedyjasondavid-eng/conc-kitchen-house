@@ -35,7 +35,7 @@ As supplied by Main and Jason on 2026-12-16:
 **Main's recorded finding** (HOUSE #213, C10f row; open at the time of writing; not repeated here):
 - It was not the recipe, the Library or the link logic.
 - DOOR still held the CODEX recipe files from before the correction when it published the link. That was either a page opened earlier and not reloaded, or that computer's kept copies; the repositories cannot tell which.
-- The link also cleared the box's own beef, carb and halal ticks (the meal's ticks kept them).
+- The link also cleared the box's own beef, carb and halal ticks (the meal's ticks kept them). Call 4 covers that kind of loss.
 
 This design **does not depend on that finding**. It aims to make a missing allergen addition visible at more than one point. Each check states which causes it can and cannot see (§9). EXPO's republish and the checked plating sheet are **assumed not yet confirmed**. Nothing here infers Library or DOOR publication from CODEX #500 alone.
 
@@ -198,7 +198,7 @@ Who answers, and where. "Kept" means it survives the edit without a question.
 | 13 | The recipe's label is not checked (allergens unknown) | "Label not checked", never safe | Recipe lead checks the label | 35632 |
 | 14 | The Library save is interrupted | "Not in the CONC Library: not sent — try again"; the receipt shows the Library step owed | Saving device | `_cxSharedReachState` |
 | 15 | DOOR's publish is interrupted | "NOT reached the kitchen"; the receipt shows DOOR owed | DOOR device | DOOR outbox |
-| 15a | DOOR holds a recipe list older than the CONC Library (a page not reloaded, or kept copies) | Before linking, show the list's age and source and offer a reload; never link from a list known to be older | DOOR lead | **Proposed**; Main's C10f finding (#213) |
+| 15a | DOOR holds a recipe list older than the CONC Library (a page not reloaded, or kept copies) | Before linking, show the list's age and source and offer a reload. Whether to block a link from a list known to be older is call 6 | DOOR lead | **Proposed**; Main's C10f finding (#213) |
 | 16 | A sheet was printed before the correction | Listed as affected paper; *what to do with it* is B30e's | Plating lead | B30e §4 categories (Replace, Review, Lead check; proposals) |
 | 17 | Kitchen yield 120 against Cooking today 60 | Untouched by a correction; scaling is C10e's | n/a | C10e (stream B) |
 
@@ -235,6 +235,9 @@ Who answers, and where. "Kept" means it survives the edit without a question.
 5. **Remembering "Not this recipe"** (new stored answer).
    - Should DOOR keep that answer against the dish's words, and ask again only when they change?
    - *Lean: yes, later; the first slice offers "Not now" only.*
+6. **Linking from an older recipe list** (safety input).
+   - When DOOR knows its recipe list is older than the CODEX files now served, should it refuse a link until the list is reloaded, rather than only showing the age and offering a reload?
+   - *Lean: refuse, with Reload beside it; the first slice only shows the age and offers Reload.*
 
 Each of these is a proposal. None is a new rule until Jason rules.
 
@@ -259,14 +262,19 @@ Each of these is a proposal. None is a new rule until Jason rules.
   - Its gate adds this case: a slot linked from a recipe list older than the Library copy is flagged.
   - Checking whether the served files are newer is one extra live read. If it cannot be made, the line says "could not check", never "current".
 
-**Its actions.** Only the existing ones: **Add them**, and **Link** through the existing `slotSelect` refusals. "Not now" is session-only.
+**Its actions.**
+- The existing ones: **Add them**, and **Link** through the existing `slotSelect` refusals.
+- One new action: **Reload recipes**, which reads DOOR's recipe files again, as a page reload does.
+- "Not now" is session-only.
+- The read time it shows is new (DOOR records none today).
+- The CODEX feed and the Library copy each show their own state: live, kept or offline.
 
 **What it does not change.** The plating sheet, how linking sets ticks, any stored data shape or any rule. It is not a safety output.
 
 **Why first:**
 - It reuses DOOR's own signal.
 - It gathers work a lead already does into one place.
-- It needs no ruling.
+- It needs no ruling: it shows and offers. Blocking a link waits for call 6.
 
 **Its gate**, written to fail on main first, on invented data with live reads and writes off:
 - Link an invented recipe whose Library copy names Milk to a slot without Dairy. Dairy is either ticked, or the slot is listed.
