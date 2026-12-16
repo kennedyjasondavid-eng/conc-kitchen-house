@@ -60,6 +60,8 @@ A card's separate fixes, writers, readers and data changes are tracked as childr
 
 Jason, 2026-12-14. Jason may run a second, smaller session alongside the main implementation session. It is extra help, never a dependency. The main session keeps the implementation, every slice's independent review, testing, the register, PRs and continuity, and never waits for it. Every implementation handoff and session close record tells the next session to read this section. Do not rely on automatic loading of repository instructions alone.
 
+**Coordination efficiency, for the main session** (Jason, 2026-12-16): "Supplementary sessions own their detailed investigations. Request concise findings, evidence references, unresolved questions and recommendations. Verify findings against relevant source material before acting, without routinely importing entire supplementary-session histories. At significant checkpoints, include a brief context-health assessment when useful. Recommend a transfer proactively when it would improve continuity or working effectiveness."
+
 **Signals.** Show Jason one, in the main session's report, at each meaningful checkpoint: a slice finished, a significant discovery, a move between milestones, and a session handoff. Routine updates need none. Choose each time on whether an assignment would really help the work.
 
 - 🟢 **Continue normally.** No worthwhile second assignment. The default.

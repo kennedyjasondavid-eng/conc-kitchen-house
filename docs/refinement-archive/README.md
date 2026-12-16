@@ -12,6 +12,7 @@ Each edition has a Markdown file, which is the source, and a PDF made from it fo
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | [Markdown](2026-12-15/SUMMARY.md) · [PDF](2026-12-15/SUMMARY.pdf) | The first refinement batch: intake work kept across a reload, the anaphylactic allergy named, plating sheets that can't hide a missing list, van sends filed under their service, and the menu shelf showing dishes without a recipe. | 9 | 2 | 5 | 3 | 19 |
 | 2026-12-15 (2) | [Markdown](2026-12-15-2/SUMMARY.md) · [PDF](2026-12-15-2/SUMMARY.pdf) | The second batch and the first finished-product assessment: the anaphylactic banner names only the rooms held, the warning goes on HUB's paper, DOOR's auto-send tile tells the truth, a failed HUB note keeps its words. | 2 | 0 | 2 | 0 | 4 |
+| 2026-12-16 | [Markdown](2026-12-16/SUMMARY.md) · [PDF](2026-12-16/SUMMARY.pdf) | Overnight and the morning after: Beef Stew declares the milk in its butter roux, and DOOR remembers auto-send off. Also the paper design for the next slices and the one-recipe correction finding. | 1 | 0 | 0 | 1 | 2 |
 
 ## Adding an edition
 
