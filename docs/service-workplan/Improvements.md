@@ -15,7 +15,6 @@ Refinements we already know are worth making.
 | CODEX's method engine drafts put the roux butter into the onion step ("Heat the butter in a large pot; cook the onions until soft"); a row marked "(for the roux)" should not be read as aromatic-base fat. Drafts only; the Cook's Card shows the written method. | C10f review | to assign |
 | DOOR plating workbooks lose their print fit (xlsx-js-style drops `pageSetup`, also on main), so a tab can run onto a second page; inject it with the B30b footer. | B30b review | to assign |
 | Install `poppler-utils` in DOOR's CI so the B30b check that a long sheet repeats its line on every page runs there, not only by hand. | B30b review | to assign |
-| Check on the kitchen tablets that Print Sheet keeps its checked words (a browser whose print does not wait would print "LIST NOT CHECKED AT PRINT"). | B30b review | O10 |
 | The method warning sits beside the planned quantity in CODEX, not farther down the page. | C10 | to assign |
 | EXPO's draft footer does not say "No changes yet" after a move that took effect at once. | E20 | to assign |
 | One true save message on a computer without a key, in every app (CODEX's three messages disagree; DOOR gives the wrong reason). | G00 | to assign |
@@ -61,7 +60,7 @@ Refinements we already know are worth making.
 | EXPO: "Check DOOR for menu changes" and "Review DOOR menu" run the same function under two names; and "Menu is up to date" can be read as saying HUB is current, when it speaks only of EXPO's copy of DOOR's menu. One name for the action, and words that say what is current and what is still to publish. | Jason, 2026-12-16 (first finding of the everyday usability pass, README) | to assign |
 | DOOR: the Compliance audit workbook carries "Generated [date and time]", following the HOUSE-wide Dates on paper convention; no revision number, and no list check (outside B30b's verification scope). | Decisions 44 (Jason, 2026-12-16) | to assign |
 | DOOR: the HTML label print header shows today's date with the meal, not the date the meal is served, and does not lead with the service (the HOUSE Dates on paper convention). | B30b rulings-fold review, 2026-12-16 | to assign |
-| DOOR: on the kitchen printers, check that the label page-top line (about 0.19 in from the top edge, inside the 12.7 mm margin) is not clipped; with the existing tablet check of Print Sheet's words. | B30b rulings-fold review, 2026-12-16 | to assign |
+| HOUSE: one staff-facing time format, 12-hour with explicit am/pm, in DOOR, EXPO, HUB and CODEX (Jason confirmed, 2026-12-16; rulings index). Internal timestamps and machine-readable formats stay as they are. 24-hour came in as review folds on 16 Dec, DOOR B30b (8e92156, `doorPaperTime` `hourCycle: 'h23'`) and HUB H10h (8fcde03, `hubPaperTime`), replacing the browser's en-CA default "02:05 p.m."; no operational requirement depends on it (main session, 2026-12-16). Other 24-hour staff-facing times: DOOR's queue time (`hour12: false`); HUB order and generated times and the build stamp. Change them together, one owner per app, gates re-pinned in the same change. | Jason, 2026-12-16 (for the everyday usability pass; not in the current PRs) | to assign |
 
 ## To learn from staff
 
