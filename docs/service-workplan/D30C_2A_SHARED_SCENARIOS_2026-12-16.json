@@ -362,7 +362,7 @@
   },
   {
    "id": "S3-S5",
-   "intention": "Main Pork Adobo to Pork Curry; vegan kept, halal taken off; later halal re-added and kept with a plain answer; respelling; then a shared side edit",
+   "intention": "Main Pork Adobo to Pork Curry (vegan kept, halal taken off); halal dish re-added; main to Pork Dumpling (plain answer keeps both); main to 'pork  dumplings!' (a deliberately untidy respelling: nothing asked); then a shared side edit. Generic names, no 'Gate' prefix.",
    "week": 1,
    "day": "TUESDAY",
    "meal": "dinner",
@@ -744,7 +744,7 @@
      }
     }
    },
-   "expect": "Halal main Gate Halal Lamb + halal Plain Rice swap; no Flatbread; no read-in item ever planned as a choice.",
+   "expect": "Halal main Gate Halal Lamb + halal Plain Rice swap (planned because the supervisor kept it at the question); Gate Halal Beef and Gate Flatbread never planned; the unrelated save stored no choices.",
    "saved": {
     "dinner": "Gate Pork Roast, Gate Pork Rice",
     "dinner_mainItem": "Gate Pork Roast",
@@ -926,7 +926,7 @@
      }
     }
    },
-   "expect": "One meatballs job; the halal Couscous swap planned; no second main job.",
+   "expect": "One meatballs job; the halal Couscous swap planned from the side's halal box (the halal words are empty on this certified meal, so EXPO must not rely on them); no second main job. Open, to Jason: on a certified meal DOOR's plating sheet seats halal residents on the regular plate, so the Couscous is not on the sheet (pre-existing in DOOR).",
    "saved": {
     "dinner": "Gate House Meatballs, Gate Rice",
     "dinner_mainItem": "Gate House Meatballs",
@@ -1796,7 +1796,7 @@
      }
     }
    },
-   "expect": "No halal main job. The new meal's beef sits in the Event Name box, so DOOR asked no halal-certification question (pre-existing: the question reads the main box only) and saved it uncertified: the halal plate is required and unnamed, shown as missing work, never invented. Vegan plate: no vegan dish named (the supervisor took it off).",
+   "expect": "No halal main job. The new meal's beef sits in the Event Name box, so DOOR asked no halal-certification question (pre-existing: the question reads the main box only) and saved it uncertified: the halal plate is required and unnamed, shown as missing work, never invented. Vegan plate: no vegan dish named (the supervisor took it off). The meal still carries Soy from the removed Adobo: the gate answered 'Keep them' to DOOR's 'Take these allergens off the meal?' question, so this is the answer, not a carry-over.",
    "saved": {
     "dinner": "Gate Christmas Roast Beef \u2014 Gate Rice",
     "dinner_mainItem": "",
