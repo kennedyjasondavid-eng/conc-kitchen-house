@@ -16,6 +16,18 @@ Start with [the workplan](HOUSE.md) and [the register](Register.csv). The Markdo
 
 **What the refinement pass is** (Jason, 2026-12-15). The registered defects are a starting point; fixing them does not finish the pass. Each app and its principal workflows get a deliberate assessment as a finished product, including workflows that already pass their checks. Would we design this interaction the same way today? Is the next action obvious? Does the screen follow how people think about their jobs? Are we asking people to decide or remember what the system could handle? Is the important fact in the right place at the right time? Does it look coherent and finished? Can the ordinary case be simpler while experts keep their power? Would an experienced employee prefer it to what they use now? Use independent judgment: recommend substantial refinements where they are justified; keep excellent design; no change for its own sake and no target count. Every handoff carries this definition.
 
+**Everyday usability pass** (Jason, 2026-12-16). A broader everyday usability pass across DOOR, EXPO, HUB and CODEX is an intended part of the remaining pre-rehearsal refinement work. Not begun yet: it starts after the assignments now running, and does not interrupt them. It examines:
+- duplicate and overlapping controls;
+- inconsistent terminology for equivalent actions;
+- unnecessary clicks, confirmations and navigation;
+- visual hierarchy and information density;
+- discoverability of frequently used functions;
+- clarity about what an action accomplishes, what has changed and what remains outstanding;
+- cross-application consistency and continuity;
+- opportunities to simplify or remove controls while preserving expert capabilities.
+
+Ordinary successful workflows are evaluated as thoroughly as exceptions and failure states. Meaningful changes come with before-and-after visual proposals, and Jason reviews significant design directions before implementation. Reuse the finished-product assessments and existing findings; do not repeat completed investigations or add governance. The governing question remains: can we make the experience of running a kitchen fundamentally better for the people who work in it? Jason: "We're deliberately protecting the distinction between an application that works correctly and one that people genuinely enjoy using. Both are necessary for HOUSE." Its first finding is on [Improvements](Improvements.md) (EXPO's two names for one DOOR check). Every handoff carries this pass.
+
 Four themes run through every slice:
 1. **Preserve working context.** Interruptions are ordinary in a kitchen. People return to their work without rebuilding it.
 2. **Coherent operational answers.** Where the app holds related facts, it does the reconciling, so the person has as little as possible to do in their head.
