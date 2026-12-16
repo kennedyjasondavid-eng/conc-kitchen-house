@@ -51,7 +51,7 @@ These are proposals only. Decisions 31 names add, review and withdraw; Replace a
 | Category | When (proposed) | Sheet example | Label example | Human check that stays essential |
 |---|---|---|---|---|
 | **Add** | The change needs paper that does not exist yet | A section that appears for the first time. The anaphylactic list when the first anaphylactic resident arrives | A newly admitted room with a restriction | Is the container made up for that room, and is the right food in it? |
-| **Review** | The service is touched but no room's food or instructions change: a count, or a note's wording. A row that leaves or arrives is Replace | Lunch counts one lower after a discharge (with the discharged room's row under Replace or Withdraw) | — | A lead decides whether a pen correction will do or a reprint is needed (call B1) |
+| **Review** | The service is touched but only a count changes. A row that leaves or arrives is Replace | A Regular resident with no note admitted or discharged: such a room has no row (`buildDaySheet` lists the other sections and the Regular notes), so only the totals change | — | A lead decides whether a pen correction will do or a reprint is needed (call B1) |
 | **Lead check** | The system cannot tell: the kitchen list could not be read, or an allergen is unchecked or unanswered | A dish whose label is not checked on tomorrow's halal plate | — | Protective handling and a lead's check before service (Decisions 28). An anaphylactic room always gets a person's read-back |
 | **Replace** | The instructions for a room or plate change: the meal, CONTAINS, an alternative, a room's seat or note, the anaphylactic banner | Tomorrow's dinner after its halal alternative changed | A room's restriction text, section or flag changed | Pull the old copy. Check the food already in affected containers. Read back anything anaphylactic |
 | **Withdraw** | Paper or a container should not be used at all: a discharged room, a service that is no longer served. (A reverted swap or removed special meal is Replace: the service still runs, with another meal) | A sheet for a service that has been cancelled | A discharged room's label | Find the container and take it out of the run. The system cannot |
@@ -83,7 +83,7 @@ Rules the categories would follow (proposed):
 
 > **Tomorrow's dinner changed after a sheet was printed here.** Thu Dec 17 dinner (Wk 4 Thu): the halal alternative is now Chickpea Curry, not Beef Stew. Printed here at 14:06 with ref 7f2a9c. **Replace** any dinner sheet at the pass without ref 3b81e0. (The ref exists only once B30d is built.) Halal containers for 6 rooms: check what is in them before they go. Labels don't change.
 
-> **R027 discharged at 15:20.** **Withdraw** R027's label (a no-pork label) and container from tomorrow's lunch and dinner. Lunch and dinner sheets: counts are one lower and R027's row leaves. **Review** the counts (the lead decides whether to write the change on the sheet or reprint). No other room's plate changes.
+> **R027 discharged at 15:20.** **Withdraw** R027's label (a no-pork label) and container from tomorrow's lunch and dinner. Lunch and dinner sheets: R027's row leaves and the counts are one lower. **Replace** them, or the lead writes the change on the sheet (call B1). No other room's plate changes.
 
 ## 8. Overlap and boundaries
 
@@ -96,7 +96,7 @@ Rules the categories would follow (proposed):
 
 ## 9. Held for Jason (each with a lean; nothing here is built on them)
 
-- **B1. A change to counts only.** *Lean:* Review, one line. The lead chooses a pen correction or a reprint. Replace when any room's food, seat or note changes, or a row leaves or arrives. Under B30d a changed count advances the revision, so a pen-corrected sheet keeps the old ref. The lead's correction then stands in for the reprint, and the pass check has to accept it.
+- **B1. A change to counts only.** *Lean:* Review, one line. The lead chooses a pen correction or a reprint. Replace when any room's food, seat or note changes, or a row leaves or arrives. A pen correction by the lead is one accepted way to Replace. Under B30d a changed count advances the revision, so a pen-corrected sheet keeps the old ref. The lead's correction then stands in for the reprint, and the pass check has to accept it.
 - **B2. Labels.** *Lean:* no ref on the label (it carries no meal). Hand-typed extra-name labels stay outside any list. Each change lists the rooms whose labels to add, replace or withdraw, and a person reads the labels against the list. A label print record waits on this call.
 - **B3. A print record beyond B30d.** *Lean:* none. "Printed here" comes from B30d's store, and the ref on paper is the check across computers.
 - **B4. Who acts, and where the list shows.** *Lean:* DOOR shows it to whoever makes the change, at the moment they make it, and on Plating Sheets as "paper that may be out". The lead acts. The reprint route is O10's. This is an operational ruling.
