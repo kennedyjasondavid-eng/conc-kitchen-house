@@ -32,7 +32,12 @@ As supplied by Main and Jason on 2026-12-16:
 - **Dairy did not come across automatically.** Jason ticked it by hand.
 - **Main is investigating why.**
 
-This design **does not assume the cause**. It aims to make a missing allergen addition visible at more than one point. Each check states which causes it can and cannot see (§9). EXPO's republish and the checked plating sheet are **assumed not yet confirmed**. Nothing here infers Library or DOOR publication from CODEX #500 alone.
+**Main's recorded finding** (HOUSE #213, C10f row; open at the time of writing; not repeated here):
+- It was not the recipe, the Library or the link logic.
+- DOOR still held the CODEX recipe files from before the correction when it published the link. That was either a page opened earlier and not reloaded, or that computer's kept copies; the repositories cannot tell which.
+- The link also cleared the box's own beef, carb and halal ticks (the meal's ticks kept them).
+
+This design **does not depend on that finding**. It aims to make a missing allergen addition visible at more than one point. Each check states which causes it can and cannot see (§9). EXPO's republish and the checked plating sheet are **assumed not yet confirmed**. Nothing here infers Library or DOOR publication from CODEX #500 alone.
 
 ## 2. What already works, and stays
 
@@ -193,7 +198,8 @@ Who answers, and where. "Kept" means it survives the edit without a question.
 | 13 | The recipe's label is not checked (allergens unknown) | "Label not checked", never safe | Recipe lead checks the label | 35632 |
 | 14 | The Library save is interrupted | "Not in the CONC Library: not sent — try again"; the receipt shows the Library step owed | Saving device | `_cxSharedReachState` |
 | 15 | DOOR's publish is interrupted | "NOT reached the kitchen"; the receipt shows DOOR owed | DOOR device | DOOR outbox |
-| 16 | A sheet was printed before the correction | Listed as affected paper; *what to do with it* is B30e's | Plating lead | B30e (stream C) |
+| 15a | DOOR holds a recipe list older than the CONC Library (a page not reloaded, or kept copies) | Before linking, show the list's age and source and offer a reload; never link from a list known to be older | DOOR lead | **Proposed**; Main's C10f finding (#213) |
+| 16 | A sheet was printed before the correction | Listed as affected paper; *what to do with it* is B30e's | Plating lead | B30e §4 categories (Replace, Review, Lead check; proposals) |
 | 17 | Kitchen yield 120 against Cooking today 60 | Untouched by a correction; scaling is C10e's | n/a | C10e (stream B) |
 
 ## 7. Whose day changes
@@ -247,7 +253,11 @@ Each of these is a proposal. None is a new rule until Jason rules.
 - It can see an overlay that did not apply.
 - It shows, but cannot judge, a Library copy that is a kept, possibly stale, copy.
 - It cannot see a public Library file not yet rebuilt after a Library save, a family missing from the Library copy itself, or a correction that never reached the CONC Library. Slice 2 reads the CONC Library from CODEX's side.
-- When Main's investigation names today's cause, check this slice against it before building.
+- Main's C10f finding (#213) points at exactly this blind spot: DOOR held older CODEX files. So the slice also does the following:
+  - Its header names the age and source of DOOR's recipe list ("CODEX recipes: read 08:12 / kept copy from 15 Dec"), the way DOOR's CODEX badge already says Cached.
+  - It offers **Reload recipes** when the list was read before CODEX's served files changed.
+  - Its gate adds this case: a slot linked from a recipe list older than the Library copy is flagged.
+  - Checking whether the served files are newer is one extra live read. If it cannot be made, the line says "could not check", never "current".
 
 **Its actions.** Only the existing ones: **Add them**, and **Link** through the existing `slotSelect` refusals. "Not now" is session-only.
 
