@@ -27,7 +27,7 @@ Shared with session D, defined here for cooking only.
 - **Kitchen yield**: the portions a kitchen's own copy is written for (example: 120). A kitchen copy's amounts are for its own yield (✎ Edit's portions rule, 2026-11-12: changing written portions never rescales, because it corrects the label to match the amounts).
 - **Cooking today**: the count this cook is making now (example: 60).
 
-**The one rule for the factor:** factor = Cooking today ÷ the yield written on *the same record whose amounts are on screen*. From the kitchen copy that is 60 ÷ 120 = 0.5. Taking 60 ÷ 100 against the kitchen copy's amounts would cook 72 portions' worth. CODEX already does this correctly: `buildExactWorkingProjection` reads `entry.portions` from the record it scales. The design keeps it and adds a test (T1) so no later change can mix records.
+**The one rule for the factor:** factor = Cooking today ÷ the yield written on *the same record whose amounts are on screen*. From the kitchen copy that is 60 ÷ 120 = 0.5. Taking 60 ÷ 100 against the kitchen copy's amounts would cook 72 portions' worth. CODEX already does this: `buildExactWorkingProjection` takes `entry.portions` from the record it scales, unless a caller passes `options.basePortions`, which wins. The design keeps that and adds a test (T1), covering both paths, so no later change can mix one record's yield with another's amounts.
 
 **Working instruction vs reference amount.** A *working instruction* is something the cook does now, at today's count: "add 9 L stock". A *reference amount* is kept for understanding or planning and is not done as written today: "(for 120: 4 pans)". Every number on a cooking surface is one or the other, and the screen must say which. Planning-only means everything on screen is reference, which is today's state for any count other than the written one.
 
@@ -40,10 +40,10 @@ One intended yield (Cooking today 60, kitchen copy at 120), followed from HUB to
 | HUB card | The card amount comes from DOOR's plating counts for the serving meal. "Count not available" when unreadable, never 0. | HUB CLAUDE.md, `HUB CARD QTY CONTRACT` |
 | HUB → CODEX | The Recipe button opens `?recipe=<name>` **with no count**. HUB stopped sending `&portions=N` (F3a: "a legacy component count does not establish service-date, input or portion-basis compatibility"). HUB's CLAUDE.md "Portion-aware links" rule is stale (already on Improvements). | `rcpUrlWithFallback`, `CONC_Production_Hub.html` |
 | CODEX opens | At the written batch (120). The cook types 60 into the planning portions. | `browseViewScaleSet` |
-| CODEX read view | Ingredients scale (proportional rows ×0.5; held and to-taste rows stay). The method gets a banner: "Ingredient planning only for 60 portions. Amounts in the steps are for the full batch of 120…" and steps whose text matches a weight or volume pattern get "(for 120)". | `_cxMethodBatchNote`, `_cxMethodAmountNote` |
+| CODEX read view | Ingredients scale (proportional rows ×0.5). Held and to-taste rows stay, and the read view marks them on their rows: "kept as written when scaled", "as needed", "check this amount" (`REVIEW_WORDS` in the read-view row renderer). The method gets a banner: "Ingredient planning only for 60 portions. Amounts in the steps are for the full batch of 120…" and steps whose text matches a weight or volume pattern get "(for 120)". | `_cxMethodBatchNote`, `_cxMethodAmountNote` |
 | Cook mode | The button becomes "Cook original batch (120)". Choosing Cook mode at 60 is refused with a toast. This is deliberate (A2: "a freeform method is never certified adapted by absence of numbers"). | `_cxCookThisRefreshLabel`, `_cxSetRecipeCookingMode` |
 | CODEX deep link | CODEX can still take `?recipe=…&portions=N` ("Cook this at N", a link count beats an older session), but Cook mode then refuses at N for the same reason. | `_cxCookLinkPortionsFor`, `_cxLinkAsksText` |
-| Paper (Cook's Card) | Sub-line "Scaled: 120 → 60 portions". Rows print scaled. Only rows CODEX could not read are counted ("N items not rescaled — check quantities"). **Held and to-taste rows print their written amount with no mark**: `acceptedCookProjectionRecipe` drops each row's `scalingPolicy` before the card is built. This confirms H5 in code. Steps print as written with the batch note. | `_cxPrintTitleModel`, `acceptedCookProjectionRecipe` |
+| Paper (Cook's Card) | Sub-line "Scaled: 120 → 60 portions". Rows print scaled. Only rows CODEX could not read are counted ("N items not rescaled — check quantities"). **Held and to-taste rows print their written amount with no mark**: `acceptedCookProjectionRecipe` drops each row's `scalingPolicy` before the card is built. This confirms H5 in code. H5 is a paper gap: the screen already marks these rows. Steps print as written with the batch note. | `_cxPrintTitleModel`, `acceptedCookProjectionRecipe` |
 | Reload mid-cook | Cook mode keeps ticks, step and count per dish for 24 hours (`concCookSession:`), cleared on Leave. A reload lands on the read view, not back in Cook mode (F3.8, already on Improvements). | `_cxCookSessionSave` / `Load` |
 
 Two gaps in today's step marking, found in the code:
@@ -60,12 +60,12 @@ This is the core of the design. Each kind is a rule CODEX applies itself. Nothin
 | Ingredient row, proportional | Lentils 9.6 kg → 4.8 kg | **Yes**, already | `CX_SCALING_RULES`, `_cxScaledExactQuantity` |
 | Ingredient row, counted pieces | Chicken legs 120 → 60 | **Yes**, exact. **Not** re-rounded. | Decisions 20: the production target is rounded once, upstream. "Never count an allowance twice." |
 | Package row | 6 cans → 3 cans (exact amount beside a whole-pack round-up) | **Yes**, already | B2 package display |
-| Held row | Oil for the pan, water for boiling, a spice-mix "part" | **No**: as written, **marked "as written"** | `CX_SCALING_RULES.hold` |
-| To taste / as needed | Salt to taste | **No**: marked "to taste" | `CX_SCALING_RULES.asNeeded` |
-| Range | 2–3 bay leaves | **No**: shown as written, marked "check" | Scale plan call C8: a range is never collapsed |
-| Unreadable amount | "a handful" | **No**: marked "check" (today's "check quantity") | `_cxCookUnresolvedRule` |
-| Step amount that *is* a row's amount | "Add the 9.6 kg lentils" | **Yes**, shown as "Today: 4.8 kg" **only when proven** (§5) | Same fact as the row |
-| Step amount that is a simple share of a row | "half the stock (18 L)" | **Yes**, "Today: 9 L (half of 18 L)" **only when proven** | Split additions are common |
+| Held row | Oil for the pan, water for boiling, a spice-mix "part" | **No**: as written, marked "kept as written when scaled" | `CX_SCALING_RULES.hold` |
+| To taste / as needed | Salt to taste | **No**: marked "as needed" | `CX_SCALING_RULES.asNeeded` |
+| Range | 2–3 bay leaves | **Yes**, as today: both ends follow the count on screen and paper (`_cxAmountDisplay`), and the range is never collapsed to its middle. A range saved for review (manual review) stays as written, marked "check this amount". | A range left at 120's amount beside halved rows is the H5 harm again. Scale plan call C8 is about the Scale panel rewriting a recipe, not the display. |
+| Unreadable amount | "a handful" | **No**: marked "check this amount" | `_cxCookUnresolvedRule` |
+| Step amount that *is* a row's whole amount | "Add the 9.6 kg lentils" | **Yes**, a derived line "From the ingredient list, for 60: lentils 4.8 kg", **only when proven** (§5) | Same fact as the row |
+| Step amounts that split a row | "half the stock (18 L)", later "the remaining stock (18 L)" | **Yes**, each share, **only when the proven shares add up to the whole row** | Split additions are common |
 | Step amount with no row | "Stir in 2 L water if too thick" | **No**: reference, marked "for 120" | Nothing to derive it from |
 | Per-pan or per-portion figure | "12 legs to a pan", "no more than 4 kg rice a pan", "8 oz a portion" | **Never** | A capacity or serving size, not a batch amount |
 | Pan or batch count | "10 pans", "4 deep hotel pans" | **Not in the first version**: reference, marked "count your pans for 60". Later only from a saved capacity (§7). | Text gives no capacity CODEX can trust |
@@ -83,14 +83,18 @@ This is the core of the design. Each kind is a rule CODEX applies itself. Nothin
 
 ## 5. Proving a step amount
 
-CODEX shows a "Today" amount at a step only when it can prove the step's number belongs to one ingredient row. A wrong match is worse than none (CODEX rule: "a lookup that cannot be sure offers a labelled suggestion, never an answer"). The proof is deliberately narrow:
+CODEX shows a derived amount at a step only when it can prove the step's number belongs to one ingredient row. A wrong match is worse than none (CODEX rule: "a lookup that cannot be sure offers a labelled suggestion, never an answer"). The proof is deliberately narrow:
 
-1. The step text names the row's ingredient. The match is on the row's own name (or its head noun), within this recipe's rows only.
-2. The step's number and unit, read by the one amount reader `_cxMeasure`, equal the row's written amount in the same unit family, or equal it times ½, ⅓, ¼, ⅔ or ¾. A share in words ("half the stock", "the remaining stock") counts when the step also gives the number, or when the share is the remainder of a share proven earlier in the method.
-3. Exactly one row matches. Two rows matching ("4 cups" of stock and of water) means no proof.
-4. Proven shares of one row may not add up to more than the row. If they do, nothing is proven for that row.
+1. **Only proportional rows.** A held, as-needed or manual-review row is never the basis of a proof.
+2. The step text names the row's ingredient. The match is on the row's own name (or its head noun), within this recipe's rows only.
+3. The step gives a number and unit for it. Reading a number out of free step text is new code: today's amount reader `_cxMeasure` reads a row's `(quantity, unit, name)`, not a sentence. The new reader hands each number and unit it finds to `_cxMeasure`, so units are read one way.
+4. **The whole row, accounted for.** Across the method, the proven mentions of that row add up to exactly the row's written amount: one mention of the whole amount, or shares (½, ⅓, ¼, ⅔, ¾) that together make the whole. Anything else (a share with no partner, shares adding to more or less than the row) proves nothing for that row, and all its mentions get amber lines.
+5. **No per-unit wording.** A number followed by "each", "a pan", "per", "a portion", "to a pan" or "in each" is a capacity or a serving, never a share of the batch. It is never proven.
+6. Exactly one row matches. Two rows matching ("4 cups" of stock and of water) means no proof.
 
-A proven step shows the written text unchanged, with one green line under it: "Today: stock 9 L (half of 18 L)". **The written step text is never rewritten.** That keeps the method engine's step model, the method baseline and every authored word untouched, and the cook can always see what was written.
+Rule 4 is what guards against **a stale method**. A recipe rescaled with the Scale panel and saved gets new row amounts while its step text keeps the old ones (scale plan §2.4: the sheet "rewrites amounts but no method text"). With a stock row now 18 L and a step still saying "Add 12 L stock", a share-only rule would read 12 as ⅔ of 18 and tell the cook a wrong amount. Under rule 4 a lone ⅔ with no partner proves nothing, so the step goes amber. The same holds for "4 kg rice in each pan" beside an 8 kg row (rule 5).
+
+A proven step shows the written text unchanged, with one green line under it, labelled as derived: "From the ingredient list, for 60: stock 9 L (half of 18 L)". That keeps worked-out numbers distinguishable from approved instructions (the C10 card's exit). **The written step text is never rewritten.** That keeps the method engine's step model, the method baseline and every authored word untouched, and the cook can always see what was written.
 
 Anything not proven gets one amber line in words, never a bare "(for 120)": "2 L is for 120 and is not on the ingredient list. Add a little at a time." or "Pans: 4 is for 120. Count your pans for 60."
 
@@ -98,9 +102,9 @@ Anything not proven gets one amber line in words, never a bare "(for 120)": "2 L
 
 ## 6. The walkthrough: three invented dishes
 
-**A stew with split additions** (image above). From the kitchen copy at 120, Cooking today 60, factor 0.5. Steps 2 and 3 prove against the lentil, stock and tomato rows, and the two halves of the stock add up to the row. Step 5's pan count and step 6's water have no row, so they stay reference with words. The 25-minute simmer stays: a half batch in a smaller pot cooks to texture.
+**A stew with split additions** (image above). From the kitchen copy at 120, Cooking today 60, factor 0.5. Steps 2 and 3 prove against the lentil and stock rows: the lentils once whole, the stock as two halves that add up to the row. Step 3 names the tomatoes but gives no number for them, so it shows nothing for them: the ingredient list already says 3 cans. Step 5's pan count and step 6's water have no row, so they stay reference with words. The 25-minute simmer stays: a half batch in a smaller pot cooks to texture.
 
-**A counted protein.** Lemon Herb Chicken Legs, one leg a portion. The count from HUB is already the production target, rounded by Decisions 20 (chicken legs one each, up to the next multiple of five). CODEX cooks exactly that count and never rounds again. "12 to a pan" is a capacity and stays. The pan count (10 for 120) is reference in the first version. With a saved capacity it becomes 60 ÷ 12 = 5 pans. Oven temperature, time and the 165 °F core never move.
+**A counted protein.** Lemon Herb Chicken Legs, one leg a portion. *Cooking today* is a portion count. HUB's card shows EXPO's amount in EXPO's own unit (pieces here, or kg for a dish planned by size), with DOOR's count on a separate line. Turning the card's amount into a portion count is C12's work, after HUB's F3b. It is not CODEX's guess and not the cook's: for drumsticks (two a portion, Decisions 20), typing the card's pieces as portions would double the batch. Once a rounded portion count arrives, CODEX cooks exactly that and never rounds again. "12 to a pan" is a capacity and stays. The pan count (10 for 120) is reference in the first version. With a saved capacity it becomes 60 ÷ 12 = 5 pans. Oven temperature, time and the 165 °F core never move.
 
 ![Lemon Herb Chicken Legs](C10E_SCALED_COOKING_DESIGN/2_counted_protein.png)
 
@@ -123,12 +127,12 @@ Anything not proven gets one amber line in words, never a bare "(for 120)": "2 L
 
 Three CODEX children, each one PR, one gate authored red on `main`, one independent review. Main session registers them. No data edition, no feed change, no HUB change.
 
-**C10e-1 · Marks on scaled paper and in Cook mode** (display only, smallest). At a scaled count, every row that keeps its written amount says why on its own row, on the printed Cook's Card, the XLSX and in Cook mode: "as written", "to taste", "check". `acceptedCookProjectionRecipe` carries `scalingPolicy` through to the card renderer. The words live in `CX_SCALE_WORDS`. Fixes H5. *Who gains:* the cook reading paper. *Risk:* low. Printed output changes, so Jason's approval before merge (paper output rule).
+**C10e-1 · Marks on scaled paper** (display only, smallest). At a scaled count, every row that keeps its written amount says why on its own row, on the printed Cook's Card and the XLSX, in the read view's own words: "kept as written when scaled", "as needed", "check this amount". `acceptedCookProjectionRecipe` carries the row's review state through to the card renderer. The words move out of the read view's local `REVIEW_WORDS` to one owner (beside `CX_SCALE_WORDS`), read by the screen and paper alike. Fixes H5. Cook mode can't show a scaled count until C10e-2, so its marks come with C10e-2. *Who gains:* the cook reading paper. *Risk:* low. Printed output changes, so Jason's approval before merge (paper output rule).
 
 **C10e-2 · Cook mode at today's count** (the one that changes the cook's day). It needs C10e-1.
 - A pure prover beside `CX_SCALING_RULES`: `cxProveStepAmounts(steps, rows, factor)` → per step `{ proven: [{row, share, today}], reference: [{text, why}] }`. No DOM, no `state`, reused by the read view, Cook mode and the card.
 - Cook mode opens at the working count when §4's planning-only list does not apply. The bar reads "Cooking 60 · kitchen copy 120 · ×0.5".
-- Proven steps get "Today: …". Unproven amounts, pan counts and amounts with no row get one amber line in words. Times and temperatures get nothing new. `_cxMethodAmountNote`'s pattern is widened to pans, pieces and portions only for *marking* (it never derives a number from them).
+- Proven steps get the derived line "From the ingredient list, for 60: …". Ingredient rows carry C10e-1's marks. Unproven amounts, pan counts and amounts with no row get one amber line in words. Times and temperatures get nothing new. `_cxMethodAmountNote`'s pattern is widened to pans, pieces and portions only for *marking* (it never derives a number from them).
 - The read view and the printed card use the same lines, so the three surfaces agree.
 - "Cook original batch (120)" stays offered beside it. Experts keep it.
 - The session stores the count with the record's version and yield (§7, row 3).
@@ -145,18 +149,22 @@ Invented data only, in each gate's own fixture. Live reads and writes disabled (
 
 | # | Case | Expect |
 |---|---|---|
-| T1 | Kitchen copy for 120 (amounts ×1.2 of a base for 100), Cooking today 60 | Factor 0.5 from the kitchen copy. Lentils 4.8 kg, not 5.76 kg. |
-| T2 | Step "Add the 9.6 kg lentils" | Proven, "Today: lentils 4.8 kg". Step text byte-identical. |
+| T1 | Kitchen copy for 120 (amounts ×1.2 of a base for 100), Cooking today 60 | Factor 0.5 from the kitchen copy. Lentils 4.8 kg, not 5.76 kg. Also through a caller that passes `options.basePortions`. |
+| T2 | Step "Add the 9.6 kg lentils" (the whole row) | Proven, "From the ingredient list, for 60: lentils 4.8 kg". Step text byte-identical. |
 | T3 | "half the stock (18 L)", then "the remaining stock (18 L)" | Both proven, 9 L each, and they total the row. |
-| T4 | Shares adding to more than the row (half + half + quarter) | No step proven for that row. Amber lines. |
+| T4 | Shares adding to more or less than the row (half + half + quarter; one half alone) | No step proven for that row. Amber lines. |
+| T4b | Stale method: row rescaled to 18 L and saved, step still "Add 12 L stock" | Not proven (⅔ with no partner). Amber line. Red on any share-only prover. |
+| T4c | "4 kg rice in each pan" beside an 8 kg rice row | Not proven (per-unit wording), though 4 is half of 8. |
+| T4d | A held or manual-review row named in a step | Never proven. |
 | T5 | "4 cups" with a stock row and a water row both 4 cups | Not proven (ambiguous). |
 | T6 | "Stir in 2 L water" with no water row | Reference: "is for 120 and is not on the ingredient list". |
 | T7 | "Divide between 4 deep hotel pans" | Amber "Pans: 4 is for 120". No number derived. |
 | T8 | "12 to a full hotel pan", "no more than 4 kg a pan" | Never changed, never marked as an amount to scale. |
 | T9 | Every time and temperature in the fixture, and every `{{safe:…}}` / `{{limit:…}}` token | Byte-identical at ×0.5, ×1.5 and ×2. |
 | T10 | Chicken legs at 60 from 120 | 60 each. No second round-up. |
-| T11 | Oil for the pan, salt to taste, a 2–3 range, an unreadable row | "as written", "to taste", "check", "check": on the card, the XLSX and Cook mode. |
-| T12 | Yield unknown; safety-held recipe; at the written count | Cook mode at N refused (first two). Third is unchanged from today: no marks, no "Today" lines. |
+| T10b | Drumsticks, two a portion, Cooking today 30 | 60 pieces. CODEX never treats a pieces figure as a portion count. |
+| T11 | Oil for the pan, salt to taste, a 2–3 range (default), a range saved for review, an unreadable row | "kept as written when scaled", "as needed", both ends scaled, "check this amount", "check this amount". The same words, read from one owner, on the read view, the card, the XLSX and (C10e-2) Cook mode. |
+| T12 | Yield unknown; safety-held recipe; at the written count | Cook mode at N refused (first two). Third is unchanged from today: no marks, no derived lines. |
 | T13 | Start at 60, tick 3, reload | Back in Cook mode at 60, step and ticks restored. |
 | T14 | Start, then the recipe's version changes | Ticks not reapplied by position. Says the recipe changed. |
 | T15 | Session at 60, link asks 55 | Both shown, nothing silently rescaled. |
@@ -171,10 +179,10 @@ Invented data only, in each gate's own fixture. Live reads and writes disabled (
 | B1 | Cook mode at today's count when some step amounts can't be proven: allow with amber lines and one "2 steps still say amounts for 120" on entry, or refuse until every amount is proven? | Decide after the C10e-3 census. If most methods prove fully, refuse otherwise (keeps A2). If few do, allow with the entry line, since the amber words are clearer than today's mental arithmetic. |
 | B2 | The partial last pan: divide evenly, or fill pans and put the remainder last? Is there a smallest pan worth cooking? | Divide evenly, as written methods already say. A kitchen lead names any minimum. |
 | B3 | A minimum batch below which a dish should not be scaled down (roux, braise, a kettle's minimum fill) | No blanket minimum. Record one per dish only where a cook names it. Until then the existing scaling advice covers it. |
-| B4 | The printed card at a scaled count and the row marks (C10e-1) are a paper output change. | Approve with C10e-1's review. |
+| B4 | The printed card's row marks at a scaled count (C10e-1) are a paper output change. | Approve with C10e-1's review. |
 | B5 | Pan capacity as a saved recipe fact (stage 3) is a data change and a new field. | Not now. Revisit after C10e-2 is used and the census shows how many methods name pans. |
 
-Kitchen judgement to gather alongside (no staff trial is proposed here): does a half-size stew in a smaller pot need the written simmer time? This design says cook to texture and keeps the time as written. Is "Today" the word a cook would read first at the stove?
+Kitchen judgement to gather alongside (no staff trial is proposed here): does a half-size stew in a smaller pot need the written simmer time? This design says cook to texture and keeps the time as written. Is "From the ingredient list, for 60" the line a cook reads first at the stove, or is it too long?
 
 ## 11. Where this touches other work
 
@@ -189,3 +197,18 @@ Kitchen judgement to gather alongside (no staff trial is proposed here): does a 
 ## 12. What can continue without a ruling
 
 C10e-1 can be built and reviewed now. Its merge waits on B4. C10e-3, the census (test files only), can be built now. C10e-2 can be built behind its census, and its entry rule waits on B1. Stages 3 and 4 wait.
+
+## 13. Review
+
+Independent HOUSE review of `e1f3a9b` (fresh reviewer session in its own scratch folder, 2026-12-16): **SHIP WITH FIXES**. Its blocker was that a share-only proof could prove a wrong amount from a method left stale by an earlier saved rescale, or from a per-pan figure. That is now folded into §5 rules 1, 4 and 5 and tests T4b–T4d. The rest was also folded:
+- the stew image no longer derives the tomatoes, which have no number;
+- the "today" panel shows the read view's existing row marks, and one set of words serves screen and paper;
+- ranges keep following the count, as they do today;
+- the counted-protein unit is stated, the conversion is left to C12, and T10b covers it;
+- derived lines are labelled as derived;
+- the new step-text reader is named as new code;
+- T1 covers `options.basePortions`;
+- Cook mode marks move to C10e-2;
+- T11 checks that screen and paper use the same words.
+
+The PR records the recheck.
