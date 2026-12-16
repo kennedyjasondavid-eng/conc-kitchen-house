@@ -12,6 +12,10 @@ Refinements we already know are worth making.
 
 | Idea | From | Owner plan |
 |---|---|---|
+| CODEX's method engine drafts put the roux butter into the onion step ("Heat the butter in a large pot; cook the onions until soft"); a row marked "(for the roux)" should not be read as aromatic-base fat. Drafts only; the Cook's Card shows the written method. | C10f review | to assign |
+| DOOR plating workbooks lose their print fit (xlsx-js-style drops `pageSetup`, also on main), so a tab can run onto a second page; inject it with the B30b footer. | B30b review | to assign |
+| Install `poppler-utils` in DOOR's CI so the B30b check that a long sheet repeats its line on every page runs there, not only by hand. | B30b review | to assign |
+| Check on the kitchen tablets that Print Sheet keeps its checked words (a browser whose print does not wait would print "LIST NOT CHECKED AT PRINT"). | B30b review | O10 |
 | The method warning sits beside the planned quantity in CODEX, not farther down the page. | C10 | to assign |
 | EXPO's draft footer does not say "No changes yet" after a move that took effect at once. | E20 | to assign |
 | One true save message on a computer without a key, in every app (CODEX's three messages disagree; DOOR gives the wrong reason). | G00 | to assign |
