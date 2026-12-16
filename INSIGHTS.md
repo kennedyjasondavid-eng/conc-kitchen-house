@@ -484,3 +484,22 @@ Staff will reasonably ask: *"Why should we use your tools when we already have s
 Reducing the load of running production is not the end in itself. It gives supervisors more time beside cooks, more teaching, more recipe work and more attention for residents. Well-kept knowledge also makes more varied meals manageable, including culturally responsive food and careful dietary accommodation. The person who gains most from a better place to work is the person receiving the meal.
 
 *Companion insights: The germ recurs (June 20), Known ≠ shown (June 21), No Second Home (August 31), A surface rises to meet the need (December 6), The system carries the complexity (December 13).*
+
+## HOUSE as decompression — what the kitchen knows (2026-12-16)
+
+*Parsnip and potato mash.* Four words on a menu. For Christmas dinner they meant two batches at Bloor, one with butter and milk, the other with olive oil and oat milk. Both had to travel to Rexdale on Thursday for Friday’s dinner. An experienced supervisor could read that menu and picture the work. How much of what they knew could the next supervisor recover from those four words alone?
+
+**HOUSE decompresses a menu into the work of a kitchen using the accumulated knowledge of that kitchen.** CODEX describes how to make a dish. DOOR establishes what goes on each plate. EXPO works out the jobs, places and times. HUB gives each person the instructions they need. PROOF draws on the record of what actually happened.
+
+Jason’s ambition for EXPO applies across HOUSE.
+
+> Increased complexity of function but decreased machinery. Cascading function that grows from the seed of first principles.
+
+[The June 20 insight](#the-germ-recurs--and-is-a-design-test-2026-06-20--expo) asks what we can derive from facts already declared. The Christmas walkthrough gives us the question to ask in the other direction. **Could two different kitchen decisions leave exactly the same record?**
+
+- Keep an independent copy of a decision and the two versions can disagree. Christmas dinner replaced Adobo, yet the old halal alternative could survive and send a cook to make it.
+- Lose a distinction the kitchen needs and the system has to guess or leave work out. If two batches become one on the board, the cook can follow every instruction and still leave the vegan plate without its mash.
+
+Keep the smallest set of authoritative facts sufficient to recover the work. When the facts run out, bring the question to the person who can answer it. A useful suggestion can save them time. Only their choice makes it part of the plan.
+
+Before adding machinery, ask what the kitchen has already told us. Before taking it away, ask what the next shift would have to remember.
