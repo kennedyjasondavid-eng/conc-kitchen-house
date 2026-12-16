@@ -53,7 +53,7 @@ Ctrl+P cannot wait: `beforeprint` is synchronous (DOOR 37175). A Ctrl+P print ca
 
 **One print, one header** (*review fold 4*): Print Sheet calls `window.print()`, which fires `beforeprint`, which renders the header again. The checked path sets a one-print token that the `beforeprint` render reads, so a checked print keeps its checked words; only a print that did not come through the check (Ctrl+P) gets the Ctrl+P words.
 
-Every ask goes through `doorAsk`. Printing an unconfirmed copy is always possible, because paper must never be blocked (Decisions 18). The words on the copy carry the fallback: check rooms against the kitchen list before serving (call P3).
+Every ask goes through `doorAsk`. Printing an unconfirmed copy is always possible, because paper must never be blocked (Decisions 18). The words on the copy carry the fallback: confirm rooms with the shift lead before serving (call P3).
 
 ## 3. The revision (B30d, H10h)
 
@@ -104,3 +104,11 @@ B30d builds on B30b's line, so it waits for B30b's merge or is built on its bran
 - **P5. HTML label sheets.** *Lean:* the list check and print time go in the top margin of each label page, not on the labels.
 - **P6. The compliance print** (Compliance Review): not a plating sheet, but it prints residents' restrictions. *Lean:* it carries the list-check and print-time parts (no revision); built in B30b.
 - **P7. The manifest's anaphylactic conflicts.** HUB prints the day's conflicts (H10f), which come from DOOR's list through EXPO. *Lean:* H10h prints when the schedule was built (`_generated`) beside them, not a list check; a true list check on HUB waits for the station pack.
+
+## 7. Build notes (from the recheck, 2026-12-16)
+
+- **The compliance print opens a window.** A wait before `window.open` loses the click's permission and the popup blocker can stop it: open the window from the click, then fill it after the check. A browser gate shows the window still opens.
+- **The repeating head wraps the whole sheet.** A `thead` repeats only while its own table runs on, so the line sits in the head of one outer table around the whole plating sheet, and the browser gate prints a sheet long enough for two pages.
+- **Taking the kitchen list repeats what a pull does after it takes one:** `dedupeRegistryList`, `doorMigrateRegistryDocs`, rebuilding `REGISTRY_MAP`, `saveRegistryState`, `setRegistryProvenance` and the last-import fields.
+- **Workbook margins:** the workbook gate checks that widening a margin for the footer does not push a one-page tab onto two pages.
+- **For Jason at P3:** with the lean, a station without a key always prints LIST NOT CONFIRMED.
