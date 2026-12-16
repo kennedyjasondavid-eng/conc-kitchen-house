@@ -1,0 +1,260 @@
+# Design: correct a recipe once (C10g, with C12b)
+
+**Status: PROPOSED DESIGN. Not built, not ruled.** Written 2026-12-16 by a supplementary session (work stream D). Every recipe, dish, kitchen and number below is invented. Nothing here changes an app, a data file, a printed sheet or an established kitchen decision. The calls in §8 wait for Jason. Main owns the register, decisions and status.
+
+**Reads:** [the C10g finding](C10G_ONE_RECIPE_CORRECTION_FINDING_2026-12-16.md) (the twelve steps; not repeated here). CODEX `index.html` and `docs/plans/CODEX_QUIET_LIBRARY_PLAN_2026-12-06.md` at e5c7842. DOOR `index.html` at current main 0225e2c, which is byte-identical in `index.html` to the comparison point ae86301. HOUSE governance at 36de62d. Line numbers below are at those commits.
+
+**Rulings this keeps:**
+- **Save is publish.** The CONC Library copy is canon for DOOR.
+- **Quiet Library Q2 and Q3.**
+  - Q2: one owner per recipe.
+  - Q3: an update settles its overlap with the Library before it ships, and safety lines and allergen additions always go in.
+- **RF1b.** The data edition and identity approvals.
+- **Option C.** An allergen removal travels only with its confirmation.
+- **Decisions 24 (C12b).** Menu-first or recipe-first; a link is offered with its allergen and diet effects and is never made silently.
+- **Decisions 42(a) and 43.**
+
+**Working terms (shared with C10e).**
+- **Recipe yield** is what the recipe as written makes.
+- **Kitchen yield** is a deliberate local choice to make a different amount.
+- **Cooking today** is what today's cook needs.
+
+C10e (work stream B) owns how to cook *Cooking today*. This design owns only **what survives a recipe edit**.
+
+---
+
+## 1. The C10f outcome this design assumes
+
+As supplied by Main and Jason on 2026-12-16:
+- CODEX #500 merged (e5c7842).
+- The CONC Library save landed (shared-library 3cba8e4b).
+- Jason linked DOOR's Week 4 Wednesday stew to Beef Stew in DOOR, and found the linking "easy and clear".
+- **Dairy did not come across automatically.** Jason ticked it by hand.
+- **Main is investigating why.**
+
+This design **does not assume the cause**. Wherever a correction could silently fail to arrive, the design makes that visible, whatever the cause. EXPO's republish and the checked plating sheet are **assumed not yet confirmed**. Nothing here infers Library or DOOR publication from CODEX #500 alone.
+
+## 2. What already works, and stays
+
+These controls are good. The design builds on them rather than replacing them.
+
+| Control | Where | Keep because |
+|---|---|---|
+| Linking is easy and clear (Jason, 2026-12-16) | DOOR Edit Menu search (`doorSlotSearchGroups` 31915, ranked; plate-rule refusals greyed) | The first-hand verdict on the flow |
+| "CODEX lists Milk, not ticked here", with **Add them** | DOOR `doorSlotRecipeChanged` 29386, `slotAddCodexTicks` 29406 (U2) | The drift signal and its one-press answer already exist. Nothing is added by itself. |
+| Option C overlay | DOOR `doorOverlaySharedRecipes` 1877; CODEX `_cxSeedMergeAllergens` 52830 | A removal never travels without its stamp |
+| "Label not checked" shown, never read as safe | DOOR `doorPlatesLabelUnchecked` 35632, `doorSlotLabelState` 26838 | Uncertainty stays visible |
+| Vegan and halal plates take slot ticks **plus the live recipe's allergens** | DOOR `getVegAltSlotAllergenStr` 28192 | A precedent for a reader that does not rely on a copy (see §8, call 1) |
+| "Changes on this computer have NOT reached the kitchen" | DOOR outbox, `doorDeviceCapability` 9817 | Interrupted DOOR publishes are already loud |
+| Where a recipe lives: *shared / not sent — try again / this version not sent* | CODEX `_cxSharedReachState` 60421, status line under the title | Interrupted Library saves are already loud on the saving device |
+| Labelled menu-name suggestions with reasons and diet rails | CODEX `_cxResolveMenuName` 47696, `_cxMenuDietFit` 47411 | The right shape for offering a link without making it |
+| Rows an update only adds travel and the Library yield is kept | CODEX #500 (Decisions 42(a)) | The first half of "a kept choice survives an edit" |
+| One question per field, on its recipe (Keep mine / Use theirs) | Quiet Library Q4, `_cxRecipeQuestionHtml` | The right place and shape for a real conflict |
+
+## 3. What a correction cannot yet carry
+
+These are facts from the code, not a diagnosis of today's Dairy.
+
+1. **A slot keeps a copy of the recipe's allergens.**
+   - The copy is made when the slot is linked (`doorLinkFlags` 26781).
+   - Linking the same recipe again keeps the old ticks (32367, `doorKeepCapturedFlags` 26862).
+   - The regular plating sheet reads the meal's stored ticks (`doorPlateFacts` 35546, line 35578), not the recipe. Those ticks gain a family when someone opens and saves that meal, or answers it in the walk-through.
+2. **The "not ticked here" signal is easy to miss.**
+   - It appears only inside an open meal.
+   - It appears only for a slot linked with a recipe id; a name-only link says "confirm recipe" instead (29094).
+   - Nothing lists such slots across the menu.
+3. **A typed dish with a similar name is offered as a link only on a near-exact match** (`doorRecipeSuggestionFor` 31932: case, punctuation, "&"/"and" and plurals). CODEX's lookup already offers wider labelled suggestions.
+4. **A deliberate local choice has no name.**
+   - Nothing on the record tells a kept Kitchen yield apart from a missing row. `_cxSeedLibraryOwns` 46114 is computed, not recorded.
+   - The settlement lives in the release script's files.
+   - After #500, an added row travels. A *changed* or *removed* row still reopens the yield as one block.
+5. **Nothing says what a correction still owes downstream:**
+   - DOOR's republish
+   - EXPO's republish
+   - sheets printed before the change
+
+   Each is loud only in its own app, if at all.
+
+## 4. The invented example
+
+This is the same base as C10e: a base recipe makes 100 portions, a kitchen deliberately keeps 120, and today's cook needs 60.
+
+- **Recipe "Garden Chowder"** (id `garden-chowder`).
+  - Recipe yield: 100 portions.
+  - The correction adds a 2 lb butter row, a roux step in step 3 and **Milk**. Nothing else changes.
+- **The CONC Library copy (Kitchen yield, a deliberate choice).**
+  - A lead keeps 120 portions.
+  - It was independently edited last week: step 5 now says "finish with chopped chives" in place of "parsley", and the corn row reads 9 lb.
+- **Menu slot A: linked.** Week 2 Tuesday lunch main, linked to `garden-chowder`. Ticks were copied at link time with no Dairy. *Cooking today* is 60.
+- **Menu slot B: typed, unlinked, with a similar name.** Week 3 Thursday dinner, typed as "Garden Corn Chowder". Its ticks were typed by hand with no Dairy.
+- **Paper.** A plating sheet for Week 2 Tuesday was printed this morning, before the correction.
+- **Interruption.** The lead's tablet loses its connection after the Library save. DOOR's republish is not done.
+
+## 5. Before and after
+
+### Before (today's mechanics, on the invented example)
+
+```
+CODEX · Garden Chowder (Library copy)            [lead adds butter + Milk]
+  Save to the CONC Library  →  shared ✓
+  (no word about where the chowder is on the menu, or what is still owed)
+
+  Release check, at the next CODEX update:
+    corn 9 lb vs 8 lb  → yield block reopens (portions, serving size, rows)
+    step 5 wording     → Library keeps its own (Q2), silently
+    butter row         → added, Kitchen yield 120 kept   (#500)
+
+DOOR · Week 2 Tue lunch (opened by chance)
+  Garden Chowder   ⚠ CODEX lists Dairy, not ticked here   [Add them]
+DOOR · Week 3 Thu dinner
+  Garden Corn Chowder   (typed; no suggestion: words differ)   ticks: none
+Plating sheet · Week 2 Tue   (printed 07:40)   Allergens: —      ← no prompt
+```
+
+The lead has to remember to open DOOR, find each meal and reprint, and decide what to do about a dish that only *sounds* related.
+
+### After (proposed)
+
+**CODEX, on Save. One question, only if a kept choice is touched:**
+
+```
+┌ Garden Chowder · Save to the CONC Library ──────────────────────────┐
+│ What changed:  + Butter 2 lb · step 3 makes a roux · + Milk          │
+│ Kept here (not changed by this save):                                │
+│   Kitchen yield 120 (Recipe yield 100) · step 5 "chives" · corn 9 lb │
+│                                                    [Save]  [Cancel]  │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+No question appears, because nothing the lead changed touches a kept choice. If the correction had changed the corn row, it would ask once: *"The recipe now says corn 8 lb at Recipe yield 100. This kitchen keeps corn 9 lb. Keep 9 lb / Use 8 lb."* The yield is never reopened. How 2 lb reads at 120 or at 60 is C10e's.
+
+**CODEX, after Save. "Where this correction goes" (a receipt kept on the recipe):**
+
+```
+Garden Chowder · correction 16 Dec 10:52 · + Milk
+  ✓ CONC Library           saved 10:52
+  ◷ DOOR menu              1 linked dish to confirm (Wk 2 Tue lunch)
+  ?  Not linked             "Garden Corn Chowder" (Wk 3 Thu dinner) may be this recipe
+  ◷ Printed before this    Wk 2 Tue plating sheet, 07:40  → affected paper (B30e)
+  –  EXPO / HUB            follows DOOR's republish
+  Nothing here is marked done until DOOR's own files say so.
+```
+
+**DOOR. "Recipe changes to confirm" (one list for the whole menu, opened from the meal list):**
+
+```
+Recipe changes to confirm                                         2
+─────────────────────────────────────────────────────────────────────
+Wk 2 Tue lunch · Garden Chowder (linked)
+  Recipe now lists MILK → not ticked here            [Add Dairy]
+  Kitchen yield 120 kept · Cooking today 60 (from routing)
+Wk 3 Thu dinner · "Garden Corn Chowder" (typed, not linked)
+  Could be: Garden Chowder — shares "garden", "chowder"
+  Linking would ADD: Dairy.   Removes: nothing.
+  [Link to Garden Chowder]   [Not this recipe]   (never linked by itself)
+─────────────────────────────────────────────────────────────────────
+Until Dairy is added, the Wk 2 Tue sheet reads:
+  "Milk — recipe changed 16 Dec, not yet confirmed"    (§8, call 1)
+```
+
+**After the interrupted save (the lead returns the next morning):**
+
+```
+Garden Chowder · correction 16 Dec · + Milk
+  ✓ CONC Library    ✓ DOOR menu (Dairy added 17 Dec 08:05, published)
+  ◷ Printed before this: Wk 2 Tue plating sheet → reprint or withdraw (B30e)
+  ✗ Wk 3 Thu "Garden Corn Chowder": "Not this recipe" (K. lead, 17 Dec)
+     kept as typed, its own ticks; asked again only if its words change
+```
+
+## 6. Conflict table
+
+Who answers, and where. "Kept" means it survives the edit without a question.
+
+| # | Situation (invented example) | Outcome | Who answers, where | Rests on |
+|---|---|---|---|---|
+| 1 | The correction adds Milk; the Library copy lacks it | Goes in, no question | Nobody | Q3, Option C |
+| 2 | An edit drops an allergen family with no stamp | Does not travel; the family stays everywhere | The lead confirms in CODEX, once | Option C |
+| 3 | A butter row is added; the Library keeps Kitchen yield 120 | The row is added, 120 kept, and "Kept here" is shown | Nobody | #500; **named choice proposed** |
+| 4 | The correction changes a row the kitchen also changed (corn 8 vs 9) | One question on that row; the yield is not reopened | Recipe lead, on the recipe | Q4 shape; **proposed** |
+| 5 | The correction changes a row the kitchen did not touch | The row travels; Kitchen yield kept | Nobody | **Proposed** (needs a base version to tell "untouched") |
+| 6 | Step wording changed on both sides (step 5) | One question per step: Keep mine / Use theirs | Recipe lead, on the recipe | Q4 |
+| 7 | A safety line (temperature, hold, reheat) changes | Always goes in | Nobody; a safety owner reviews the edition | Q-B, C10a |
+| 8 | Slot A is linked; the recipe now names Milk | Listed to confirm; the sheet shows Milk as unconfirmed | DOOR lead, in the menu-wide list | U2; **call 1** |
+| 9 | Slot A has an extra tick the recipe lacks (e.g. Mustard) | Kept; never removed by a recipe edit | Nobody | Add-only rules (21419) |
+| 10 | Someone unticked a recipe-named family on slot A | Today this looks the same as row 8. Proposed: a reason is recorded, and it shows as "Unticked here: reason" | DOOR lead | **Call 2** |
+| 11 | Slot B is typed, with a similar name | Never linked by itself; offered with "would ADD Dairy" first; "Not this recipe" is remembered against its words | DOOR lead | C12b; *remember an answer against its facts* (INSIGHTS) |
+| 12 | A slot linked by name only (no recipe id) | "Confirm recipe" first; it does not follow corrections until confirmed | DOOR lead | 29094 |
+| 13 | The recipe's label is not checked (allergens unknown) | "Label not checked", never safe | Recipe lead checks the label | 35632 |
+| 14 | The Library save is interrupted | "Not in the CONC Library: not sent — try again"; the receipt shows the Library step owed | Saving device | `_cxSharedReachState` |
+| 15 | DOOR's publish is interrupted | "NOT reached the kitchen"; the receipt shows DOOR owed | DOOR device | DOOR outbox |
+| 16 | A sheet was printed before the correction | Listed as affected paper; *what to do with it* is B30e's | Plating lead | B30e (stream C) |
+| 17 | Kitchen yield 120 against Cooking today 60 | Untouched by a correction; scaling is C10e's | n/a | C10e (stream B) |
+
+## 7. Whose day changes
+
+- **Recipe lead.**
+  - Makes the correction once, in CODEX.
+  - Sees what was kept and where the correction still has to go.
+  - Answers at most one question per field both sides changed.
+  - No settlements file, no fixture work.
+- **Menu or plating lead.**
+  - One list replaces opening meals one by one, and finding a missed Dairy by luck.
+  - This is new work. It replaces hidden work, and each line takes one press.
+- **Cook.** No change, apart from correct paper sooner.
+- **Jason.** No longer the integrator between apps for a one-fact correction.
+- **No work moves** from CODEX to DOOR. The confirm step already exists in DOOR (U2), and the list gathers it in one place.
+
+## 8. Calls for Jason (held, with leans)
+
+1. **The plating sheet before a DOOR lead confirms** (safety output).
+   - Should a family the linked recipe now names show on the regular plating sheet as "Milk: recipe changed, not yet confirmed", rather than not at all?
+   - Vegan and halal plates already read the live recipe (28192).
+   - *Lean: yes. An addition shows at once; a removal still needs Option C.*
+2. **Unticking a recipe-named allergen on a slot** (safety input).
+   - Should it need a short reason, so that it is a named choice and not drift?
+   - *Lean: yes.*
+3. **Kitchen yield as a named choice on the Library record** (data shape).
+   - Should the Library record a deliberate yield or row value (by whom, when, why), so that a correction can tell a choice from an omission?
+   - *Lean: yes, designed with C10e's terms; built only after its first slice.*
+
+Each of these is a proposal. None is a new rule until Jason rules.
+
+## 9. Proposed first slice
+
+**DOOR: "Recipe changes to confirm", one read-only list for the menu.**
+
+**What it lists.** Across every published week:
+- Every linked slot where `doorSlotRecipeChanged` names a family.
+- Every name-only link.
+- Every typed lunch or dinner dish, with labelled suggestions of the CODEX kind (reason shown, diet rails kept) and the allergen effect shown first.
+
+**Its actions.** Only the existing ones: **Add them**, and **Link** through the existing `slotSelect` refusals. "Not this recipe" is kept against the dish's words.
+
+**What it does not change.** The plating sheet, any data shape or any rule. It is not a safety output.
+
+**Why first:**
+- It makes today's real case visible whatever its cause.
+- It reuses DOOR's own signal.
+- It gathers work a lead already does into one place.
+- It needs no ruling.
+
+**Its gate**, written to fail on main first, on invented data with live reads and writes off:
+- Link an invented recipe whose Library copy names Milk to a slot without Dairy. Dairy is either ticked, or the slot is listed.
+- A similar typed name is offered, never linked.
+- An extra slot tick survives.
+- A label that is not checked never reads as safe.
+
+**Next slices, in order:**
+- (2) CODEX's "Where this correction goes" receipt. It reads DOOR's published `menu_current.json` slot links, which CODEX already reads; it marks nothing done that DOOR's own files do not show.
+- (3) Call 1 on Jason's ruling.
+- (4) Call 3 with C10e.
+- (5) A small-correction path through the data edition within RF1b. This is the finding's "release machinery" point, which needs its own investigation and is not designed here.
+
+## 10. Not covered here
+
+- The cause of today's Dairy (Main).
+- How to cook 60 (C10e, stream B).
+- Which sheets to withdraw or reprint (B30e, stream C).
+- The data edition's approvals and fixtures.
+- Multi-site menus.
