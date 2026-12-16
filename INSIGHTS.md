@@ -316,6 +316,16 @@ Jason's guidance, given often lately and written down here on 2026-12-06: *"I wa
 - **Simplifying is never removing.** Before and after each pass, open every fold and check that every control the old screen had can still be reached. DOOR's check counted controls and inline handlers on four real meals with every card open. Nothing was lost, and the new screen had 14 more (its open and close buttons).
 - **Measure on the hardest real case.** A panel can look calm on a meal whose dishes are all answered and still be a wall on one that isn't. DOOR's Wk3 Sunday lunch (a meal typed as one line, never split into dishes) looked almost the same after seven slices. Test the fold on the meal that needs the most help.
 
+### A warning rises to meet the need (2026-12-16 — across HOUSE)
+
+**Attention is a finite operational resource. HOUSE should spend it in proportion to consequence.**
+
+A supervisor planning next month’s menu can see at a glance that nobody has checked the couscous for allergens and keep planning. When that couscous is about to go on a gluten-free plate, the person at the pass needs a direct instruction to hold the couscous until the supervisor verifies it is gluten-free or identifies a safe alternative. Where an anaphylactic risk requires a stop, keep the stop unmistakable and in force until the risk is resolved.
+
+The missing fact is the same. What changes is who can act on it, how soon they must act and what happens if they miss it.
+
+**Knowing when to announce itself is part of the design work.** Walk an ordinary shift across all the apps and paper. How often did we interrupt an experienced worker? What could they do differently each time? Let settled work stay quiet. Keep unresolved risks visible through handoffs. Acknowledging a warning alone resolves nothing.
+
 ## Remember an answer against the facts it answered (2026-12-03 to 12-07 — EXPO's What the board needs, CODEX's quiet Library)
 
 The same fix turned up in two apps in one week. EXPO's What the board needs put a row away by its words, or only for the session, so a rebuild or another computer asked again, and a row whose dish had changed stayed away. CODEX asked "Still in it?" about an allergen on every Save, and kept a cook's answer about a CODEX update as one choice per update, not per field. Records: `conc-kitchen-expo/EXPO_BOARD_NEEDS_ACTION_PLAN_2026-12-03.md` §9 (S2a, S2b, S6); `conc-recipe-hub/docs/plans/CODEX_QUIET_LIBRARY_PLAN_2026-12-06.md` §0 (Q4, Q5).
