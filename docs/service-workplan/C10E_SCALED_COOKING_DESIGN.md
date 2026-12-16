@@ -88,7 +88,7 @@ CODEX shows a derived amount at a step only when it can prove the step's number 
 1. **Only proportional rows.** A held, as-needed or manual-review row is never the basis of a proof.
 2. The step text names the row's ingredient. The match is on the row's own name (or its head noun), within this recipe's rows only.
 3. The step gives a number and unit for it. Reading a number out of free step text is new code: today's amount reader `_cxMeasure` reads a row's `(quantity, unit, name)`, not a sentence. The new reader hands each number and unit it finds to `_cxMeasure`, so units are read one way.
-4. **The whole row, accounted for.** Across the method, the proven mentions of that row add up to exactly the row's written amount: one mention of the whole amount, or shares (½, ⅓, ¼, ⅔, ¾) that together make the whole. Anything else (a share with no partner, shares adding to more or less than the row) proves nothing for that row, and all its mentions get amber lines.
+4. **The whole row, accounted for.** Across the method, the proven mentions of that row add up to exactly the row's written amount: one mention of the whole amount, or shares (½, ⅓, ¼, ⅔, ¾) that together make the whole. A number smaller than the whole row counts as a share only when the same step says the share in words ("half", "a third", "the remaining", "the rest"). Anything else (a share with no partner, a smaller number with no share word, shares adding to more or less than the row) proves nothing for that row, and all its mentions get amber lines.
 5. **No per-unit wording.** A number followed by "each", "a pan", "per", "a portion", "to a pan" or "in each" is a capacity or a serving, never a share of the batch. It is never proven.
 6. Exactly one row matches. Two rows matching ("4 cups" of stock and of water) means no proof.
 
@@ -156,6 +156,7 @@ Invented data only, in each gate's own fixture. Live reads and writes disabled (
 | T4b | Stale method: row rescaled to 18 L and saved, step still "Add 12 L stock" | Not proven (⅔ with no partner). Amber line. Red on any share-only prover. |
 | T4c | "4 kg rice in each pan" beside an 8 kg rice row | Not proven (per-unit wording), though 4 is half of 8. |
 | T4d | A held or manual-review row named in a step | Never proven. |
+| T4e | Stale method adding up by coincidence: row now 18 L, steps "Bring the 12 L stock to a simmer" and "add half the stock (6 L)" | Not proven: 12 is smaller than the row and its step names no share. Amber lines on both. |
 | T5 | "4 cups" with a stock row and a water row both 4 cups | Not proven (ambiguous). |
 | T6 | "Stir in 2 L water" with no water row | Reference: "is for 120 and is not on the ingredient list". |
 | T7 | "Divide between 4 deep hotel pans" | Amber "Pans: 4 is for 120". No number derived. |
@@ -211,4 +212,4 @@ Independent HOUSE review of `e1f3a9b` (fresh reviewer session in its own scratch
 - Cook mode marks move to C10e-2;
 - T11 checks that screen and paper use the same words.
 
-The PR records the recheck.
+Recheck of `132feac` by the same reviewer: **SHIP**, with one minor finding: a stale method could still add up by coincidence (12 L + "half (6 L)" against an 18 L row). Folded: in rule 4 a smaller number counts as a share only when its own step says the share in words, and T4e tests it.
