@@ -1,5 +1,5 @@
 {
- "_about": "D30c slice 2a shared scenarios for EXPO #745 (Session F). Invented data only. 'before' is the invented every-week meal; 'saved' is what DOOR 922f577 actually saved after the supervisor's actions (dinner fields of the merged menu, or the dated entry). 'expect' is Main's reading of the agreed table for EXPO and HUB, for F to confirm or dispute. Produced 2026-12-16 by running tests/browser/d30c_halal_cleared.mjs plus S16 against DOOR 922f577. S17 and S18 (added 2026-12-16 evening, Jason's coordination update): an unnamed halal requirement, where EXPO previously generated an alternative automatically; 'supervisorSeesInDoor' records what DOOR 922f577 shows.",
+ "_about": "D30c slice 2a shared scenarios for EXPO #745 (Session F). Invented data only. 'before' is the invented every-week meal; 'saved' is what DOOR 922f577 actually saved after the supervisor's actions (dinner fields of the merged menu, or the dated entry). 'expect' is Main's reading of the agreed table for EXPO and HUB, for F to confirm or dispute. Produced 2026-12-16 by running tests/browser/d30c_halal_cleared.mjs plus S16 against DOOR 922f577. S17 and S18 (added 2026-12-16 evening, Jason's coordination update): an unnamed halal requirement, where EXPO previously generated an alternative automatically; 'supervisorSeesInDoor' records what DOOR 922f577 shows. S17 and S18 were saved by a separate probe script against DOOR 922f577: open the meal in Edit Menu, change one side, Save, and read the editor, the save questions and the plating sheet.",
  "doorHead": "922f577",
  "scenarios": [
   {
@@ -2133,7 +2133,7 @@
      "hasPork": true
     },
     "dinner_altMealsNone": true,
-    "dinner_anaphAlt": "x",
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
     "dinner_slots": {
      "main": {
       "manual": "Gate Pork Vindaloo",
@@ -2187,7 +2187,7 @@
      "hasCorn": false
     },
     "dinner_altMealsNone": true,
-    "dinner_anaphAlt": "x",
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
     "dinner_slots": {
      "main": {
       "manual": "Gate Pork Vindaloo",
@@ -2275,7 +2275,7 @@
      "halalCertifiedMeat": false
     },
     "dinner_altMealsNone": true,
-    "dinner_anaphAlt": "x",
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
     "dinner_slots": {
      "main": {
       "manual": "Gate Beef Stew",
@@ -2329,7 +2329,7 @@
      "hasCorn": false
     },
     "dinner_altMealsNone": true,
-    "dinner_anaphAlt": "x",
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
     "dinner_slots": {
      "main": {
       "manual": "Gate Beef Stew",
