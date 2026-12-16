@@ -1,5 +1,5 @@
 {
- "_about": "D30c slice 2a shared scenarios for EXPO #745 (Session F). Invented data only. 'before' is the invented every-week meal; 'saved' is what DOOR 922f577 actually saved after the supervisor's actions (dinner fields of the merged menu, or the dated entry). 'expect' is Main's reading of the agreed table for EXPO and HUB, for F to confirm or dispute. Produced 2026-12-16 by running tests/browser/d30c_halal_cleared.mjs plus S16 against DOOR 922f577.",
+ "_about": "D30c slice 2a shared scenarios for EXPO #745 (Session F). Invented data only. 'before' is the invented every-week meal; 'saved' is what DOOR 922f577 actually saved after the supervisor's actions (dinner fields of the merged menu, or the dated entry). 'expect' is Main's reading of the agreed table for EXPO and HUB, for F to confirm or dispute. Produced 2026-12-16 by running tests/browser/d30c_halal_cleared.mjs plus S16 against DOOR 922f577. S17 and S18 (added 2026-12-16 evening, Jason's coordination update): an unnamed halal requirement, where EXPO previously generated an alternative automatically; 'supervisorSeesInDoor' records what DOOR 922f577 shows.",
  "doorHead": "922f577",
  "scenarios": [
   {
@@ -2117,6 +2117,297 @@
      "how": "Edit Menu"
     }
    }
+  },
+  {
+   "id": "S17",
+   "intention": "Pork main, no halal dish named, a side edited (EXPO used to produce a halal dish from the meal name, e.g. a chicken version of the pork dish)",
+   "week": 1,
+   "day": "TUESDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Pork Vindaloo, Gate Rice",
+    "dinner_mainItem": "Gate Pork Vindaloo",
+    "dinner_sides": "Gate Rice",
+    "dinner_veg": "Gate Chickpea Curry",
+    "dinner_flags": {
+     "hasPork": true
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "x",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Vindaloo",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Rice",
+      "flags": {},
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Chickpea Curry",
+      "flags": {},
+      "declared": true
+     }
+    }
+   },
+   "saved": {
+    "dinner": "Gate Pork Vindaloo, Gate Brown Rice",
+    "dinner_mainItem": "Gate Pork Vindaloo",
+    "dinner_sides": "Gate Brown Rice",
+    "dinner_veg": "Gate Chickpea Curry, Gate Brown Rice",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": false,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": true,
+     "hasBeef": false,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": false,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "x",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Vindaloo",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Chickpea Curry",
+      "flags": {},
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Brown Rice",
+      "flags": {},
+      "declared": true
+     }
+    },
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Pork Vindaloo, Gate Rice",
+      "_veg": "Gate Chickpea Curry",
+      "_flags": {
+       "hasPork": true
+      },
+      "_mainItem": "Gate Pork Vindaloo",
+      "_sides": "Gate Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Pork Vindaloo",
+        "flags": {
+         "hasPork": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Rice",
+        "flags": {},
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Chickpea Curry",
+        "flags": {},
+        "declared": true
+       }
+      },
+      "_anaphAlt": "x"
+     },
+     "at": "2026-12-16T19:57:18.975Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "supervisorSeesInDoor": {
+    "doorEditor": "Halal plate card: 'Halal main not named'",
+    "platingSheetHalalLine": "[Halal dish not named: ask the supervisor before service]",
+    "saveQuestions": "none (the meat did not change since the meal opened)"
+   },
+   "expect": "No invented halal dish anywhere. EXPO: the halal requirement stays visibly unresolved through its existing missing-work rows; HUB: 'Needs a plan' naming the requirement, never a dish. Resolved only when the kitchen names what will be served in DOOR."
+  },
+  {
+   "id": "S18",
+   "intention": "Beef main the supervisor answered is not halal-certified, no halal dish named, a side edited",
+   "week": 1,
+   "day": "WEDNESDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Stew, Gate Rice",
+    "dinner_mainItem": "Gate Beef Stew",
+    "dinner_sides": "Gate Rice",
+    "dinner_veg": "Gate Chickpea Curry",
+    "dinner_flags": {
+     "hasBeef": true,
+     "halalCertifiedMeat": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "x",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Stew",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Rice",
+      "flags": {},
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Chickpea Curry",
+      "flags": {},
+      "declared": true
+     }
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Stew, Gate Brown Rice",
+    "dinner_mainItem": "Gate Beef Stew",
+    "dinner_sides": "Gate Brown Rice",
+    "dinner_veg": "Gate Chickpea Curry, Gate Brown Rice",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": false,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": false,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "x",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Stew",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Chickpea Curry",
+      "flags": {},
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Brown Rice",
+      "flags": {},
+      "declared": true
+     }
+    },
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Stew, Gate Rice",
+      "_veg": "Gate Chickpea Curry",
+      "_flags": {
+       "hasBeef": true,
+       "halalCertifiedMeat": false
+      },
+      "_mainItem": "Gate Beef Stew",
+      "_sides": "Gate Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Stew",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Rice",
+        "flags": {},
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Chickpea Curry",
+        "flags": {},
+        "declared": true
+       }
+      },
+      "_anaphAlt": "x"
+     },
+     "at": "2026-12-16T19:57:19.062Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "supervisorSeesInDoor": {
+    "doorEditor": "Halal plate card: 'Halal main not named'",
+    "platingSheetHalalLine": "[Halal dish not named: ask the supervisor before service]",
+    "saveQuestions": "none (the meat did not change since the meal opened)"
+   },
+   "expect": "As S17. EXPO does not treat beef as halal by a general purchasing assumption: DOOR's meal-specific answer (halalCertifiedMeat false) stands."
   }
+ ],
+ "_principles": [
+  "DOOR owns meal-specific halal certification and alternative requirements; a general purchasing convention may inform a suggestion but never establishes a meal's suitability.",
+  "A certified regular main does not preclude deliberately assigned halal sides, swaps, extras or separate preparations.",
+  "No invented halal production: an unnamed requirement stays visibly unresolved until the kitchen names the dish.",
+  "Incomplete meals still save; unresolved requirements, warnings and safety protections are kept.",
+  "A suggestion and a confirmed operational decision are different things."
  ]
 }
