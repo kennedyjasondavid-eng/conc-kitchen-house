@@ -8,7 +8,6 @@ Name no resident, room, staff member or contact here. This repository is public.
 
 | # | Question | Needed by | Recommendation | State |
 |---|---|---|---|---|
-| 36 | **What "preparation time" means** on a plating sheet (Decisions 31; design P2). | B30b | When the copy was printed or downloaded ("Printed …"); the service it is for is printed beside it. Built on this lean, unmerged. | Open (2026-12-16) |
 | 37 | **An unconfirmed copy** (design P3): when the list check fails, may the sheet still be printed? | B30b | Yes, after one ask, with "LIST NOT CONFIRMED … confirm rooms with the shift lead before serving" in words on every page; the station pack names the approved fallback (O10). A computer without a key never claims a match. Built on this lean, unmerged. | Open (2026-12-16) |
 | 38 | **Ctrl+P** (design P4): the browser's own print cannot wait for a check. | B30b | It prints the last confirmation with its time and "not checked at print: use Print Sheet to check first". Built on this lean, unmerged. | Open (2026-12-16) |
 | 39 | **Label sheets** (design P5): the Avery labels have no room for a line. | B30b | The list check and print time go in each label page's top margin, never on a label. Built on this lean, unmerged. | Open (2026-12-16) |
