@@ -84,7 +84,7 @@ This is the same base as C10e: a base recipe makes 100 portions, a kitchen delib
 - **Recipe "Garden Chowder"** (id `garden-chowder`).
   - Recipe yield: 100 portions.
   - **The correction** is made to the recipe itself: the CODEX recipe, through a data edition within RF1b, as C10f was. It adds a 2 lb butter row, a roux step in step 3 and **Milk**. Nothing else changes.
-  - Under Q3 the correction is settled against the Library copy before it ships (Q-J: Pages fails loudly while that settlement is owed).
+  - Under Q3 the correction is settled against the Library copy before it ships (Quiet Library plan Q3: Pages reports an owed shared save).
   - If a lead edits the Library copy directly instead, nothing has to be settled. The "Where this correction goes" receipt and DOOR's list (§5) still apply.
 - **The CONC Library copy (Kitchen yield, a deliberate choice).**
   - A lead keeps 120 portions.
@@ -224,7 +224,7 @@ Who answers, and where. "Kept" means it survives the edit without a question.
    - With it: a changed row asks one question rather than reopening the yield whole (rows 4 and 5), which needs a stored base version.
    - *Lean: yes, designed with C10e's terms; built only after the first slice.*
 4. **Hand ticks when a typed dish is linked** (safety input).
-   - Today, linking keeps only Mushroom, Beans and word-found ticks. Should linking keep every hand tick, as the walk-through's meal ticks already do (21419)?
+   - Today, linking keeps only Mushroom, Beans and word-found ticks. Should linking keep every hand tick on the slot, in the way the walk-through already keeps meal ticks add-only (21419)?
    - *Lean: yes (add-only); the first slice only shows the drop.*
 5. **Remembering "Not this recipe"** (new stored answer).
    - Should DOOR keep that answer against the dish's words, and ask again only when they change?
@@ -240,12 +240,13 @@ Each of these is a proposal. None is a new rule until Jason rules.
 - Every linked slot where `doorSlotRecipeChanged` names a family.
 - Every name-only link.
 - Every typed lunch or dinner dish, with labelled suggestions of the CODEX kind (reason shown, diet rails kept). Each shows what linking would add and drop first.
-- **One recipe-list line:** for each linked recipe, whether DOOR's recipe list names every family the CONC Library copy does (both are files DOOR already reads). If the list itself lacks a family, the link and `doorSlotRecipeChanged` both miss it (§3), so this line is the only one of these checks that could see that.
+- **One recipe-list line:** for each linked recipe, whether DOOR's built recipe list names every family in DOOR's own copy of the public Library file (`library_public.json`, fetched at 1710, kept copy at 2006). The line also says which copy was read: live, or kept from what time. DOOR builds its list by laying that copy over the CODEX list (`doorOverlaySharedRecipes`, used at 1936). So this line catches an overlay that did not apply, such as a name that did not match or a skipped record.
 
 **What it can and cannot see.**
 - It can see an addition that reached DOOR's recipe list but not a slot.
-- It can see a list that disagrees with the Library copy.
-- It cannot see a family missing from the Library copy itself, or one that never reached the CONC Library.
+- It can see an overlay that did not apply.
+- It shows, but cannot judge, a Library copy that is a kept, possibly stale, copy.
+- It cannot see a public Library file not yet rebuilt after a Library save, a family missing from the Library copy itself, or a correction that never reached the CONC Library. Slice 2 reads the CONC Library from CODEX's side.
 - When Main's investigation names today's cause, check this slice against it before building.
 
 **Its actions.** Only the existing ones: **Add them**, and **Link** through the existing `slotSelect` refusals. "Not now" is session-only.
