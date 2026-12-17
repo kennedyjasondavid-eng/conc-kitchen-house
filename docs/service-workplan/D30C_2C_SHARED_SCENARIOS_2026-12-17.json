@@ -1,0 +1,2266 @@
+{
+ "_about": "D30c slice 2c shared scenarios (S19 onward) for EXPO #745 (Session F3), through Jason. Invented data only. Each meal was saved through DOOR's own Edit Menu Save on DOOR main 1144fc0 (DOOR #397 merged; tree identical to the approved 8a99cd9), except S26u, stored directly to show a second creation path. Each entry gives the meal before, the supervisor's action, the saved dinner fields, the plating sheet (seats, plate lines, each resident's row, CHECK BEFORE SERVING boxes), routing_by_meal (Halal, _components) and production against intended recipients (a resident whose row says 'Do not serve the <dish>' is counted but not meant to eat it). Residents: R101 and R102 Regular; R301 Halal; R302 Halal + GF; R303 Halal + No Dairy (on the vegan plate, whose shared side carries dairy: a Decisions 74 symptom); R305 Halal + GF, anaphylactic. 'expect' is Main's reading for EXPO and HUB, for F3 to confirm or dispute. S5b's corrected output follows the separate S5b wording slice. Produced 2026-12-17 by Main.",
+ "doorHead": "1144fc0",
+ "_principles": [
+  "DOOR determines what is served; EXPO consumes it; HUB presents.",
+  "No invented halal production; EXPO reads DOOR's facts, never its words, to decide a halal job.",
+  "A resident-specific UNRESOLVED row identifies an unsuitable dish; it does not establish what the resident will receive (Decisions 74).",
+  "Warning fatigue: no new interruptions where the plate is already safe."
+ ],
+ "scenarios": [
+  {
+   "id": "S19",
+   "intention": "Certified meal: the rice swapped for a halal couscous, answered as wheat (R302 conflict)",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 1,
+   "day": "MONDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "starch_halal": {
+     "mode": "swap",
+     "manual": "Gate Halal Couscous",
+     "flags": {
+      "hasGluten": true
+     },
+     "declared": true
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true,
+      "lines": {
+       "halal": {
+        "mode": "swap",
+        "manual": "Gate Halal Couscous",
+        "flags": {
+         "hasGluten": true
+        },
+        "declared": true
+       }
+      }
+     }
+    },
+    "dinner_halal": "Gate Beef Meatballs, Gate Halal Couscous",
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:00.332Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Butter Rice",
+    "seats": {
+     "R303": "vegan",
+     "R301": "halal",
+     "R302": "halal",
+     "R101": "regular",
+     "R102": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls | CONTAINS: BEANS, DAIRY",
+     "Special Meal 2 (Halal)": "Gate Beef Meatballs, Gate Halal Couscous | CONTAINS: BEEF, WHEAT"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     },
+     "R302": {
+      "restriction": "Halal, GF",
+      "instruction": "UNRESOLVED — Do not serve the Gate Halal Couscous (wheat). Supervisor to confirm an alternative before service.",
+      "red": true
+     }
+    },
+    "checks": []
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Halal": 2,
+    "Regular": 3,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Beef Meatballs": 5,
+     "Gate Halal Couscous": 2,
+     "Gate Butter Rice": 3
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Halal Couscous": {
+     "counted": 2,
+     "withheldRooms": [
+      "R302"
+     ],
+     "intended": 1
+    },
+    "Gate Butter Rice": {
+     "counted": 3,
+     "withheldRooms": [],
+     "intended": 3
+    }
+   },
+   "expect": "EXPO: one halal couscous job sized to DOOR's count (2) and no halal rice; HUB: the couscous card. Production versus recipients: DOOR counts R302 for the couscous while the sheet withholds it from R302 (counted 2, intended 1); for Decisions 74, no EXPO change proposed."
+  },
+  {
+   "id": "S20",
+   "intention": "Certified meal: the rice swapped for a halal couscous nobody answered",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 1,
+   "day": "TUESDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "starch_halal": {
+     "mode": "swap",
+     "manual": "Gate Halal Couscous",
+     "flags": {}
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true,
+      "lines": {
+       "halal": {
+        "mode": "swap",
+        "manual": "Gate Halal Couscous",
+        "flags": {}
+       }
+      }
+     }
+    },
+    "dinner_halal": "Gate Beef Meatballs, Gate Halal Couscous",
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:00.485Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Butter Rice",
+    "seats": {
+     "R303": "vegan",
+     "R301": "halal",
+     "R302": "halal",
+     "R101": "regular",
+     "R102": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls | CONTAINS: BEANS, DAIRY",
+     "Special Meal 2 (Halal)": "Gate Beef Meatballs, Gate Halal Couscous | CONTAINS: BEEF"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     },
+     "R302": {
+      "restriction": "Halal, GF",
+      "instruction": "UNRESOLVED — Do not serve the Gate Halal Couscous until the supervisor confirms it meets the gluten-free requirement.",
+      "red": true
+     }
+    },
+    "checks": [
+     "CHECK BEFORE SERVING: DAIRY — not confirmedGate Halal Couscous: allergens not verified"
+    ]
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Halal": 2,
+    "Regular": 3,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Beef Meatballs": 5,
+     "Gate Halal Couscous": 2,
+     "Gate Butter Rice": 3
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Halal Couscous": {
+     "counted": 2,
+     "withheldRooms": [
+      "R302"
+     ],
+     "intended": 1
+    },
+    "Gate Butter Rice": {
+     "counted": 3,
+     "withheldRooms": [],
+     "intended": 3
+    }
+   },
+   "expect": "As S19, the couscous typed and unanswered: EXPO follows the ruled rule for a typed box with no exact recipe ('Needs a plan'); the sheet withholds it from R302 until confirmed (counted 2, intended 1). DOOR's check box leads with DAIRY carried from the replaced rice (Decisions 74)."
+  },
+  {
+   "id": "S21",
+   "intention": "Certified meal: a halal extra (wheat naan, answered) beside the shared rice",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 1,
+   "day": "WEDNESDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "halalextras": {
+     "manual": "Gate Halal Naan",
+     "flags": {
+      "hasGluten": true
+     },
+     "declared": true
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "halalextras": {
+      "manual": "Gate Halal Naan",
+      "flags": {
+       "hasGluten": true
+      },
+      "declared": true
+     }
+    },
+    "dinner_halal": "Gate Beef Meatballs, Gate Butter Rice, Gate Halal Naan",
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:00.626Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Butter Rice",
+    "seats": {
+     "R303": "vegan",
+     "R301": "halal",
+     "R101": "regular",
+     "R102": "regular",
+     "R302": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls | CONTAINS: BEANS, DAIRY",
+     "Special Meal 2 (Halal)": "Gate Beef Meatballs, Gate Butter Rice, Gate Halal Naan | CONTAINS: BEEF, DAIRY, WHEAT"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     }
+    },
+    "checks": []
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Halal": 1,
+    "Regular": 4,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Beef Meatballs": 5,
+     "Gate Butter Rice": 5,
+     "Gate Halal Naan": 1
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Butter Rice": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Halal Naan": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    }
+   },
+   "expect": "EXPO: one halal naan job (count 1, R301); rice shared. R302 stays on the regular plate."
+  },
+  {
+   "id": "S22",
+   "intention": "Certified meal: a halal extra nobody answered",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 1,
+   "day": "THURSDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "halalextras": {
+     "manual": "Gate Halal Naan",
+     "flags": {}
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "halalextras": {
+      "manual": "Gate Halal Naan",
+      "flags": {}
+     }
+    },
+    "dinner_halal": "Gate Beef Meatballs, Gate Butter Rice, Gate Halal Naan",
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:00.772Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Butter Rice",
+    "seats": {
+     "R303": "vegan",
+     "R301": "halal",
+     "R101": "regular",
+     "R102": "regular",
+     "R302": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls | CONTAINS: BEANS, DAIRY",
+     "Special Meal 2 (Halal)": "Gate Beef Meatballs, Gate Butter Rice, Gate Halal Naan | CONTAINS: BEEF, DAIRY"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     }
+    },
+    "checks": [
+     "CHECK BEFORE SERVING: Gate Halal Naan — allergens not verified"
+    ]
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Halal": 1,
+    "Regular": 4,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Beef Meatballs": 5,
+     "Gate Butter Rice": 5,
+     "Gate Halal Naan": 1
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Butter Rice": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Halal Naan": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    }
+   },
+   "expect": "As S21, the naan typed and unanswered ('Needs a plan' per the ruled rule); DOOR's check box names it."
+  },
+  {
+   "id": "S23",
+   "intention": "Certified meal: the rice left off the halal plate",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 1,
+   "day": "FRIDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "starch_halal": {
+     "mode": "none"
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true,
+      "lines": {
+       "halal": {
+        "mode": "none"
+       }
+      }
+     }
+    },
+    "dinner_halal": "Gate Beef Meatballs",
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:00.908Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Butter Rice",
+    "seats": {
+     "R303": "vegan",
+     "R301": "halal",
+     "R302": "halal",
+     "R101": "regular",
+     "R102": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls | CONTAINS: BEANS, DAIRY",
+     "Special Meal 2 (Halal)": "Gate Beef Meatballs | CONTAINS: BEEF"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     },
+     "R302": {
+      "restriction": "Halal, GF",
+      "instruction": "",
+      "red": false
+     }
+    },
+    "checks": []
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Halal": 2,
+    "Regular": 3,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Beef Meatballs": 5,
+     "Gate Butter Rice": 3
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Butter Rice": {
+     "counted": 3,
+     "withheldRooms": [],
+     "intended": 3
+    }
+   },
+   "expect": "No halal job; the rice count excludes the halal residents (3)."
+  },
+  {
+   "id": "S24",
+   "intention": "Certified meal: a pork extra chosen in the halal boxes",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 1,
+   "day": "SATURDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "halalextras": {
+     "manual": "Gate Bacon Bits",
+     "flags": {
+      "hasPork": true
+     },
+     "declared": true
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "halalextras": {
+      "manual": "Gate Bacon Bits",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     }
+    },
+    "dinner_halal": "Gate Beef Meatballs, Gate Butter Rice, Gate Bacon Bits",
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:01.036Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Butter Rice",
+    "seats": {
+     "R303": "vegan",
+     "R101": "regular",
+     "R102": "regular",
+     "R301": "regular",
+     "R302": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls | CONTAINS: BEANS, DAIRY"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     }
+    },
+    "checks": []
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Regular": 5,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Beef Meatballs": 5,
+     "Gate Butter Rice": 5
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Butter Rice": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    }
+   },
+   "expect": "F3 3e19d092: no halal job or card for the pork-ticked extra; the quiet 'plate-item-line-left-out' row (why: pork). DOOR seats nobody on it and routing carries no Halal slot, but DOOR's saved halal words name the bacon bits."
+  },
+  {
+   "id": "S25",
+   "intention": "Certified meal: the rice swapped for a pork dish on the halal plate",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 2,
+   "day": "SUNDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "starch_halal": {
+     "mode": "swap",
+     "manual": "Gate Pork Fried Rice",
+     "flags": {
+      "hasPork": true
+     },
+     "declared": true
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true,
+      "lines": {
+       "halal": {
+        "mode": "swap",
+        "manual": "Gate Pork Fried Rice",
+        "flags": {
+         "hasPork": true
+        },
+        "declared": true
+       }
+      }
+     }
+    },
+    "dinner_halal": "Gate Beef Meatballs, Gate Pork Fried Rice",
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:01.160Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Butter Rice",
+    "seats": {
+     "R303": "vegan",
+     "R101": "regular",
+     "R102": "regular",
+     "R301": "regular",
+     "R302": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls | CONTAINS: BEANS, DAIRY"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     }
+    },
+    "checks": []
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Regular": 5,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Beef Meatballs": 5,
+     "Gate Butter Rice": 5
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    },
+    "Gate Butter Rice": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    }
+   },
+   "expect": "As S24 for a pork-ticked swap: no halal job; the regular rice stays planned. DOOR's saved halal words name the pork fried rice."
+  },
+  {
+   "id": "S26",
+   "intention": "Pork meal with a separate halal main: a pork extra chosen in the halal boxes",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 2,
+   "day": "MONDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Pork Chop, Gate Butter Rice",
+    "dinner_mainItem": "Gate Pork Chop",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_halal": "Gate Halal Chicken, Gate Butter Rice",
+    "dinner_mainAlt": "Gate Halal Chicken",
+    "dinner_flags": {
+     "hasPork": true,
+     "hasDairy": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Chop",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "mainalt": {
+      "manual": "Gate Halal Chicken",
+      "flags": {
+       "hasChicken": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "halalextras": {
+     "manual": "Gate Bacon Bits",
+     "flags": {
+      "hasPork": true
+     },
+     "declared": true
+    }
+   },
+   "saved": {
+    "dinner": "Gate Pork Chop, Gate Butter Rice",
+    "dinner_mainItem": "Gate Pork Chop",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": true,
+     "hasBeef": false,
+     "hasChicken": true,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": false,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_halal": "Gate Halal Chicken, Gate Butter Rice, Gate Bacon Bits",
+    "dinner_mainAlt": "Gate Halal Chicken",
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Chop",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "mainalt": {
+      "manual": "Gate Halal Chicken",
+      "flags": {
+       "hasChicken": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "halalextras": {
+      "manual": "Gate Bacon Bits",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     }
+    },
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Pork Chop, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasPork": true,
+       "hasDairy": true
+      },
+      "_mainItem": "Gate Pork Chop",
+      "_mainAlt": "Gate Halal Chicken",
+      "_sides": "Gate Butter Rice",
+      "_halal": "Gate Halal Chicken, Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Pork Chop",
+        "flags": {
+         "hasPork": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "mainalt": {
+        "manual": "Gate Halal Chicken",
+        "flags": {
+         "hasChicken": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:01.308Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Pork Chop, Gate Butter Rice",
+    "seats": {
+     "R301": "halal",
+     "R302": "halal",
+     "R303": "halal",
+     "R305": "halal",
+     "R101": "regular",
+     "R102": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Halal)": "Gate Halal Chicken, Gate Butter Rice, Gate Bacon Bits | CONTAINS: DAIRY, PORK"
+    },
+    "rows": {
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     },
+     "R302": {
+      "restriction": "Halal, GF",
+      "instruction": "",
+      "red": false
+     },
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R305": {
+      "restriction": "Halal, GF",
+      "instruction": "",
+      "red": false
+     }
+    },
+    "checks": [
+     "CHECK BEFORE SERVING: PROCESSED MEAT — not confirmed"
+    ]
+   },
+   "routing": {
+    "Halal": 4,
+    "Regular": 2,
+    "_components": {
+     "Gate Halal Chicken": 4,
+     "Gate Butter Rice": 6,
+     "Gate Bacon Bits": 4,
+     "Gate Pork Chop": 2
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Halal Chicken": {
+     "counted": 4,
+     "withheldRooms": [],
+     "intended": 4
+    },
+    "Gate Butter Rice": {
+     "counted": 6,
+     "withheldRooms": [],
+     "intended": 6
+    },
+    "Gate Bacon Bits": {
+     "counted": 4,
+     "withheldRooms": [],
+     "intended": 4
+    },
+    "Gate Pork Chop": {
+     "counted": 2,
+     "withheldRooms": [],
+     "intended": 2
+    }
+   },
+   "expect": "Decisions 74 lead case (Jason, 2026-12-17): DOOR seats every halal resident (on a pork day the anaphylactic one too) on a plate naming the bacon bits with CONTAINS PORK, no row instruction, and counts 4 bacon bits. F3's interim EXPO rule plans none. No separate guard: the suitability model first, a priority before staff reliance."
+  },
+  {
+   "id": "S26u",
+   "intention": "S26 created another way: the same pork meal and pork halal extra stored directly (as an import or copy path would), never saved through Edit Menu",
+   "createdBy": "stored directly, no Edit Menu save",
+   "week": 2,
+   "day": "WEDNESDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Pork Chop, Gate Butter Rice",
+    "dinner_mainItem": "Gate Pork Chop",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_halal": "Gate Halal Chicken, Gate Butter Rice",
+    "dinner_mainAlt": "Gate Halal Chicken",
+    "dinner_flags": {
+     "hasPork": true,
+     "hasDairy": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Chop",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "mainalt": {
+      "manual": "Gate Halal Chicken",
+      "flags": {
+       "hasChicken": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "halalextras": {
+      "manual": "Gate Bacon Bits",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {},
+   "saved": {
+    "dinner": "Gate Pork Chop, Gate Butter Rice",
+    "dinner_mainItem": "Gate Pork Chop",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasPork": true,
+     "hasDairy": true
+    },
+    "dinner_altMealsNone": true,
+    "dinner_halal": "Gate Halal Chicken, Gate Butter Rice",
+    "dinner_mainAlt": "Gate Halal Chicken",
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Chop",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "mainalt": {
+      "manual": "Gate Halal Chicken",
+      "flags": {
+       "hasChicken": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "halalextras": {
+      "manual": "Gate Bacon Bits",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Pork Chop, Gate Butter Rice",
+    "seats": {
+     "R301": "halal",
+     "R302": "halal",
+     "R303": "halal",
+     "R305": "halal",
+     "R101": "regular",
+     "R102": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Halal)": "Gate Halal Chicken, Gate Butter Rice | CONTAINS: DAIRY, PORK"
+    },
+    "rows": {
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     },
+     "R302": {
+      "restriction": "Halal, GF",
+      "instruction": "",
+      "red": false
+     },
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R305": {
+      "restriction": "Halal, GF",
+      "instruction": "",
+      "red": false
+     }
+    },
+    "checks": [
+     "CHECK BEFORE SERVING: PROCESSED MEAT — not confirmed"
+    ]
+   },
+   "routing": {
+    "Halal": 4,
+    "Regular": 2,
+    "_components": {
+     "Gate Halal Chicken": 4,
+     "Gate Butter Rice": 6,
+     "Gate Pork Chop": 2
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Halal Chicken": {
+     "counted": 4,
+     "withheldRooms": [],
+     "intended": 4
+    },
+    "Gate Butter Rice": {
+     "counted": 6,
+     "withheldRooms": [],
+     "intended": 6
+    },
+    "Gate Pork Chop": {
+     "counted": 2,
+     "withheldRooms": [],
+     "intended": 2
+    }
+   },
+   "expect": "The same meal created another way: the plate line and the routing omit the bacon bits, while the plate still says CONTAINS PORK. Equivalent meals take different operational meanings by creation path (Jason, 2026-12-17: establish this in Decisions 74)."
+  },
+  {
+   "id": "S27",
+   "intention": "Control: a certified meal with no halal dishes of its own, a side edited",
+   "createdBy": "DOOR Edit Menu Save",
+   "week": 2,
+   "day": "TUESDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Beef Meatballs, Gate Butter Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasBeef": true,
+     "hasDairy": true,
+     "halalCertifiedMeat": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {
+    "starch": {
+     "manual": "Gate Garlic Rice",
+     "flags": {
+      "hasDairy": true
+     },
+     "declared": true
+    }
+   },
+   "saved": {
+    "dinner": "Gate Beef Meatballs, Gate Garlic Rice",
+    "dinner_mainItem": "Gate Beef Meatballs",
+    "dinner_sides": "Gate Garlic Rice",
+    "dinner_veg": "Gate Bean Balls, Gate Garlic Rice",
+    "dinner_flags": {
+     "hasGluten": false,
+     "hasDairy": true,
+     "hasEgg": false,
+     "hasFish": false,
+     "hasPeanuts": false,
+     "hasSoy": false,
+     "hasTreeNuts": false,
+     "hasSesame": false,
+     "hasMustard": false,
+     "hasShellfish": false,
+     "hasSulphites": false,
+     "hasPork": false,
+     "hasBeef": true,
+     "hasChicken": false,
+     "hasTurkey": false,
+     "isSpicy": false,
+     "isCarb": true,
+     "halalCertifiedMeat": true,
+     "hasProcessedMeat": false,
+     "hasBeans": false,
+     "hasMushroom": false,
+     "hasCoconut": false,
+     "hasNightshades": false,
+     "hasBrassicas": false,
+     "hasCorn": false
+    },
+    "dinner_altMealsNone": true,
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Beef Meatballs",
+      "flags": {
+       "hasBeef": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Garlic Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     }
+    },
+    "dinner_softAlt": "",
+    "dinner_altMeals": [],
+    "dinner_gfAlt": "",
+    "dinner_diabeticAlt": "",
+    "dinner_noDairyAlt": "",
+    "dinner_noEggAlt": "",
+    "dinner_blandAlt": "",
+    "dinner_noProcessedAlt": "",
+    "dinner_noPorkAlt": "",
+    "dinner_original": {
+     "meal": {
+      "": "Gate Beef Meatballs, Gate Butter Rice",
+      "_veg": "Gate Bean Balls",
+      "_flags": {
+       "hasBeef": true,
+       "hasDairy": true,
+       "halalCertifiedMeat": true
+      },
+      "_mainItem": "Gate Beef Meatballs",
+      "_sides": "Gate Butter Rice",
+      "_altMealsNone": true,
+      "_slots": {
+       "main": {
+        "manual": "Gate Beef Meatballs",
+        "flags": {
+         "hasBeef": true
+        },
+        "declared": true
+       },
+       "starch": {
+        "manual": "Gate Butter Rice",
+        "flags": {
+         "hasDairy": true
+        },
+        "declared": true
+       },
+       "veganalt": {
+        "manual": "Gate Bean Balls",
+        "flags": {
+         "hasBeans": true
+        },
+        "declared": true
+       }
+      },
+      "_anaphAlt": "Gate Plain Chicken and Rice"
+     },
+     "at": "2026-12-20T10:00:01.484Z",
+     "by": "QA",
+     "how": "Edit Menu"
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Beef Meatballs, Gate Garlic Rice",
+    "seats": {
+     "R303": "vegan",
+     "R101": "regular",
+     "R102": "regular",
+     "R301": "regular",
+     "R302": "regular",
+     "R305": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Vegan / Vegetarian)": "Gate Bean Balls, Gate Garlic Rice | CONTAINS: BEANS, DAIRY"
+    },
+    "rows": {
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     }
+    },
+    "checks": []
+   },
+   "routing": {
+    "Vegan / Vegetarian": 1,
+    "Regular": 5,
+    "_components": {
+     "Gate Bean Balls": 1,
+     "Gate Garlic Rice": 6,
+     "Gate Beef Meatballs": 5
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Bean Balls": {
+     "counted": 1,
+     "withheldRooms": [],
+     "intended": 1
+    },
+    "Gate Garlic Rice": {
+     "counted": 6,
+     "withheldRooms": [],
+     "intended": 6
+    },
+    "Gate Beef Meatballs": {
+     "counted": 5,
+     "withheldRooms": [],
+     "intended": 5
+    }
+   },
+   "expect": "Control: nothing halal-specific; halal residents eat the regular plate."
+  }
+ ]
+}
