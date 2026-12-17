@@ -16,18 +16,51 @@ A portable checkpoint from Main 6, which took over from `HOUSE_MAIN_CHECKPOINT_2
 ## Next
 1. Done this session: #398 merged and verified, and the archive edition written (its EXPO entry leads with F3's stale-words before-and-after). No further implementation is commissioned.
 2. **OUTSTANDING: S5b** (Main's, not started, not commissioned; Jason, 2026-12-17: keep it explicitly outstanding). The DOOR wording slice: keep the supervisor's chosen halal words in the halal main box's `displayText`, and never turn inherited text into a choice. Then the corrected S5b output goes to the next EXPO session, which adds the saved meal to EXPO's 2a fixture and confirms one halal job in the supervisor's words ([F3's handoff](https://github.com/kennedyjasondavid-eng/conc-kitchen-expo/pull/745#issuecomment-7803288791) §4). Until then EXPO gives Check in DOOR for S5b (honest wording).
-3. **Decisions 74: the first-principles assessment**, with fresh context, investigation and design only. Its full scope (Decisions.md row 74 and its inputs (a) to (f), the rulings index for 2026-12-16 and 2026-12-17, F3's handoff §5):
+3. **Decisions 74: the first-principles assessment**, with fresh context, investigation and design only. Its full scope is the whole of Decisions.md row 74: its commission inputs, its method and inputs (a) to (f), with the rulings index for 2026-12-16 and 2026-12-17 and F3's handoff §4 and §5. The strands, so none is missed:
    - **Plate composition:** derive each plate from the dishes actually served. Covers the lead case S26 and S26u (control S28), pork on the halal plate, and meals with the same dishes read differently by creation path (words versus boxes). Also the counted-versus-intended gap (S19/S20), halal certification and suitability, and one plate-composition foundation for allergens, dietary needs, routing and production.
    - **Recipe identity and its link to production planning:**
-     - aliases (the retired "beef sausages" alias);
+     - aliases (the "beef sausages" alias, ruled retired as a production authority; the retirement itself is not started);
      - look-alike matching as a planning authority (halal mains now Needs a plan; regular, vegan and side paths still look-alike);
      - DOOR links ignored beside a pork box;
      - divergent planning paths (the Rex lunch path's halal extras; only the first halal main box read without words; leftover halal words on a certified Rex lunch);
      - the frozen CODEX fixture's chicken-al-pastor planner key;
-     - "Use this plan" acceptances of halal look-alikes in shared state.
+     - "Use this plan" acceptances of halal look-alikes in shared state;
+     - a pork box linked by a recipe ID the feed does not know, shown under other words (F3: unresolvable by rule without meat detection).
+   - **Row 74's commission inputs:**
+     - Session F's lamb, goat and veal finding, and the frozen Wk1 THU sausage lunch;
+     - meal ticks that carry the halal plate's meat on pork days;
+     - four separate meat-word readers;
+     - plurals the editor's meat words miss ("Beef Sausage" read as pork where "Beef Sausages" is not; meatballs, tenders, wings);
+     - uncertified beef read as certified by DOOR and not by EXPO, and DOOR's menu reader marking non-pork meat halal-certified unless a halal option exists;
+     - Decisions 73;
+     - D30c 2c's carried items.
+   - **The 2026-12-17 plate-composition symptoms:**
+     - the inherited DAIRY check on the halal plate;
+     - the dairy conflict on the vegan plate;
+     - an UNRESOLVED row that does not establish what the resident receives;
+     - 2b's input that a standing house fallback sets the usual accommodation, not suitability.
+   - **F3's DOOR-side inputs:**
+     - the Oct 5 Wk4 FRI Tandoori box carrying the meal's pork flag;
+     - a typed halal main that Edit Menu leaves out of the words.
+   - **S19/S21:** Main read them as sized to DOOR's count; EXPO gives Needs a plan cards with no amount. The disagreement stands. Sizing from DOOR's counts would be new EXPO work, not commissioned.
    - **Inherited, entered and confirmed facts:** the order-dependent outcomes and four review folds of DOOR #398. Its rules I1–I5 and the exhaustive 500-sequence probe are kept as the testing approach. Carried ticks still print as plain CONTAINS under Change this meal and every-week edits, and a copied dated meal keeps them.
    - **Uncertainty at its source:** the 42 of 56 frozen lunches and dinners with an unanswered typed dish (78 dishes by cause). The 57 kitchen-named plates with no recorded allergens, and why establishing a named plate and its composition are separate exercises. Partly answered plates and the unnamed house default.
-   - **Historical test dependencies:** frozen single-menu records doubling as fixtures for unrelated rules, so a data correction reddens unrelated gates. EXPO has 7 gates on the older Wk4 TUE al pastor record, 2 on the Wk4 FRI Tandoori record and 5 using FROZEN_MENU_HALAL_SETTLED (helper `tests/_door_halal_named.mjs`). DOOR's identity gates switch deliberate sheet changes off. Frozen fixtures as test authority.
+   - **Historical test dependencies:** frozen single-menu records doubling as fixtures for unrelated rules, so a data correction reddens unrelated gates. EXPO has 7 gates on the older Wk4 TUE al pastor record, 2 on the Wk4 FRI Tandoori record and 5 using FROZEN_MENU_HALAL_SETTLED (helper `tests/_door_halal_named.mjs`). Each of those gates now settles its record through DOOR's input, keeping its purpose. The 7 on the al pastor record:
+     - approved_aliases;
+     - board_rules_invariants;
+     - planner_keys_adobo;
+     - promotion_pins;
+     - unverified_roster;
+     - lasagna_sauce_names;
+     - my_changes_by_meal.
+
+     DOOR's identity gates switch deliberate sheet changes off. Frozen fixtures act as test authority. Jason's method (2026-12-16, row 74):
+     - start from INSIGHTS on live versus frozen tests and from HOUSE #241;
+     - sample Glazed Halal Chicken, al pastor, frozen vegetables, lasagna sauce and permanent schedule decisions;
+     - name the kitchen failure each test catches;
+     - vary an unrelated fact on invented inputs, then break the protection and check the test fails;
+     - follow saved-choice drift;
+     - report the smallest justified changes.
    - **Renovation-era assumptions** (Jason's historical context): Reno mode was built against an immovable deadline on a static menu, when hardcoding was explicitly authorised. Recover each decision's scope, circumstances and purpose. Look for local truths that became universal rules and compatibility mechanisms that outlived their purpose: recipe identity, aliases, scheduling, verification, hard pins and per-dish exceptions keyed to one menu's text, word-swap invention and site-wide certification constants (both retired). Aim for multiple menus and kitchens, different preparations sharing familiar names, and deliberately shared production. Preserve operational knowledge and safety protections, and investigate each dependency before recommending removal.
    - **Method:** apply the warning-fatigue lens throughout. Bring before-and-after examples and a sequence of independently reviewable changes. Bring the assessment and proposed direction to Jason before any implementation.
    - **Decisions 75** (dated meals: one mechanism with an optional occasion; Special Meals kept as a kitchen concept) comes later.
