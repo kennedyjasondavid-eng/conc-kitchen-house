@@ -499,6 +499,10 @@ Reducing the load of running production is not the end in itself. It gives super
 
 *Parsnip and potato mash.* Four words on a menu. For Christmas dinner they meant two batches at Bloor, one with butter and milk, the other with olive oil and oat milk. Both had to travel to Rexdale on Thursday for Friday’s dinner. An experienced supervisor could read that menu and picture the work. How much of what they knew could the next supervisor recover from those four words alone?
 
+**The menu is both the conclusion of one process of reasoning and the premise of another.** Before anyone writes those four words, the kitchen has already thought about the people coming to dinner. What would feel familiar? What would mark the occasion? What will meet someone’s medical needs or honour a cultural practice? The menu compresses much of that judgement alongside the work it sets in motion.
+
+Suppose the vegan mash is missing when the van arrives. Leaving the buttered mash off the vegan plate respects one requirement. What will that person get to enjoy with everyone else at Christmas dinner? The reason for making a second batch matters most at the moment someone has to change the plan.
+
 **HOUSE decompresses a menu into the work of a kitchen using the accumulated knowledge of that kitchen.** CODEX describes how to make a dish. DOOR establishes what goes on each plate. EXPO works out the jobs, places and times. HUB gives each person the instructions they need. PROOF draws on the record of what actually happened.
 
 Jason’s ambition for EXPO applies across HOUSE.
@@ -511,6 +515,8 @@ Jason’s ambition for EXPO applies across HOUSE.
 - Lose a distinction the kitchen needs and the system has to guess or leave work out. If two batches become one on the board, the cook can follow every instruction and still leave the vegan plate without its mash.
 
 Keep the smallest set of authoritative facts sufficient to recover the work. When the facts run out, bring the question to the person who can answer it. A useful suggestion can save them time. Only their choice makes it part of the plan.
+
+Trace a meal both ways. From the menu, can the next shift work out what to do? From the finished plate, can we tell whether the person got what the kitchen intended for them? Where judgement is needed, give the person making the call enough context to preserve that purpose.
 
 Before adding machinery, ask what the kitchen has already told us. Before taking it away, ask what the next shift would have to remember.
 
