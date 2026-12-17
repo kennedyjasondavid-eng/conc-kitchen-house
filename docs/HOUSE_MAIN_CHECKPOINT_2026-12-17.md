@@ -8,7 +8,7 @@ A portable checkpoint from the Main session that took over from `HOUSE_MAIN_HAND
 - **Records** (this PR): the register, Decisions 74 inputs, the warning-fatigue ruling (standing) and refinement archive edition 2026-12-17.
 
 ## In flight
-- **EXPO #745 (Session F3):** still a draft, head d5ca548 at the time of writing. It carries the interim rule: no halal job for a halal-line choice DOOR ticks pork. F3 checks it against S19–S28 when they arrive through Jason. It merges with or after #397, on Jason's word.
+- **EXPO #745 (Session F3):** still a draft; F3 is still folding, so check the PR for its current head. It carries the interim rule: no halal job for a halal-line choice DOOR ticks pork. F3 checks it against S19–S28 when they arrive through Jason. It merges with or after #397, on Jason's word.
 - **Decisions 74:** commissioned. Its lead case is pork on the halal plate (S26, S26u, control S28). Investigate together, before further individual fixes:
   - the plate-composition symptoms;
   - meals with the same dishes read differently by creation path (words versus boxes);
