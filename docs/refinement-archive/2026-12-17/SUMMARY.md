@@ -25,13 +25,13 @@ This edition covers the closing of DOOR's halal-plate slice 2c, and what reading
 
 ![After, the couscous typed and never answered: "UNRESOLVED — Do not serve the Gate Halal Couscous until the supervisor confirms it meets the gluten-free requirement." The plate's own CHECK BEFORE SERVING box is unchanged; its DAIRY line is carried from the rice the couscous replaced, one of the symptoms kept for the assessment.](images/r302_after_unanswered.png)
 
-![After, with the halal words also naming a dish that is in no box: the couscous is named, then "Supervisor to confirm the rest of this resident's meal before service."](images/r302_after_pita.png)
+![After, where the halal words also name a dish that is in no box (the words are not shown on the sheet): the couscous is named, then "Supervisor to confirm the rest of this resident's meal before service."](images/r302_after_pita.png)
 
 Seating, counts, the check boxes, anaphylactic protections and Save are unchanged, and nothing new blocks printing or downloading. The Excel sheet says the same words in a red cell. The independent review first said DO NOT SHIP: the new words could drop a note a shared dish still needed, could miss a recipe-linked dish whose label was unchecked, and could name the wrong dish when a shared side caused the conflict. Three rounds of folds and rechecks followed, each smaller, ending in SHIP. Jason approved the final head as food-safety owner. Register D30c.
 
 ## EXPO (Session F3)
 
-EXPO's halal-line rule (EXPO #745) was checked against DOOR #397's meals. One mismatch was found: a pork-ticked dish chosen in a certified meal's halal boxes became an EXPO halal job that no halal resident eats. Jason held #745 for it; F3 built the agreed correction (no halal job for a dish DOOR ticks pork, a quiet note row instead). Still a draft at the time of writing.
+**A pork dish is never planned as halal (EXPO #745, D30c; needed Jason's judgement; a draft at the time of writing).** EXPO's halal-line rule was checked against DOOR #397's meals. One mismatch was found: a pork-ticked dish chosen in a certified meal's halal boxes became an EXPO halal job that no halal resident eats. Jason held #745 for it; F3 built the agreed correction (no halal job for a dish DOOR ticks pork, a quiet note row instead). Still a draft at the time of writing.
 
 ## Kept for the design assessment
 
@@ -41,7 +41,7 @@ Jason asked that these be investigated together, as symptoms of how a plate is c
 - R302 counted toward the couscous the sheet withholds from them: DOOR counts two portions where one resident will eat it (shared scenarios S19–S20).
 - R303, Halal + No Dairy, on a vegan plate whose shared side carries dairy.
 - An UNRESOLVED row identifies an unsuitable dish; it does not establish what the resident will receive.
-- **The lead case:** on a pork or uncertified meal, a pork-ticked dish saved as a halal extra seats every halal resident on a plate saying PORK, and is counted for them. The same meal stored another way names and counts it differently (S26, S26u): equivalent meals can mean different things depending on how they were made. Main's first answer to F3 had missed this, because it probed a meal that had not been saved through Edit Menu; it was corrected the same night. Nothing on the live menu is affected.
+- **The lead case:** on a pork or uncertified meal, a pork-ticked dish saved as a halal extra seats every halal resident on a plate saying PORK, and is counted for them. With the same dishes but halal words that leave the extra out, DOOR neither names nor counts it, yet its CONTAINS still says PORK (S26, S26u, and the control S28): the words and the dish boxes are read for different things, so meals with the same dishes can mean different things depending on how they were made. Main's first answer to F3 had missed this, because it probed a meal that had not been saved through Edit Menu; it was corrected the same night. Nothing on the live menu is affected.
 
 ## What is still open
 

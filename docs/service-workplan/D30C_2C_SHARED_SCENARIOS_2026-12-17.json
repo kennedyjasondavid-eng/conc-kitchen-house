@@ -1,5 +1,5 @@
 {
- "_about": "D30c slice 2c shared scenarios (S19 onward) for EXPO #745 (Session F3), through Jason. Invented data only. Each meal was saved through DOOR's own Edit Menu Save on DOOR main 1144fc0 (DOOR #397 merged; tree identical to the approved 8a99cd9), except S26u, stored directly to show a second creation path. Each entry gives the meal before, the supervisor's action, the saved dinner fields, the plating sheet (seats, plate lines, each resident's row, CHECK BEFORE SERVING boxes), routing_by_meal (Halal, _components) and production against intended recipients (a resident whose row says 'Do not serve the <dish>' is counted but not meant to eat it). Residents: R101 and R102 Regular; R301 Halal; R302 Halal + GF; R303 Halal + No Dairy (on the vegan plate, whose shared side carries dairy: a Decisions 74 symptom); R305 Halal + GF, anaphylactic. 'expect' is Main's reading for EXPO and HUB, for F3 to confirm or dispute. S5b's corrected output follows the separate S5b wording slice. Produced 2026-12-17 by Main.",
+ "_about": "D30c slice 2c shared scenarios (S19 onward) for EXPO #745 (Session F3), through Jason. Invented data only. Each meal was saved through DOOR's own Edit Menu Save on DOOR main 1144fc0 (DOOR #397 merged; tree identical to the approved 8a99cd9), except S26u and S28, stored directly: S26u keeps S26's dish boxes with halal words that omit the extra; S28 is the pork meal with no extra, as a control. Each entry gives the meal before, the supervisor's action, the saved dinner fields, the plating sheet (seats, plate lines, each resident's row, CHECK BEFORE SERVING boxes), routing_by_meal (Halal, _components) and production against intended recipients (a resident whose row says 'Do not serve the <dish>' is counted but not meant to eat it). Residents: R101 and R102 Regular; R301 Halal; R302 Halal + GF; R303 Halal + No Dairy (on the vegan plate, whose shared side carries dairy: a Decisions 74 symptom); R305 Halal + GF, anaphylactic. 'expect' is Main's reading for EXPO and HUB, for F3 to confirm or dispute. S5b's corrected output follows the separate S5b wording slice. Produced 2026-12-17 by Main. Dates are UTC (2026-12-17 UTC is the evening of 16 December in Toronto).",
  "doorHead": "1144fc0",
  "_principles": [
   "DOOR determines what is served; EXPO consumes it; HUB presents.",
@@ -175,7 +175,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:00.332Z",
+     "at": "2026-12-20T10:00:00.277Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -411,7 +411,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:00.485Z",
+     "at": "2026-12-20T10:00:00.416Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -448,7 +448,7 @@
      }
     },
     "checks": [
-     "CHECK BEFORE SERVING: DAIRY — not confirmedGate Halal Couscous: allergens not verified"
+     "CHECK BEFORE SERVING: DAIRY — not confirmed / Gate Halal Couscous: allergens not verified"
     ]
    },
    "routing": {
@@ -651,7 +651,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:00.626Z",
+     "at": "2026-12-20T10:00:00.546Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -876,7 +876,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:00.772Z",
+     "at": "2026-12-20T10:00:00.680Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -1103,7 +1103,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:00.908Z",
+     "at": "2026-12-20T10:00:00.802Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -1333,7 +1333,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:01.036Z",
+     "at": "2026-12-20T10:00:00.929Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -1386,7 +1386,7 @@
      "intended": 5
     }
    },
-   "expect": "F3 3e19d092: no halal job or card for the pork-ticked extra; the quiet 'plate-item-line-left-out' row (why: pork). DOOR seats nobody on it and routing carries no Halal slot, but DOOR's saved halal words name the bacon bits."
+   "expect": "EXPO #745 (Session F3; the rule since 3e19d092, head d5ca548 at the time of writing): no halal job or card for the pork-ticked extra; one quiet 'plate-item-line-left-out' row (why: pork). DOOR seats nobody on it and routing carries no Halal slot, but DOOR's saved halal words name the bacon bits."
   },
   {
    "id": "S25",
@@ -1555,7 +1555,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:01.160Z",
+     "at": "2026-12-20T10:00:01.061Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -1797,7 +1797,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:01.308Z",
+     "at": "2026-12-20T10:00:01.208Z",
      "by": "QA",
      "how": "Edit Menu"
     }
@@ -1873,11 +1873,11 @@
      "intended": 2
     }
    },
-   "expect": "Decisions 74 lead case (Jason, 2026-12-17): DOOR seats every halal resident (on a pork day the anaphylactic one too) on a plate naming the bacon bits with CONTAINS PORK, no row instruction, and counts 4 bacon bits. F3's interim EXPO rule plans none. No separate guard: the suitability model first, a priority before staff reliance."
+   "expect": "Decisions 74 lead case (Jason, 2026-12-17): DOOR seats every halal resident (on a pork day the anaphylactic one too) on a plate naming the bacon bits with CONTAINS PORK; no row warns of the pork; DOOR counts 4 bacon bits. R303 (Halal + No Dairy) is on this plate saying DAIRY with only 'No dairy', the same kind of conflict as on the vegan plate. EXPO #745 plans no bacon bits (F3's interim rule). 'intended' here is mechanical (counted less withheld rows): nobody is meant to eat a pork dish on the halal plate. No separate guard: the suitability model first, a priority before staff reliance."
   },
   {
    "id": "S26u",
-   "intention": "S26 created another way: the same pork meal and pork halal extra stored directly (as an import or copy path would), never saved through Edit Menu",
+   "intention": "S26's dish boxes with the halal words stored without the bacon bits, never saved through Edit Menu",
    "createdBy": "stored directly, no Edit Menu save",
    "week": 2,
    "day": "WEDNESDAY",
@@ -2050,7 +2050,168 @@
      "intended": 2
     }
    },
-   "expect": "The same meal created another way: the plate line and the routing omit the bacon bits, while the plate still says CONTAINS PORK. Equivalent meals take different operational meanings by creation path (Jason, 2026-12-17: establish this in Decisions 74)."
+   "expect": "Same dish boxes as S26, but the halal words stored without the bacon bits (no Edit Menu save to rebuild them; whether a real import or copy path stores meals this way is for Decisions 74 to establish). DOOR reads the words for the plate line and the routing (no bacon bits named or counted) and the boxes for CONTAINS (PORK, which the control S28 shows comes from the bacon bits): the same dishes read two ways."
+  },
+  {
+   "id": "S28",
+   "intention": "Control for S26 and S26u: the same pork meal with no halal extra, stored directly",
+   "createdBy": "stored directly, no Edit Menu save",
+   "week": 2,
+   "day": "THURSDAY",
+   "meal": "dinner",
+   "before": {
+    "dinner": "Gate Pork Chop, Gate Butter Rice",
+    "dinner_mainItem": "Gate Pork Chop",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_halal": "Gate Halal Chicken, Gate Butter Rice",
+    "dinner_mainAlt": "Gate Halal Chicken",
+    "dinner_flags": {
+     "hasPork": true,
+     "hasDairy": true
+    },
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_altMealsNone": true,
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Chop",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "mainalt": {
+      "manual": "Gate Halal Chicken",
+      "flags": {
+       "hasChicken": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "supervisorActs": {},
+   "saved": {
+    "dinner": "Gate Pork Chop, Gate Butter Rice",
+    "dinner_mainItem": "Gate Pork Chop",
+    "dinner_sides": "Gate Butter Rice",
+    "dinner_veg": "Gate Bean Balls",
+    "dinner_flags": {
+     "hasPork": true,
+     "hasDairy": true
+    },
+    "dinner_altMealsNone": true,
+    "dinner_halal": "Gate Halal Chicken, Gate Butter Rice",
+    "dinner_mainAlt": "Gate Halal Chicken",
+    "dinner_anaphAlt": "Gate Plain Chicken and Rice",
+    "dinner_slots": {
+     "main": {
+      "manual": "Gate Pork Chop",
+      "flags": {
+       "hasPork": true
+      },
+      "declared": true
+     },
+     "starch": {
+      "manual": "Gate Butter Rice",
+      "flags": {
+       "hasDairy": true
+      },
+      "declared": true
+     },
+     "mainalt": {
+      "manual": "Gate Halal Chicken",
+      "flags": {
+       "hasChicken": true
+      },
+      "declared": true
+     },
+     "veganalt": {
+      "manual": "Gate Bean Balls",
+      "flags": {
+       "hasBeans": true
+      },
+      "declared": true
+     }
+    }
+   },
+   "platingSheet": {
+    "regularMeal": "Gate Pork Chop, Gate Butter Rice",
+    "seats": {
+     "R301": "halal",
+     "R302": "halal",
+     "R303": "halal",
+     "R305": "halal",
+     "R101": "regular",
+     "R102": "regular"
+    },
+    "plates": {
+     "Special Meal 1 (Halal)": "Gate Halal Chicken, Gate Butter Rice | CONTAINS: DAIRY"
+    },
+    "rows": {
+     "R301": {
+      "restriction": "Halal",
+      "instruction": "",
+      "red": false
+     },
+     "R302": {
+      "restriction": "Halal, GF",
+      "instruction": "",
+      "red": false
+     },
+     "R303": {
+      "restriction": "Halal, No Dairy",
+      "instruction": "No dairy",
+      "red": false
+     },
+     "R305": {
+      "restriction": "Halal, GF",
+      "instruction": "",
+      "red": false
+     }
+    },
+    "checks": []
+   },
+   "routing": {
+    "Halal": 4,
+    "Regular": 2,
+    "_components": {
+     "Gate Halal Chicken": 4,
+     "Gate Butter Rice": 6,
+     "Gate Pork Chop": 2
+    }
+   },
+   "productionVsRecipients": {
+    "Gate Halal Chicken": {
+     "counted": 4,
+     "withheldRooms": [],
+     "intended": 4
+    },
+    "Gate Butter Rice": {
+     "counted": 6,
+     "withheldRooms": [],
+     "intended": 6
+    },
+    "Gate Pork Chop": {
+     "counted": 2,
+     "withheldRooms": [],
+     "intended": 2
+    }
+   },
+   "expect": "Control for S26 and S26u: the pork meal with no halal extra. The halal plate reads CONTAINS: DAIRY, no PORK, no check box; halal residents seated as in S26."
   },
   {
    "id": "S27",
@@ -2207,7 +2368,7 @@
       },
       "_anaphAlt": "Gate Plain Chicken and Rice"
      },
-     "at": "2026-12-20T10:00:01.484Z",
+     "at": "2026-12-20T10:00:01.409Z",
      "by": "QA",
      "how": "Edit Menu"
     }
