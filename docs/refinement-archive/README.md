@@ -17,6 +17,10 @@ Each edition has a Markdown file, which is the source, and a PDF made from it fo
 | 2026-12-16 (3) | [Markdown](2026-12-16-3/SUMMARY.md) · [PDF](2026-12-16-3/SUMMARY.pdf) | The evening's halal-plate work from the Christmas case: a cleared halal dish stays cleared and the halal words follow the dishes; a certified main's halal plate gets its own sides, seating only residents it suits; reading the output as the person who acts on it; EXPO's invented halal dishes retired (DOOR: one merged, one awaiting approval). | 2 | 2 | 0 | 0 | 4 |
 | 2026-12-17 | [Markdown](2026-12-17/SUMMARY.md) · [PDF](2026-12-17/SUMMARY.pdf) | Closing DOOR's halal-plate slice 2c: a resident the halal plate does not suit is told, in a red row, what to hold back and that the supervisor decides; warnings counted across a day; four plate-composition symptoms and a pork-on-the-halal-plate case kept together for the design assessment; EXPO's pork mismatch held and corrected in draft. | 1 | 0 | 0 | 0 | 1 |
 
+## Historical design reference
+
+[December 14, 2026 · Before and after](2026-12-14-gallery/README.md) collects 24 studies of everyday work and 12 of recovery when something goes wrong. These proposals are separate from the editions documenting shipped changes. Review the current workflow first, then consult the gallery for ideas.
+
 ## Adding an edition
 
 At a natural stopping point (a batch of refinements finished, or a session handing over), the main session writes a new edition. It is a retrospective of that period, not a report for every slice.
