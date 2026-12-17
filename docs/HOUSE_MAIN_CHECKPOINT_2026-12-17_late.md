@@ -8,7 +8,7 @@ A portable checkpoint from Main 6, which took over from `HOUSE_MAIN_CHECKPOINT_2
 - **Records:** HOUSE #246 (the three 2b rulings, Decisions 75 on dated meals), and this record PR (later rulings, Decisions 74 evidence, register).
 
 ## In flight
-- **DOOR #398:** awaiting Jason's approval as food-safety owner at its final reviewed and tested head (the register names it). Every slice independently reviewed and every fold rechecked; the latest full browser lane and CI are in the PR description. Merge on Jason's word only; B must not reach staff after the tick removal, which one merge guarantees.
+- **DOOR #398:** awaiting Jason's approval as food-safety owner at its final reviewed and tested head, 978c350 (the register names it; a later head only if re-folded). Every slice independently reviewed and every fold rechecked. Before asking for approval, Main runs the full browser lane at that head, confirms GitHub CI, and rewrites the PR description to that head (it described 05e5330 until then). Merge on Jason's word only; B must not reach staff after the tick removal, which one merge guarantees.
 - **EXPO #745 (F3):** held for F3's ruling 3 correction (a typed dish with no established recipe identity gets Needs a plan, never a look-alike production chain). S19/S21 sizing stays out of #745. F3 is also investigating the "beef sausages" alias read-only.
 
 ## Next
