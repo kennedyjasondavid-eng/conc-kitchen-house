@@ -40,7 +40,7 @@ A portable checkpoint from Main 6, which took over from `HOUSE_MAIN_CHECKPOINT_2
      - an UNRESOLVED row that does not establish what the resident receives;
      - 2b's input that a standing house fallback sets the usual accommodation, not suitability.
    - **F3's DOOR-side inputs:**
-     - the Oct 5 Wk4 FRI Tandoori box carrying the meal's pork flag;
+     - the Wk4 FRI Tandoori box on EXPO's frozen test menu (the Oct 5 edition) carrying the meal's pork flag;
      - a typed halal main that Edit Menu leaves out of the words.
    - **S19/S21:** Main read them as sized to DOOR's count; EXPO gives Needs a plan cards with no amount. The disagreement stands. Sizing from DOOR's counts would be new EXPO work, not commissioned.
    - **Inherited, entered and confirmed facts:** the order-dependent outcomes and four review folds of DOOR #398. Its rules I1–I5 and the exhaustive 500-sequence probe are kept as the testing approach. Carried ticks still print as plain CONTAINS under Change this meal and every-week edits, and a copied dated meal keeps them.
@@ -60,6 +60,7 @@ A portable checkpoint from Main 6, which took over from `HOUSE_MAIN_CHECKPOINT_2
      - name the kitchen failure each test catches;
      - vary an unrelated fact on invented inputs, then break the protection and check the test fails;
      - follow saved-choice drift;
+     - keep meaningful historical examples;
      - report the smallest justified changes.
    - **Renovation-era assumptions** (Jason's historical context): Reno mode was built against an immovable deadline on a static menu, when hardcoding was explicitly authorised. Recover each decision's scope, circumstances and purpose. Look for local truths that became universal rules and compatibility mechanisms that outlived their purpose: recipe identity, aliases, scheduling, verification, hard pins and per-dish exceptions keyed to one menu's text, word-swap invention and site-wide certification constants (both retired). Aim for multiple menus and kitchens, different preparations sharing familiar names, and deliberately shared production. Preserve operational knowledge and safety protections, and investigate each dependency before recommending removal.
    - **Method:** apply the warning-fatigue lens throughout. Bring before-and-after examples and a sequence of independently reviewable changes. Bring the assessment and proposed direction to Jason before any implementation.
