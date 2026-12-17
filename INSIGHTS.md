@@ -513,3 +513,19 @@ Jason’s ambition for EXPO applies across HOUSE.
 Keep the smallest set of authoritative facts sufficient to recover the work. When the facts run out, bring the question to the person who can answer it. A useful suggestion can save them time. Only their choice makes it part of the plan.
 
 Before adding machinery, ask what the kitchen has already told us. Before taking it away, ask what the next shift would have to remember.
+
+### Distinguish meaning from machinery (2026-12-17 — DOOR’s dated meals)
+
+**Two things can mean different things to the people doing the work and still share the same machinery.**
+
+At CONC, a Special Meal marks a holiday or cultural event. Christmas dinner replaces Friday’s Adobo. A supervisor might also replace Adobo for one Friday because a delivery fell through. Both decisions change what the kitchen serves on a particular date. Only one gives staff an occasion to recognise and plan for.
+
+Keep the kitchen’s term *Special Meal* and make the occasion easy to see. Then ask whether the two cases need separate ways to store, edit, publish and read a dated meal. A useful test is what should happen when someone adds the name “Christmas Dinner” to a meal they have already planned. Which instructions, if any, should change?
+
+Before consolidating, ask three questions.
+
+- What distinction matters to the people doing the work?
+- What operational consequences genuinely follow from that distinction?
+- How much machinery do we need to express those consequences?
+
+Preserve the richness of the kitchen’s language and practices as we simplify the system beneath them.
