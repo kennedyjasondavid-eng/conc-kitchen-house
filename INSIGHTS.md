@@ -547,3 +547,15 @@ HOUSE should help the kitchen discover what it has overlooked. In both cases the
 Put the two sheets side by side. For every difference in what the next shift is asked to do, can we point to a difference in what the kitchen decided, what it knows or what remains uncertain?
 
 **The mechanics of representing the work should never become a cause of the work itself.**
+
+### Why are we fixing this? (2026-12-17)
+
+**Understand the necessity of the repair before designing the repair.**
+
+On the December 6 menu snapshot, DOOR found at least one dish with unverified allergens in 42 of 56 lunches and dinners. That count tells us how often DOOR lacked an answer. It tells us very little about how often the kitchen lacked one.
+
+Take one dish all the way to the pass. What does the cook know about what went into it? How did they establish that? What does the plating sheet tell the person serving it? Where did the two accounts first part company?
+
+Perhaps nobody has checked the label. Perhaps the cook checked it and had nowhere to record the answer. Perhaps the answer is already in HOUSE and the sheet lost it when the dish changed names. Each possibility calls for a different response.
+
+**A warning can be justified every time it appears and still reveal a failure of design.** Keep the protection in place while the risk remains. Then ask what would have to change for the next shift to have a reliable answer without having to ask again.
