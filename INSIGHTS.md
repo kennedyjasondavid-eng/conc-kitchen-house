@@ -499,6 +499,10 @@ Reducing the load of running production is not the end in itself. It gives super
 
 *Parsnip and potato mash.* Four words on a menu. For Christmas dinner they meant two batches at Bloor, one with butter and milk, the other with olive oil and oat milk. Both had to travel to Rexdale on Thursday for Friday’s dinner. An experienced supervisor could read that menu and picture the work. How much of what they knew could the next supervisor recover from those four words alone?
 
+**The menu is both the conclusion of one process of reasoning and the premise of another.** Before anyone writes those four words, the kitchen has already thought about the people coming to dinner. What would feel familiar? What would mark the occasion? What will meet someone’s medical needs or honour a cultural practice? The menu compresses much of that judgement alongside the work it sets in motion.
+
+Suppose the vegan mash is missing when the van arrives. Leaving the buttered mash off the vegan plate respects one requirement. What will that person get to enjoy with everyone else at Christmas dinner? The reason for making a second batch matters most at the moment someone has to change the plan.
+
 **HOUSE decompresses a menu into the work of a kitchen using the accumulated knowledge of that kitchen.** CODEX describes how to make a dish. DOOR establishes what goes on each plate. EXPO works out the jobs, places and times. HUB gives each person the instructions they need. PROOF draws on the record of what actually happened.
 
 Jason’s ambition for EXPO applies across HOUSE.
@@ -511,6 +515,8 @@ Jason’s ambition for EXPO applies across HOUSE.
 - Lose a distinction the kitchen needs and the system has to guess or leave work out. If two batches become one on the board, the cook can follow every instruction and still leave the vegan plate without its mash.
 
 Keep the smallest set of authoritative facts sufficient to recover the work. When the facts run out, bring the question to the person who can answer it. A useful suggestion can save them time. Only their choice makes it part of the plan.
+
+Trace a meal both ways. From the menu, can the next shift work out what to do? From the finished plate, can we tell whether the person got what the kitchen intended for them? Where judgement is needed, give the person making the call enough context to preserve that purpose.
 
 Before adding machinery, ask what the kitchen has already told us. Before taking it away, ask what the next shift would have to remember.
 
@@ -529,3 +535,33 @@ Before consolidating, ask three questions.
 - How much machinery do we need to express those consequences?
 
 Preserve the richness of the kitchen’s language and practices as we simplify the system beneath them.
+
+### The work determines the system (2026-12-17)
+
+Jason kept coming back to one thought in the early days of EXPO.
+
+> the menu items tell you what jobs they need
+
+[Decompression](#house-as-decompression--what-the-kitchen-knows-2026-12-16) asks how much of the kitchen’s work the next shift can recover from the menu and what the kitchen already knows. Its companion question is **what work did HOUSE add that the kitchen never called for?**
+
+Two cooks plan the same Christmas dinner. One types Roast Turkey over Chicken Adobo, then chooses *Serve a different meal*. The other chooses *Serve a different meal* first, then types Roast Turkey. Neither has checked the turkey’s allergens.
+
+In a walkthrough with an invented menu, the first cook’s sheet declared soy from the Adobo and held back a plate for a resident at risk of anaphylaxis from soy. The second cook’s sheet assigned that resident the regular plate. The order of two clicks had decided who could eat the turkey. Neither cook knew whether it contained soy.
+
+HOUSE should help the kitchen discover what it has overlooked. In both cases the same question needs answering before service. **Can this resident eat the turkey?** That question comes from the resident’s needs and what the kitchen has yet to establish.
+
+Put the two sheets side by side. For every difference in what the next shift is asked to do, can we point to a difference in what the kitchen decided, what it knows or what remains uncertain?
+
+**The mechanics of representing the work should never become a cause of the work itself.**
+
+### Why are we fixing this? (2026-12-17)
+
+**Understand the necessity of the repair before designing the repair.**
+
+On the December 6 menu snapshot, DOOR found at least one dish with unverified allergens in 42 of 56 lunches and dinners. That count tells us how often DOOR lacked an answer. It tells us very little about how often the kitchen lacked one.
+
+Take one dish all the way to the pass. What does the cook know about what went into it? How did they establish that? What does the plating sheet tell the person serving it? Where did the two accounts first part company?
+
+Perhaps nobody has checked the label. Perhaps the cook checked it and had nowhere to record the answer. Perhaps the answer is already in HOUSE and the sheet lost it when the dish changed names. Each possibility calls for a different response.
+
+**A warning can be justified every time it appears and still reveal a failure of design.** Keep the protection in place while the risk remains. Then ask what would have to change for the next shift to have a reliable answer without having to ask again.
