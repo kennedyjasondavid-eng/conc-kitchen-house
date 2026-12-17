@@ -529,3 +529,21 @@ Before consolidating, ask three questions.
 - How much machinery do we need to express those consequences?
 
 Preserve the richness of the kitchen’s language and practices as we simplify the system beneath them.
+
+### The work determines the system (2026-12-17)
+
+Jason kept coming back to one thought in the early days of EXPO.
+
+> the menu items tell you what jobs they need
+
+[Decompression](#house-as-decompression--what-the-kitchen-knows-2026-12-16) asks how much of the kitchen’s work the next shift can recover from the menu and what the kitchen already knows. Its companion question is **what work did HOUSE add that the kitchen never called for?**
+
+Two cooks plan the same Christmas dinner. One types Roast Turkey over Chicken Adobo, then chooses *Serve a different meal*. The other chooses *Serve a different meal* first, then types Roast Turkey. Neither has checked the turkey’s allergens.
+
+In a walkthrough with an invented menu, the first cook’s sheet declared soy from the Adobo and held back a plate for a resident at risk of anaphylaxis from soy. The second cook’s sheet assigned that resident the regular plate. The order of two clicks had decided who could eat the turkey. Neither cook knew whether it contained soy.
+
+HOUSE should help the kitchen discover what it has overlooked. In both cases the same question needs answering before service. **Can this resident eat the turkey?** That question comes from the resident’s needs and what the kitchen has yet to establish.
+
+Put the two sheets side by side. For every difference in what the next shift is asked to do, can we point to a difference in what the kitchen decided, what it knows or what remains uncertain?
+
+**The mechanics of representing the work should never become a cause of the work itself.**
