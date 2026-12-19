@@ -26,6 +26,9 @@ Concrete consequences:
 - **Count-driven sizing exists in parallel paths.** CODEX's batch target uses DOOR counts. EXPO's DOOR-count sizing applies to a listed set of "N pcs" dishes. HUB's old portion links are now unused. There is no shared concept of "an established batch with a finished requirement independent of the count", or of a minimum batch.
 - **A pull (shared base) is two records joined only by words.** The amount reserved from the parent, the child's base row and EXPO's sharedBase card each carry their own copy.
 
+- **The interim EXPO correction would itself add copies.** The quantity would then live in CODEX's method, in EXPO's quantity change, and in EXPO notes typed with "8 lbs" and "12–15 lbs". Those notes will not follow a CODEX edit.
+- **A shared-plan notes change can silently replace a dish's automatic production note.** The live Butter Chicken card lost its reserve instruction to a September bookkeeping note.
+
 ## Questions for the assessment
 
 - Which app owns a dish's production amount (batch, finished weight, portions, serving), and which only read it?
