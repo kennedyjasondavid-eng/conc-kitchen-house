@@ -52,6 +52,44 @@ Reproduced independently on CODEX `436cbeb` with invented recipes, every outside
 
 **Recommendation** (Decisions 77, parts still open): the smallest defensible change is (1) Check & save compares the method's temperatures and use-by days against `CX_SAFE_TEMPS` / `CX_HOLD_LIMITS` for the card's own class, a stop when less safe, quiet when stricter; (2) both papers print the contradiction ("Method says X; this card says Y"); (3) the HACCP card says what it inferred from (the words that made it bagged, a generated method, a missing kind, with "verify on-site"). It must not change a limit, let a method override a table, rewrite author text, block methods with no numbers, or invent a signature. 
 
+## Interim hold ceiling (Jason, 2026-12-19; for his review, not merged)
+
+**CODEX** (branch `claude/cool-ptolemy-4xhffm` in conc-recipe-hub):
+- `CX_HOLD_LIMITS` keeps `vacBagCookChillDays: 10` recorded and open. It gains:
+  - `interimCeilingDays: 7`;
+  - `ceilingWords` ("CONC interim operational ceiling, not a validated HACCP limit");
+  - one capped reader, `staffDays(key)`, returning min(limit, ceiling).
+- Every staff-facing day count reads `staffDays`: the HACCP card CCP-3 and Hold line (with the words), Guides ("7 days at most", with the words), label snippets, the method generator and the template `{{days:}}` token.
+- Data edition `2026-12-19-interim-hold-ceiling`: the two seed methods that typed ten days (Vegan Baked Pasta step 6, Halal Glazed Chicken step 3) say 7. The feeds are rebuilt and resealed.
+  - The Vegan Baked Pasta Library settlement is re-pointed. The CONC Library copy follows only after he approves the merge (`edition-library-check --apply`). No live data changed.
+- New gate: `tests/interim_hold_ceiling_gate.mjs`, 18 checks, failing 14 of 17 on main. The gates that pinned the old wording are being updated.
+
+**EXPO (read-only; proposal, no code):**
+- **Today:** 10 is EXPO's hard stop everywhere: the placement loop, scoring, the default keep, move refusal, the board error and the Publish hold. The 7 is soft: a scoring penalty, fridge relief, and the card note "past the usual 7; keeps up to 10 days". Automatic placement reaches 8 to 10 only when no day from 1 to 7 fits. A device's "usual" Settings value can itself be set up to 10.
+- **Proposal:**
+  - One new profile value, `holdLimits.interimCeiling: 7`, read through one reader as min(ceiling, use-by). `vacBagged` / `vacOverride` / `nonBaggedCeiling` and EXPO-2's meaning are untouched.
+  - Every bound becomes min(existing, ceiling). Shorter keeps, hotel-pan 4, raw 3 and frozen 30 are untouched.
+  - New moves, pins and Job Edit lanes past 7 are refused ("past CONC's 7-day interim operational ceiling"; not "use-by" or "HACCP").
+  - Saved plans are never re-placed silently. A "What the board needs" stop names each one with Move it closer / Drop it, and holds Publish until a supervisor acts.
+  - A saved Settings value above 7 shows as "read as 7".
+  - Raw seasoning and marinade preps are not counted as holds.
+- **Gates to re-pin:** `vac_hold_10_gate`, `soft_bag_lead_gate`, `job_edit_j7_bag_lead_gate`, `k3_bag_usual_gate`; possibly `custom_flow_hold_gate`, `settings_by_kitchen_gate`, `dc12_custom_keeps_range_gate`, `cycle_wrap_lead_gate`.
+- **Open question for Jason:** do cooked sauces and companions (exempt from EXPO's hold checks today; `cycle_wrap_lead_gate` pins a Carnitas Sauce placed 10 days ahead) come under the ceiling?
+
+**The 14-day chilled-food fallback (`nonBaggedCeiling`), separately:**
+- It is v7.1's old 14-day override ceiling. EXPO-2 cut the vac-bag value to 10 on 2026-11-01. The 14 was kept so the not-bagged class would not change. It was never ruled as a use-by.
+- It acts only in EXPO's board check (a fatal error past 14 for cooks that are not bagged; sauces and companions exempt). It does not bound placement.
+- A chilled, not-bagged dish can be moved past 7 today: up to 10 after a "go ahead", and 11 to 14 is not refused. It contradicts CODEX's 7 and EXPO's own hotel-pan 4.
+- It has never reached a published board. The interim ceiling would cover it; its permanent value belongs to the HACCP inquiry.
+
+**Existing production commitments (verified on the published board, 2026-12-17, release `rel_000065`, and the latest snapshot):**
+- Nothing is held past 7 days.
+- Seven vac-bagged cooks sit at exactly 7: Pork, Halal Chicken and Vegan Mushroom Carnitas; Butter Chicken; Butter Chickpeas; Pulled Pork Sandwich; Beef Stew.
+- One shared-plan setting raises Beef Stew's keep to 8. It is allowed, not used.
+- Six raw preps fall 8 days before their meal: carnitas seasonings, beef trim, pulled-pork seasoning, butter-chicken prep, griot marinade. Each is the day before its cook, not cooked food held.
+- 30 dishes carry a keep of 10, plus Seasonal Soup and Refried Beans at 8 and the cold-advance default at 8. These are allowed, not scheduled past 7.
+- Not checked: device-local Settings and unsaved device moves.
+
 ## State at handoff
 - DOOR draft PR for O24: [conc-kitchen-door#399](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/pull/399) (branch `claude/cool-ptolemy-4xhffm`). Independent review round 1 found two older plates the hold missed (no-pork, several soft plates), a halal side under an unanswered main, roommate wording, and an inconsistent extra stop; all folded. The re-review result and the full browser lane are recorded in the PR.
 - HOUSE record PR (this checkpoint, Decisions 76 and 77, the 2026-12-19 rulings line): draft.
