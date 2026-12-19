@@ -91,12 +91,12 @@ Reproduced independently on CODEX `436cbeb` with invented recipes, every outside
 - Not checked: device-local Settings and unsaved device moves.
 
 ## State at handoff
-- DOOR draft PR for O24: [conc-kitchen-door#399](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/pull/399) (branch `claude/cool-ptolemy-4xhffm`). Independent review round 1 found two older plates the hold missed (no-pork, several soft plates), a halal side under an unanswered main, roommate wording, and an inconsistent extra stop; all folded. Rounds 2 to 4 confirmed the folds (round 4: NOT READY in a mixed service lists only the regular-meal rooms). Final state at `2cab2ad`: gate 37/37 (22 red on main), node lane 1494/0, browser lane 108/109 (the one failure, menu_flow_f6_delivery timing, fails on main too), GitHub DOOR safety checks green, mergeable. Ready for Jason's approval as food-safety owner; not merged.
+- **O24 is done.** Jason approved DOOR #399 at `2cab2ade` as food-safety owner. It was merged as `5078ee8` (squash; the tree is identical to the approved commit). The Pages deploy is green and the served `index.html` sha256 matches the merge. DOOR tests on main were running at the time of writing; check that they finished green. Recorded: register O24 (Done); the timing failure as register F6T for separate follow-up; refinement archive edition 2026-12-19. Before approval: four review rounds; gate 37/37 (22 red on main); node lane 1494/0; browser lane 108/109.
 - HOUSE record PR (this checkpoint, Decisions 76 and 77, the 2026-12-19 rulings line): draft.
-- Nothing merged, deployed or published.
+- Merged and deployed: DOOR #399 only, with Jason's approval. Nothing else merged, deployed or published. The CODEX interim correction is separate, for his review.
 
 ## Next
-1. Jason: approval of DOOR #399 as food-safety owner before merge (Decisions 76 ruled 2026-12-19).
+1. Done: DOOR #399 merged and verified. Follow-ups: register F6T (timing gate); the downstream trace's three notes.
 2. Jason: review the hold-limit conflict list; Decisions 77's remaining choices wait on his strategy inquiry. No CODEX work until he rules.
 3. Then the 2026-12-17 checkpoint's queue (S5b outstanding; Decisions 74 as its own inquiry).
 
