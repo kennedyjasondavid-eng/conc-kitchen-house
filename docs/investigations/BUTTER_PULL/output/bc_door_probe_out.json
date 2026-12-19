@@ -1,0 +1,1271 @@
+[
+ {
+  "scenario": "S1 feed + Library (as served 2026-12-17)",
+  "recipes": {
+   "chickpeas": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Chickpeas)",
+      "Milk (Dairy)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chickpeas"
+    }
+   ],
+   "chicken": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Lentils)",
+      "Beans (Split Red Lentils)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chicken"
+    }
+   ]
+  },
+  "receipt": {
+   "kept": [],
+   "notVF": []
+  },
+  "dated": null,
+  "mealVeg": "Butter Chickpeas, Naan, Green Beans",
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+  "vegAltSafe": true,
+  "plateChecks": {
+   "regular": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "vegan": {
+    "dishes": [],
+    "confirmed": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+    "unconfirmed": []
+   },
+   "halal": {
+    "dishes": [],
+    "confirmed": "",
+    "unconfirmed": []
+   },
+   "nopork": {
+    "dishes": [],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "gf": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "diabetic": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "nodairy": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "noegg": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "bland": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   }
+  },
+  "conflictRooms": [
+   "R904"
+  ],
+  "sections": [
+   {
+    "key": "vegan",
+    "label": "Vegan / Vegetarian",
+    "altType": "vegan_alt",
+    "rooms": [
+     "R901",
+     "R902",
+     "R906"
+    ],
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+    "cells": [
+     "R901: {\"diet\":\"\",\"other\":\"\"}",
+     "R902: {\"diet\":\"No dairy\",\"other\":\"\"}",
+     "R906: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   },
+   {
+    "key": "regular",
+    "label": "Regular",
+    "altType": "main",
+    "rooms": [
+     "R903",
+     "R905",
+     "R907",
+     "R908",
+     "R909"
+    ],
+    "contains": null,
+    "cells": [
+     "R903: {\"diet\":\"\",\"other\":\"\"}",
+     "R905: {\"diet\":\"No beans\",\"other\":\"\"}",
+     "R907: {\"diet\":\"\",\"other\":\"\"}",
+     "R908: {\"diet\":\"\",\"other\":\"\"}",
+     "R909: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   }
+  ],
+  "anaph": [
+   {
+    "room": "R904",
+    "role": "anaphylactic",
+    "hold": {
+     "plate": "Vegan / Vegetarian",
+     "flags": [
+      "hasDairy"
+     ],
+     "text": "UNRESOLVED — Do not serve the Butter Chickpeas (dairy). Supervisor to confirm an alternative before service."
+    }
+   }
+  ],
+  "regularNotes": [
+   {
+    "room": "R905",
+    "conflictNote": "No Beans",
+    "cell": {
+     "diet": "No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R909",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No Beans",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R903",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+     "other": ""
+    }
+   }
+  ],
+  "editor": {
+   "existingVeganSlotBinding": {
+    "ok": true,
+    "label": "From the recipe book",
+    "changed": [
+     "hasDairy"
+    ]
+   },
+   "existingVeganSlotRefusalNow": "lists Milk",
+   "newLinkChickpeas_offeredInVeganBox": false,
+   "newLinkChickpeas_refusal": "lists Milk",
+   "newLinkChickpeas_flags": [
+    "hasDairy",
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "newLinkChicken_mainRefusal": "",
+   "newLinkChicken_mainOffered": true,
+   "newLinkChicken_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "mainManualSuggestion": "Butter Chicken"
+  },
+  "newLinkPlate": {
+   "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+   "regularAllergenStr_fromMealTicks": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "mainSlotFlagsBeans": true
+  },
+  "routingSatLunch": {
+   "Vegan / Vegetarian": 3,
+   "Regular": 5,
+   "Anaphylactic Alternative": 1,
+   "_components": {
+    "Butter Chickpeas": 3,
+    "Naan": 8,
+    "Green Beans": 8,
+    "Butter Chicken": 5
+   }
+  },
+  "sheetLines": [
+   "ANAPHYLACTIC ALERT — Room R904 (No Dairy)The plate they are seated on records an anaphylactic allergen — Do not serve it to Room R904 (vegan / vegetarian). Supervisor to confirm an alternative before serviceTEST MEALButter Chicken, Naan, Green BeansCONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedTotal Meals9Standard Meal5Halal0Vegan / Vegetarian3Diabetics0  Anaphylactic Alternative (No Dairy)UNRESOLVED — Supervisor to confirm an alternative before service (Plain Chicken Leg with Rice and Vegetables, the separate meal named, is not confirmed for these rooms)  |  NO DAIRYRestrictionRoomPlating instructionsVegan, No DairyR904 ANAPHYLACTIC · Held off the vegan / vegetarian plate · UNRESOLVED — Do not serve the Butter Chickpeas (dairy). Supervisor to confirm an alternative before service. Anaphylactic Total1Special Meal 1 (Vegan / Vegetarian)Butter Chickpeas, Naan, Green Beans  |  CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEATRestrictionRoomPlating instructionsVeganR901Vegan, No DairyR902No dairyVegan, No BeansR906No beansVegan / Vegetarian Total3Regular Meal — NotesStandard meal with the following modifications  |  CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedRestrictionRoomPlating instructionsNo BeansR905No beansNo BeansR909UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beansNo DairyR903UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.Total Restrictions4Total Standard5"
+  ]
+ },
+ {
+  "scenario": "S2 feed only, Library unreachable, no kept copy",
+  "recipes": {
+   "chickpeas": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Chickpeas)"
+     ],
+     "veganFriendly": true,
+     "recipeId": "butter-chickpeas"
+    }
+   ],
+   "chicken": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chicken"
+    }
+   ]
+  },
+  "receipt": {
+   "kept": [],
+   "notVF": []
+  },
+  "dated": null,
+  "mealVeg": "Butter Chickpeas, Naan, Green Beans",
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+  "vegAltSafe": true,
+  "plateChecks": {
+   "regular": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "vegan": {
+    "dishes": [],
+    "confirmed": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "unconfirmed": []
+   },
+   "halal": {
+    "dishes": [],
+    "confirmed": "",
+    "unconfirmed": []
+   },
+   "nopork": {
+    "dishes": [],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "gf": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "diabetic": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "nodairy": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "noegg": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "bland": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   }
+  },
+  "conflictRooms": [],
+  "sections": [
+   {
+    "key": "vegan",
+    "label": "Vegan / Vegetarian",
+    "altType": "vegan_alt",
+    "rooms": [
+     "R901",
+     "R902",
+     "R904",
+     "R906"
+    ],
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "cells": [
+     "R901: {\"diet\":\"\",\"other\":\"\"}",
+     "R902: {\"diet\":\"\",\"other\":\"\"}",
+     "R904: {\"diet\":\"\",\"other\":\"\"}",
+     "R906: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   },
+   {
+    "key": "regular",
+    "label": "Regular",
+    "altType": "main",
+    "rooms": [
+     "R903",
+     "R905",
+     "R907",
+     "R908",
+     "R909"
+    ],
+    "contains": null,
+    "cells": [
+     "R903: {\"diet\":\"\",\"other\":\"\"}",
+     "R905: {\"diet\":\"No beans\",\"other\":\"\"}",
+     "R907: {\"diet\":\"\",\"other\":\"\"}",
+     "R908: {\"diet\":\"\",\"other\":\"\"}",
+     "R909: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   }
+  ],
+  "anaph": [],
+  "regularNotes": [
+   {
+    "room": "R905",
+    "conflictNote": "No Beans",
+    "cell": {
+     "diet": "No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R909",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No Beans",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R903",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+     "other": ""
+    }
+   }
+  ],
+  "editor": {
+   "existingVeganSlotBinding": {
+    "ok": true,
+    "label": "From the recipe book",
+    "changed": null
+   },
+   "existingVeganSlotRefusalNow": "",
+   "newLinkChickpeas_offeredInVeganBox": true,
+   "newLinkChickpeas_refusal": "",
+   "newLinkChickpeas_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "newLinkChicken_mainRefusal": "",
+   "newLinkChicken_mainOffered": true,
+   "newLinkChicken_flags": [
+    "hasTreeNuts",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "mainManualSuggestion": "Butter Chicken"
+  },
+  "newLinkPlate": {
+   "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+   "regularAllergenStr_fromMealTicks": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "mainSlotFlagsBeans": false
+  },
+  "routingSatLunch": {
+   "Vegan / Vegetarian": 4,
+   "Regular": 5,
+   "_components": {
+    "Butter Chickpeas": 4,
+    "Naan": 9,
+    "Green Beans": 9,
+    "Butter Chicken": 5
+   }
+  },
+  "sheetLines": [
+   "TEST MEALButter Chicken, Naan, Green BeansCONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedTotal Meals9Standard Meal5Halal0Vegan / Vegetarian4Diabetics0Special Meal 1 (Vegan / Vegetarian)Butter Chickpeas, Naan, Green Beans  |  CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEATRestrictionRoomPlating instructionsVeganR901Vegan, No DairyR902Vegan, No DairyR904Vegan, No BeansR906No beansVegan / Vegetarian Total4Regular Meal — NotesStandard meal with the following modifications  |  CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedRestrictionRoomPlating instructionsNo BeansR905No beansNo BeansR909UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beansNo DairyR903UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.Total Restrictions4Total Standard5"
+  ]
+ },
+ {
+  "scenario": "S3 built-in fallback only (offline, nothing kept)",
+  "recipes": {
+   "chickpeas": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)"
+     ],
+     "veganFriendly": true,
+     "recipeId": "butter-chickpeas"
+    }
+   ],
+   "chicken": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chicken"
+    }
+   ]
+  },
+  "receipt": {
+   "kept": [],
+   "notVF": []
+  },
+  "dated": null,
+  "mealVeg": "Butter Chickpeas, Naan, Green Beans",
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+  "vegAltSafe": true,
+  "plateChecks": {
+   "regular": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "vegan": {
+    "dishes": [],
+    "confirmed": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "unconfirmed": []
+   },
+   "halal": {
+    "dishes": [],
+    "confirmed": "",
+    "unconfirmed": []
+   },
+   "nopork": {
+    "dishes": [],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "gf": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "diabetic": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "nodairy": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "noegg": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "bland": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   }
+  },
+  "conflictRooms": [],
+  "sections": [
+   {
+    "key": "vegan",
+    "label": "Vegan / Vegetarian",
+    "altType": "vegan_alt",
+    "rooms": [
+     "R901",
+     "R902",
+     "R904",
+     "R906"
+    ],
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "cells": [
+     "R901: {\"diet\":\"\",\"other\":\"\"}",
+     "R902: {\"diet\":\"\",\"other\":\"\"}",
+     "R904: {\"diet\":\"\",\"other\":\"\"}",
+     "R906: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   },
+   {
+    "key": "regular",
+    "label": "Regular",
+    "altType": "main",
+    "rooms": [
+     "R903",
+     "R905",
+     "R907",
+     "R908",
+     "R909"
+    ],
+    "contains": null,
+    "cells": [
+     "R903: {\"diet\":\"\",\"other\":\"\"}",
+     "R905: {\"diet\":\"No beans\",\"other\":\"\"}",
+     "R907: {\"diet\":\"\",\"other\":\"\"}",
+     "R908: {\"diet\":\"\",\"other\":\"\"}",
+     "R909: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   }
+  ],
+  "anaph": [],
+  "regularNotes": [
+   {
+    "room": "R905",
+    "conflictNote": "No Beans",
+    "cell": {
+     "diet": "No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R909",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No Beans",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R903",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+     "other": ""
+    }
+   }
+  ],
+  "editor": {
+   "existingVeganSlotBinding": {
+    "ok": true,
+    "label": "From the recipe book",
+    "changed": null
+   },
+   "existingVeganSlotRefusalNow": "",
+   "newLinkChickpeas_offeredInVeganBox": true,
+   "newLinkChickpeas_refusal": "",
+   "newLinkChickpeas_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "newLinkChicken_mainRefusal": "",
+   "newLinkChicken_mainOffered": true,
+   "newLinkChicken_flags": [
+    "hasTreeNuts",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "mainManualSuggestion": "Butter Chicken"
+  },
+  "newLinkPlate": {
+   "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+   "regularAllergenStr_fromMealTicks": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "mainSlotFlagsBeans": false
+  },
+  "routingSatLunch": {
+   "Vegan / Vegetarian": 4,
+   "Regular": 5,
+   "_components": {
+    "Butter Chickpeas": 4,
+    "Naan": 9,
+    "Green Beans": 9,
+    "Butter Chicken": 5
+   }
+  },
+  "sheetLines": [
+   "TEST MEALButter Chicken, Naan, Green BeansCONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedTotal Meals9Standard Meal5Halal0Vegan / Vegetarian4Diabetics0Special Meal 1 (Vegan / Vegetarian)Butter Chickpeas, Naan, Green Beans  |  CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEATRestrictionRoomPlating instructionsVeganR901Vegan, No DairyR902Vegan, No DairyR904Vegan, No BeansR906No beansVegan / Vegetarian Total4Regular Meal — NotesStandard meal with the following modifications  |  CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedRestrictionRoomPlating instructionsNo BeansR905No beansNo BeansR909UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beansNo DairyR903UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.Total Restrictions4Total Standard5"
+  ]
+ },
+ {
+  "scenario": "S3b built-in fallback + kept Library copy",
+  "recipes": {
+   "chickpeas": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Chickpeas)",
+      "Milk (Dairy)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chickpeas"
+    }
+   ],
+   "chicken": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Lentils)",
+      "Beans (Split Red Lentils)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chicken"
+    }
+   ]
+  },
+  "receipt": {
+   "kept": [],
+   "notVF": []
+  },
+  "dated": null,
+  "mealVeg": "Butter Chickpeas, Naan, Green Beans",
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+  "vegAltSafe": true,
+  "plateChecks": {
+   "regular": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "vegan": {
+    "dishes": [],
+    "confirmed": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+    "unconfirmed": []
+   },
+   "halal": {
+    "dishes": [],
+    "confirmed": "",
+    "unconfirmed": []
+   },
+   "nopork": {
+    "dishes": [],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "gf": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "diabetic": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "nodairy": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "noegg": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "bland": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   }
+  },
+  "conflictRooms": [
+   "R904"
+  ],
+  "sections": [
+   {
+    "key": "vegan",
+    "label": "Vegan / Vegetarian",
+    "altType": "vegan_alt",
+    "rooms": [
+     "R901",
+     "R902",
+     "R906"
+    ],
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+    "cells": [
+     "R901: {\"diet\":\"\",\"other\":\"\"}",
+     "R902: {\"diet\":\"No dairy\",\"other\":\"\"}",
+     "R906: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   },
+   {
+    "key": "regular",
+    "label": "Regular",
+    "altType": "main",
+    "rooms": [
+     "R903",
+     "R905",
+     "R907",
+     "R908",
+     "R909"
+    ],
+    "contains": null,
+    "cells": [
+     "R903: {\"diet\":\"\",\"other\":\"\"}",
+     "R905: {\"diet\":\"No beans\",\"other\":\"\"}",
+     "R907: {\"diet\":\"\",\"other\":\"\"}",
+     "R908: {\"diet\":\"\",\"other\":\"\"}",
+     "R909: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   }
+  ],
+  "anaph": [
+   {
+    "room": "R904",
+    "role": "anaphylactic",
+    "hold": {
+     "plate": "Vegan / Vegetarian",
+     "flags": [
+      "hasDairy"
+     ],
+     "text": "UNRESOLVED — Do not serve the Butter Chickpeas (dairy). Supervisor to confirm an alternative before service."
+    }
+   }
+  ],
+  "regularNotes": [
+   {
+    "room": "R905",
+    "conflictNote": "No Beans",
+    "cell": {
+     "diet": "No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R909",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No Beans",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R903",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+     "other": ""
+    }
+   }
+  ],
+  "editor": {
+   "existingVeganSlotBinding": {
+    "ok": true,
+    "label": "From the recipe book",
+    "changed": [
+     "hasDairy"
+    ]
+   },
+   "existingVeganSlotRefusalNow": "lists Milk",
+   "newLinkChickpeas_offeredInVeganBox": false,
+   "newLinkChickpeas_refusal": "lists Milk",
+   "newLinkChickpeas_flags": [
+    "hasDairy",
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "newLinkChicken_mainRefusal": "",
+   "newLinkChicken_mainOffered": true,
+   "newLinkChicken_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "mainManualSuggestion": "Butter Chicken"
+  },
+  "newLinkPlate": {
+   "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEAT",
+   "regularAllergenStr_fromMealTicks": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "mainSlotFlagsBeans": true
+  },
+  "routingSatLunch": {
+   "Vegan / Vegetarian": 3,
+   "Regular": 5,
+   "Anaphylactic Alternative": 1,
+   "_components": {
+    "Butter Chickpeas": 3,
+    "Naan": 8,
+    "Green Beans": 8,
+    "Butter Chicken": 5
+   }
+  },
+  "sheetLines": [
+   "ANAPHYLACTIC ALERT — Room R904 (No Dairy)The plate they are seated on records an anaphylactic allergen — Do not serve it to Room R904 (vegan / vegetarian). Supervisor to confirm an alternative before serviceTEST MEALButter Chicken, Naan, Green BeansCONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedTotal Meals9Standard Meal5Halal0Vegan / Vegetarian3Diabetics0  Anaphylactic Alternative (No Dairy)UNRESOLVED — Supervisor to confirm an alternative before service (Plain Chicken Leg with Rice and Vegetables, the separate meal named, is not confirmed for these rooms)  |  NO DAIRYRestrictionRoomPlating instructionsVegan, No DairyR904 ANAPHYLACTIC · Held off the vegan / vegetarian plate · UNRESOLVED — Do not serve the Butter Chickpeas (dairy). Supervisor to confirm an alternative before service. Anaphylactic Total1Special Meal 1 (Vegan / Vegetarian)Butter Chickpeas, Naan, Green Beans  |  CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, MILK, COCONUT, WHEATRestrictionRoomPlating instructionsVeganR901Vegan, No DairyR902No dairyVegan, No BeansR906No beansVegan / Vegetarian Total3Regular Meal — NotesStandard meal with the following modifications  |  CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedRestrictionRoomPlating instructionsNo BeansR905No beansNo BeansR909UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beansNo DairyR903UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.Total Restrictions4Total Standard5"
+  ]
+ },
+ {
+  "scenario": "S4 Library: Milk removed WITH removedAllergens stamp",
+  "recipes": {
+   "chickpeas": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Chickpeas)"
+     ],
+     "veganFriendly": true,
+     "recipeId": "butter-chickpeas"
+    }
+   ],
+   "chicken": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Lentils)",
+      "Beans (Split Red Lentils)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chicken"
+    }
+   ]
+  },
+  "receipt": {
+   "kept": [],
+   "notVF": []
+  },
+  "dated": null,
+  "mealVeg": "Butter Chickpeas, Naan, Green Beans",
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+  "vegAltSafe": true,
+  "plateChecks": {
+   "regular": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "vegan": {
+    "dishes": [],
+    "confirmed": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "unconfirmed": []
+   },
+   "halal": {
+    "dishes": [],
+    "confirmed": "",
+    "unconfirmed": []
+   },
+   "nopork": {
+    "dishes": [],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "gf": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "diabetic": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "nodairy": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "noegg": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "bland": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   }
+  },
+  "conflictRooms": [],
+  "sections": [
+   {
+    "key": "vegan",
+    "label": "Vegan / Vegetarian",
+    "altType": "vegan_alt",
+    "rooms": [
+     "R901",
+     "R902",
+     "R904",
+     "R906"
+    ],
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "cells": [
+     "R901: {\"diet\":\"\",\"other\":\"\"}",
+     "R902: {\"diet\":\"\",\"other\":\"\"}",
+     "R904: {\"diet\":\"\",\"other\":\"\"}",
+     "R906: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   },
+   {
+    "key": "regular",
+    "label": "Regular",
+    "altType": "main",
+    "rooms": [
+     "R903",
+     "R905",
+     "R907",
+     "R908",
+     "R909"
+    ],
+    "contains": null,
+    "cells": [
+     "R903: {\"diet\":\"\",\"other\":\"\"}",
+     "R905: {\"diet\":\"No beans\",\"other\":\"\"}",
+     "R907: {\"diet\":\"\",\"other\":\"\"}",
+     "R908: {\"diet\":\"\",\"other\":\"\"}",
+     "R909: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   }
+  ],
+  "anaph": [],
+  "regularNotes": [
+   {
+    "room": "R905",
+    "conflictNote": "No Beans",
+    "cell": {
+     "diet": "No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R909",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No Beans",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R903",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+     "other": ""
+    }
+   }
+  ],
+  "editor": {
+   "existingVeganSlotBinding": {
+    "ok": true,
+    "label": "From the recipe book",
+    "changed": null
+   },
+   "existingVeganSlotRefusalNow": "",
+   "newLinkChickpeas_offeredInVeganBox": true,
+   "newLinkChickpeas_refusal": "",
+   "newLinkChickpeas_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "newLinkChicken_mainRefusal": "",
+   "newLinkChicken_mainOffered": true,
+   "newLinkChicken_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "mainManualSuggestion": "Butter Chicken"
+  },
+  "newLinkPlate": {
+   "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+   "regularAllergenStr_fromMealTicks": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "mainSlotFlagsBeans": true
+  },
+  "routingSatLunch": {
+   "Vegan / Vegetarian": 4,
+   "Regular": 5,
+   "_components": {
+    "Butter Chickpeas": 4,
+    "Naan": 9,
+    "Green Beans": 9,
+    "Butter Chicken": 5
+   }
+  },
+  "sheetLines": [
+   "TEST MEALButter Chicken, Naan, Green BeansCONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedTotal Meals9Standard Meal5Halal0Vegan / Vegetarian4Diabetics0Special Meal 1 (Vegan / Vegetarian)Butter Chickpeas, Naan, Green Beans  |  CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEATRestrictionRoomPlating instructionsVeganR901Vegan, No DairyR902Vegan, No DairyR904Vegan, No BeansR906No beansVegan / Vegetarian Total4Regular Meal — NotesStandard meal with the following modifications  |  CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedRestrictionRoomPlating instructionsNo BeansR905No beansNo BeansR909UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beansNo DairyR903UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.Total Restrictions4Total Standard5"
+  ]
+ },
+ {
+  "scenario": "S5 Library: Milk removed WITHOUT stamp",
+  "recipes": {
+   "chickpeas": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Chickpeas)"
+     ],
+     "veganFriendly": true,
+     "recipeId": "butter-chickpeas"
+    }
+   ],
+   "chicken": [
+    {
+     "allergens": [
+      "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+      "Tree Nuts (Coconut, Coconut Milk)",
+      "Beans (Lentils)",
+      "Beans (Split Red Lentils)"
+     ],
+     "veganFriendly": false,
+     "recipeId": "butter-chicken"
+    }
+   ]
+  },
+  "receipt": {
+   "kept": [],
+   "notVF": []
+  },
+  "dated": null,
+  "mealVeg": "Butter Chickpeas, Naan, Green Beans",
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+  "vegAltSafe": true,
+  "plateChecks": {
+   "regular": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "vegan": {
+    "dishes": [],
+    "confirmed": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "unconfirmed": []
+   },
+   "halal": {
+    "dishes": [],
+    "confirmed": "",
+    "unconfirmed": []
+   },
+   "nopork": {
+    "dishes": [],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "gf": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "diabetic": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "nodairy": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "noegg": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   },
+   "bland": {
+    "dishes": [
+     "Butter Chicken"
+    ],
+    "confirmed": null,
+    "unconfirmed": []
+   }
+  },
+  "conflictRooms": [],
+  "sections": [
+   {
+    "key": "vegan",
+    "label": "Vegan / Vegetarian",
+    "altType": "vegan_alt",
+    "rooms": [
+     "R901",
+     "R902",
+     "R904",
+     "R906"
+    ],
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+    "cells": [
+     "R901: {\"diet\":\"\",\"other\":\"\"}",
+     "R902: {\"diet\":\"\",\"other\":\"\"}",
+     "R904: {\"diet\":\"\",\"other\":\"\"}",
+     "R906: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   },
+   {
+    "key": "regular",
+    "label": "Regular",
+    "altType": "main",
+    "rooms": [
+     "R903",
+     "R905",
+     "R907",
+     "R908",
+     "R909"
+    ],
+    "contains": null,
+    "cells": [
+     "R903: {\"diet\":\"\",\"other\":\"\"}",
+     "R905: {\"diet\":\"No beans\",\"other\":\"\"}",
+     "R907: {\"diet\":\"\",\"other\":\"\"}",
+     "R908: {\"diet\":\"\",\"other\":\"\"}",
+     "R909: {\"diet\":\"No beans\",\"other\":\"\"}"
+    ]
+   }
+  ],
+  "anaph": [],
+  "regularNotes": [
+   {
+    "room": "R905",
+    "conflictNote": "No Beans",
+    "cell": {
+     "diet": "No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R909",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No Beans",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beans",
+     "other": ""
+    }
+   },
+   {
+    "room": "R903",
+    "conflictNote": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+    "cell": {
+     "diet": "UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+     "other": ""
+    }
+   }
+  ],
+  "editor": {
+   "existingVeganSlotBinding": {
+    "ok": true,
+    "label": "From the recipe book",
+    "changed": null
+   },
+   "existingVeganSlotRefusalNow": "",
+   "newLinkChickpeas_offeredInVeganBox": true,
+   "newLinkChickpeas_refusal": "",
+   "newLinkChickpeas_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "newLinkChicken_mainRefusal": "",
+   "newLinkChicken_mainOffered": true,
+   "newLinkChicken_flags": [
+    "hasTreeNuts",
+    "hasBeans",
+    "hasCoconut",
+    "hasNightshades"
+   ],
+   "mainManualSuggestion": "Butter Chicken"
+  },
+  "newLinkPlate": {
+   "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+   "regularAllergenStr_fromMealTicks": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "mainSlotFlagsBeans": true
+  },
+  "routingSatLunch": {
+   "Vegan / Vegetarian": 4,
+   "Regular": 5,
+   "_components": {
+    "Butter Chickpeas": 4,
+    "Naan": 9,
+    "Green Beans": 9,
+    "Butter Chicken": 5
+   }
+  },
+  "sheetLines": [
+   "TEST MEALButter Chicken, Naan, Green BeansCONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedTotal Meals9Standard Meal5Halal0Vegan / Vegetarian4Diabetics0Special Meal 1 (Vegan / Vegetarian)Butter Chickpeas, Naan, Green Beans  |  CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEATRestrictionRoomPlating instructionsVeganR901Vegan, No DairyR902Vegan, No DairyR904Vegan, No BeansR906No beansVegan / Vegetarian Total4Regular Meal — NotesStandard meal with the following modifications  |  CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADESCHECK BEFORE SERVING: Butter Chicken — allergens not verifiedRestrictionRoomPlating instructionsNo BeansR905No beansNo BeansR909UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the no beans requirement. · Warning: No beansNo DairyR903UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.Total Restrictions4Total Standard5"
+  ]
+ }
+]

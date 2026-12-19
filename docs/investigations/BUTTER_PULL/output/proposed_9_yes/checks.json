@@ -1,0 +1,90 @@
+{
+  "roundTrip": {
+    "chContent": false,
+    "puContent": false,
+    "chDiffKeys": [
+      "publishedBy",
+      "releaseDecisions",
+      "prepTime",
+      "cookTime"
+    ],
+    "puDiffKeys": [
+      "publishedBy",
+      "releaseDecisions",
+      "prepTime",
+      "cookTime"
+    ]
+  },
+  "checks": {
+    "veganFriendly": "yes",
+    "veganHold": [],
+    "doorPu": {
+      "recipeName": "Butter Chickpeas",
+      "allergens": [
+        "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+        "Tree Nuts (Coconut, Coconut Milk)",
+        "Beans (Chickpeas)"
+      ],
+      "category": "protein",
+      "stream": "vegan",
+      "veganFriendly": true,
+      "recipeId": "butter-chickpeas",
+      "removedAllergens": [
+        "Milk"
+      ]
+    },
+    "doorCh": {
+      "recipeName": "Butter Chicken",
+      "allergens": [
+        "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+        "Tree Nuts (Coconut, Coconut Milk)",
+        "Beans (Lentils)",
+        "Beans (Split Red Lentils)"
+      ],
+      "category": "protein",
+      "stream": "regular",
+      "veganFriendly": false,
+      "recipeId": "butter-chicken"
+    },
+    "familiesPu": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "familiesCh": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "readerPu": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "toCheckPu": [],
+    "oldDeviceAfterStamped": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "oldDeviceAfterUnstamped": [
+      "Beans",
+      "Milk",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "pullStepNumber": 9,
+    "childStepRefsNumbered": 0,
+    "parentNoteNumbered": false,
+    "methodPullLbs": "9",
+    "parentPullLbs": "9",
+    "ingredientPullLbs": 9,
+    "rinseRow": "Chickpeas, drained and rinsed",
+    "rinseStep": "Drain and rinse the Chickpeas.",
+    "celsiusFirst": [
+      0,
+      0
+    ],
+    "otherRecordsIdentical": true
+  }
+}
