@@ -66,7 +66,7 @@ Reproduced independently on CODEX `436cbeb` with invented recipes, every outside
   - **New gate:** `tests/interim_hold_ceiling_gate.mjs`, 20 checks; 16 of 19 fail on main.
   - **Fix found while updating gates:** the method engine's own `{days:}` filled the hold days straight from the table, so 108 template methods and 53 drafts still said "use within 10 days". Fixed, and the engine now falls back to the ceiling too.
   - **Re-pins:** every gate that pinned the old words was re-pinned, and frozen lists and digests re-taken. A word diff shows only 10→7 or the ceiling words.
-  - **Test results:** node lane 455/455; full suite with Chromium reported 593/593 by the gate updater, and a clean rerun is in the PR.
+  - **Test results:** node lane 455/455; full suite with Chromium 593/593 on a clean run of 7293c5b; GitHub `tests` check green.
   - **Independent review:** round 1 found five browser gates, the Library copy, an engine fallback that failed open, and the approval wording. All were folded, and the recheck was clean.
   - **Required after merge, with Jason's go:** the CONC Library copy of Vegan Baked Pasta still says 10 days until its shared save is written (`edition-library-check --apply`). The correction is not complete until then. Re-stamp the approval date after that.
   - **Question for Jason:** should CCP-3's "a longer hold would need a validated barrier" add "and the food-safety owner's approval"?
