@@ -69,8 +69,10 @@ const res = await page.evaluate(({ ch, pu, W, REQUIREMENT, chickpeaRow, chickpea
   // ---- Butter Chickpeas: Milk off with its confirmation, the row, the steps.
   const p = J(local.pu);
   p.ingredients = p.ingredients.map((i) => {
-    if (/^Butter Chicken base \(see recipe\)$/.test(i.name)) return Object.assign({}, i, { quantity: W.qty });
-    if (/^Chickpeas,/.test(i.name)) return Object.assign({}, i, { name: chickpeaRow });
+    // Q10 (Jason, 2026-12-19): an established batch, 12-15 lbs finished whatever the routing count: both rows
+    // "Stays the same" when scaled (scalingPolicy hold).
+    if (/^Butter Chicken base \(see recipe\)$/.test(i.name)) return Object.assign({}, i, { quantity: W.qty, scalingPolicy: 'hold' });
+    if (/^Chickpeas,/.test(i.name)) return Object.assign({}, i, { name: chickpeaRow, scalingPolicy: 'hold' });
     return i;
   });
   p.instructions = [

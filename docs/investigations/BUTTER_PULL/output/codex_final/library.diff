@@ -1,0 +1,131 @@
+--- live.pretty.json	2026-12-19 12:47:02.392703335 +0000
++++ out_final/library_shared.proposed.json	2026-12-19 13:56:38.938075984 +0000
+@@ -1837,7 +1837,7 @@
+         "Blend to a smooth consistency.",
+         "Stir in the Coconut Milk and the blended Lentils and bring back to heat, stirring from the bottom. The lentils thicken the sauce and catch quickly: keep the heat moderate and do not leave the pot.",
+         "Fold in the Cilantro. Taste and adjust seasoning. The pot is still vegan at this point.",
+-        "FOR VEGAN: with a clean ladle, move 7½ lbs (about 3.5 L) of the sauce into a clean pot or hotel pan before any Chicken goes in. That is the base for Butter Chickpeas (see that recipe). If the vegan count changes, pull about 2½ lbs per 5 portions.",
++        "FOR VEGAN: with a clean ladle, move 8 lbs (about 3.7 L) of the sauce into a clean pot or hotel pan before any Chicken goes in. That is the base for Butter Chickpeas (see that recipe). Rexdale needs 12 to 15 lbs of finished Butter Chickpeas.",
+         "Add the chopped roasted Chicken to the remaining sauce, stir to combine and bring to 165 °F (74 °C).",
+         "Cool in blast chiller and vac bag in 10 lb bags."
+       ],
+@@ -1858,12 +1858,12 @@
+         "bloor"
+       ],
+       "publishedBy": {
+-        "name": "JK",
++        "name": "Jason",
+         "site": "bloor",
+-        "timestamp": "2026-12-01T18:43:42.468Z"
++        "timestamp": "2026-12-19T12:00:00.000Z"
+       },
+-      "savedAt": "2026-11-29T18:39:19.514Z",
+-      "contentFingerprint": "21f6e00f5fbc61fb7c3138ead12f207df54dc42086db81dbafd55e2d1c12450e",
++      "savedAt": "2026-12-19T12:00:00.000Z",
++      "contentFingerprint": "23cb16c9d1332c3fea78e7ebceae0ec154a3ab2171714138ea2791f3d335a63f",
+       "previousNames": [],
+       "production": {
+         "cookMin": 270,
+@@ -1892,7 +1892,7 @@
+           "type"
+         ]
+       },
+-      "notes": "Storage: Blast chill; vac bag in 10 lb bags; refrigerate at 40 °F (4 °C) or below and send to Rexdale cold. Reheat to 165 °F (74 °C), stirring.\nRed lentils added 2026-11-18: Rexdale found the sauce a bit thin and wanted more substance. Blended smooth, they thicken the sauce without chunks or a long simmer. The sauce thickens more after chilling, so it will be thicker when Rex reheats it than it looks in the pot. If it is too thick, drop to 1.5 kg next time.\nButter Chickpeas (the vegan alternative) is pulled from this pot at step 8, before the chicken goes in.",
++      "notes": "Storage: Blast chill; vac bag in 10 lb bags; refrigerate at 40 °F (4 °C) or below and send to Rexdale cold. Reheat to 165 °F (74 °C), stirring.\nRed lentils added 2026-11-18: Rexdale found the sauce a bit thin and wanted more substance. Blended smooth, they thicken the sauce without chunks or a long simmer. The sauce thickens more after chilling, so it will be thicker when Rex reheats it than it looks in the pot. If it is too thick, drop to 1.5 kg next time.\nButter Chickpeas (the vegan alternative) is pulled from this pot at the FOR VEGAN step, before the chicken goes in.",
+       "prepTime": "",
+       "cookTime": "",
+       "releaseDecisions": [
+@@ -2003,28 +2003,27 @@
+         },
+         {
+           "name": "Butter Chicken base (see recipe)",
+-          "quantity": 9,
++          "quantity": 8,
+           "unit": "lbs",
+-          "scalingPolicy": "proportional"
++          "scalingPolicy": "hold"
+         },
+         {
+-          "name": "Chickpeas, drained but not rinsed.",
++          "name": "Chickpeas, drained and rinsed",
+           "quantity": 1,
+           "unit": "can (2.84L)",
+-          "scalingPolicy": "proportional"
++          "scalingPolicy": "hold"
+         }
+       ],
+       "instructions": [
+-        "Make the Butter Chicken base stew (see that recipe) through its step 7: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken.",
++        "Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken.",
+         "Drain and rinse the Chickpeas.",
+-        "Take the 7½ lbs of sauce pulled before any Chicken went in (its step 8) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 74°C (165°F), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it.",
+-        "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 11 lbs (≈ 15 portions at 12 oz). If the vegan count changes, use about 2½ lbs of sauce and ⅓ can of Chickpeas per 5 portions."
++        "Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it.",
++        "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas."
+       ],
+       "allergens": [
+         "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+         "Tree Nuts (Coconut, Coconut Milk)",
+-        "Beans (Chickpeas)",
+-        "Milk (Dairy)"
++        "Beans (Chickpeas)"
+       ],
+       "tags": {
+         "stream": "vegan",
+@@ -2037,12 +2036,12 @@
+         "bloor"
+       ],
+       "publishedBy": {
+-        "name": "JK",
++        "name": "Jason",
+         "site": "bloor",
+-        "timestamp": "2026-12-01T18:43:57.002Z"
++        "timestamp": "2026-12-19T12:00:00.000Z"
+       },
+-      "savedAt": "2026-11-19T15:50:08.613Z",
+-      "contentFingerprint": "7befebcd5a09f45649f663f0b9fdbf3776c98801bc9230e389871c650951ca30",
++      "savedAt": "2026-12-19T12:00:00.000Z",
++      "contentFingerprint": "9e1ffcdf6c209cd501a2a37cde75a511652527f69198494e78b2d77bd59ffa02",
+       "previousNames": [],
+       "production": {
+         "prepMin": 20,
+@@ -2063,8 +2062,8 @@
+           "type"
+         ]
+       },
+-      "notes": "Storage: Blast chill; vac bag; label VEGAN; refrigerate at 4°C (40°F) or below and send to Rexdale cold. Reheat to 74°C (165°F), stirring.\nVegan pull of Butter Chicken: the sauce comes out of the same pot before the chicken goes in, so make it alongside that recipe (Jason, 2026-11-18: \"vegan should maybe be a pull from chicken like other stews\").\nThe chicken is roasted on separate trays and only goes into the pot after the pull, so the sauce never touches chicken.",
+-      "kitchenNote": "Batch makes about 15 lb (20 portions of 12 oz). Rexdale’s vegan line is served 15 portions (about 11.5 lb); about 4 lb extra. Don’t scale the batch down to Rex’s count. (Jason, 2026-11-12)",
++      "notes": "Storage: Blast chill; vac bag; label VEGAN; refrigerate at 40 °F (4 °C) or below and send to Rexdale cold. Reheat to 165 °F (74 °C), stirring.\nVegan pull of Butter Chicken: the sauce comes out of the same pot before the chicken goes in, so make it alongside that recipe (Jason, 2026-11-18: \"vegan should maybe be a pull from chicken like other stews\").\nThe chicken is roasted on separate trays and only goes into the pot after the pull, so the sauce never touches chicken.",
++      "kitchenNote": "Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. This batch makes about 12 to 13 lbs (Jason, 2026-12-19).",
+       "prepTime": "",
+       "cookTime": "",
+       "releaseDecisions": [
+@@ -2152,14 +2151,23 @@
+         "allergens": [
+           "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+           "Tree Nuts (Coconut, Coconut Milk)",
+-          "Beans (Chickpeas)",
+-          "Milk (Dairy)"
++          "Beans (Chickpeas)"
+         ],
+         "category": "protein",
+         "stream": "vegan",
+-        "veganFriendly": false,
+-        "recipeId": "butter-chickpeas"
+-      }
++        "veganFriendly": true,
++        "recipeId": "butter-chickpeas",
++        "removedAllergens": [
++          "Milk"
++        ]
++      },
++      "allergenRemovalsConfirmed": [
++        {
++          "family": "Milk",
++          "at": "2026-12-19",
++          "by": "Jason (2026-12-19: no dairy, coconut milk only)"
++        }
++      ]
+     },
+     {
+       "recipeName": "Cabbage and Carrot Stir-fry",

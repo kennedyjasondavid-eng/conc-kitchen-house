@@ -1,0 +1,102 @@
+{
+  "roundTrip": {
+    "chContent": false,
+    "puContent": false,
+    "chDiffKeys": [
+      "publishedBy",
+      "releaseDecisions",
+      "prepTime",
+      "cookTime"
+    ],
+    "puDiffKeys": [
+      "publishedBy",
+      "releaseDecisions",
+      "prepTime",
+      "cookTime"
+    ]
+  },
+  "checks": {
+    "veganFriendly": "yes",
+    "veganHold": [],
+    "doorPu": {
+      "recipeName": "Butter Chickpeas",
+      "allergens": [
+        "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+        "Tree Nuts (Coconut, Coconut Milk)",
+        "Beans (Chickpeas)"
+      ],
+      "category": "protein",
+      "stream": "vegan",
+      "veganFriendly": true,
+      "recipeId": "butter-chickpeas",
+      "removedAllergens": [
+        "Milk"
+      ]
+    },
+    "doorCh": {
+      "recipeName": "Butter Chicken",
+      "allergens": [
+        "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
+        "Tree Nuts (Coconut, Coconut Milk)",
+        "Beans (Lentils)",
+        "Beans (Split Red Lentils)"
+      ],
+      "category": "protein",
+      "stream": "regular",
+      "veganFriendly": false,
+      "recipeId": "butter-chicken"
+    },
+    "familiesPu": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "familiesCh": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "readerPu": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "toCheckPu": [],
+    "oldDeviceAfterStamped": [
+      "Beans",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "oldDeviceAfterUnstamped": [
+      "Beans",
+      "Milk",
+      "Nightshades",
+      "Tree Nuts"
+    ],
+    "pullStepNumber": 9,
+    "childStepRefsNumbered": 0,
+    "parentNoteNumbered": false,
+    "methodPullLbs": "8",
+    "kitchenNote": "Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. This batch makes about 12 to 13 lbs (Jason, 2026-12-19).",
+    "codexRawLbs": [
+      [
+        "Butter Chicken base (see recipe)",
+        8
+      ],
+      [
+        "Chickpeas, drained and rinsed",
+        0
+      ]
+    ],
+    "perCountLines": 0,
+    "parentPullLbs": "8",
+    "ingredientPullLbs": 8,
+    "rinseRow": "Chickpeas, drained and rinsed",
+    "rinseStep": "Drain and rinse the Chickpeas.",
+    "celsiusFirst": [
+      0,
+      0
+    ],
+    "otherRecordsIdentical": true
+  }
+}
