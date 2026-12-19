@@ -54,7 +54,7 @@ Every picture uses invented dishes and rooms ("Synth …", R202 and so on). No r
 **CODEX, EXPO, HUB, PROOF:** no shipped change in this period. CODEX's interim 7-day hold correction is prepared separately for Jason's review.
 
 ## What was left open
-- **A publish-timing gate**, `menu_flow_f6_delivery`. It fails 3 to 4 checks in the cloud container on unchanged main as well. It is recorded on the register for separate follow-up.
+- **A publish-timing gate**, `menu_flow_f6_delivery`. It fails 3 to 4 checks in the cloud container on unchanged main as well. It is recorded on the register as A29a for separate follow-up.
 - **Follow-ups from the downstream trace:**
   - a halal frozen item is sized from the Regular count when the Halal count is 0;
   - EXPO's "plated" assumption is weaker than before;
