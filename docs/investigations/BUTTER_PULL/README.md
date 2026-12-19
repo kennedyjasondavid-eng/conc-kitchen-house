@@ -146,6 +146,64 @@ Correction to the first round: its device check ran on a file whose `savedAt` ha
 5. Verify Pages `library_public.json` and run `device_check.mjs` on the live file.
 6. Separately, if you want it: link the typed "Butter Chicken" main to its recipe in DOOR, so the regular plate carries the lentils (a menu publication).
 
+## 5a. Jason's second answers (2026-12-19), the DOOR naan dry run, and the scaling question
+
+**Answers** (rulings index):
+- "Vd pending label verification. Please also ensure the unverified naan is appropriately handled for dairy-restricted residents on the other plates. Bring the DOOR change back for review before publication."
+- "I approve the culinary content of the two-record correction, subject to resolving the naan protection before the Library write."
+- "We'll weigh the first batch. Keep the 15 portions provisionally, but investigate the implications of HUB scaling below our 12–15 lb finished production requirement. That requirement applies regardless of the immediate vegan routing count."
+- The can weight and A8 are recorded separately as register **C10s** and **B30g**.
+
+### The DOOR change, dry run (not published)
+
+**How it was run** (`scripts/naan_vd_dryrun.mjs`):
+- It used DOOR's own writers, as the A5 receipt did: `openMenuEdit`, then `slotLineMode('starch','vegan','none')`, then the Dairy pill and/or the label-not-checked mark, then `saveMenuEdit`, then one publish.
+- The publish went into the test harness's in-memory repository. Nothing left the machine.
+- The CODEX Library correction was assumed applied.
+- Invented rooms only.
+- On this meal the halal and no-pork residents eat the regular plate. The chicken is halal-certified and there is no pork.
+
+**What each sheet prints** (`output/naan_door_dryrun/`; menu paths in `naan_vd_menu_diff.json`):
+
+| | Vd + C: naan off the vegan plate, label not checked | Vd + BC: also Dairy ticked |
+|---|---|---|
+| Vegan line words (`lunch_veg`) | "Butter Chickpeas, Green Beans" | same |
+| Vegan plate | `CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT` and `CHECK BEFORE SERVING: WHEAT, DAIRY — not confirmed` (the DAIRY comes from DOOR reading the word "Butter", an over-warning) | same |
+| Regular plate CONTAINS | no DAIRY | **DAIRY** |
+| Regular / halal / no-pork resident with No Dairy | stays on the regular plate, row "Check label: Naan" | moves to the vegan plate (no naan), "No dairy" |
+| Regular / halal resident anaphylactic to dairy | stays on the regular plate, red "ANAPHYLACTIC: check label: Naan", **no hold** | **held**: the anaphylactic alternative, prepared separately |
+| Vegan resident anaphylactic to dairy | vegan plate, "No dairy" | held and sent the chicken alternative (**A8**, register B30g; 0 such residents live) |
+| Plain vegan | no note | no note |
+| No Egg resident | "Check label: Naan" | "Check label: Naan" |
+| Routing | unchanged (the naan count only) | No Dairy residents move to the vegan plate; anaphylactic dairy residents move to the alternative |
+
+**Files a publish would change:**
+- `menu_current.json` and `menu_overlay.json` (Wk1 SAT only): `lunch_veg`, `lunch_slots.starch.lines.vegan = none` and `starch.labelUnchecked = true`. For BC also `starch.flags.hasDairy`, `starch.declared`, `lunch_flags.hasDairy` and `allergens_lunch`.
+- `routing_by_meal.json`, `door_flow_publication.json` and `recent_log.json`.
+- One F4 publication, with the activation constants unchanged.
+- After merge: EXPO Review DOOR menu → Apply, or HUB keeps the old vegan line and shows its drift banner.
+- A gate (described in the report, not written) and a receipt go with it.
+
+**Pressing the Dairy pill alone (B)** also records the naan as answered ("declared"). In BC the label mark keeps it unverified.
+
+### The 12–15 lb requirement against the vegan count (`scripts/codex_scale_probe.mjs`, `output/scaling/`)
+
+- **HUB does not scale it.** HUB's portion-aware link is no longer used: `_componentPortions` is never called, and the link is `?recipe=` only. HUB shows EXPO's typed amounts.
+- **EXPO's board says 20 lbs.** Butter Chickpeas has its own COOK and SEND cards at **20 lbs**, from EXPO's typed `RECIPE_DB` amount (20 portions at 6 oz, not sized by DOOR counts). That is not below the requirement, but **it disagrees with the corrected 8 lbs base → 12–13 lbs**. A cook working to 20 lbs would pull about 12.8 lbs of base from the chicken pot.
+- **CODEX can offer to scale it down.** This is the one live path below 12 lbs. With the live vegan count of 10, the recipe shows **"Cook for 10 (Rexdale) · Scale to 10"** (`_cxBatchTarget`).
+  - At 10 portions the rows read 5¼ lbs base and ⅔ can, about 8–8.7 lbs finished.
+  - The method keeps its full-batch amounts, marked "(for 15)".
+  - Cook mode refuses a scaled count.
+  - The printed card at 10 portions carries the scaled rows.
+  - Any count of 10 or fewer gives a target at or below 10.
+- **The kitchen note does not reach the cook.** It shows in cook mode only, not on the read view's face or the printed card. Method step 4's "Rexdale needs 12 to 15 lbs" shows everywhere.
+- **Numbers that disagree:**
+  - The Library has 15 portions × 12 oz = 11¼ lbs.
+  - The CODEX feed has 20 portions at 12 oz.
+  - EXPO has 20 portions at 6 oz, "20 lbs".
+- **Without new code:** setting both Butter Chickpeas rows to "Stays the same" (`scalingPolicy: hold`) keeps 8 lbs and 1 can at any scaled count, marked "kept as written when scaled". "Scale to 10" is still offered and the header still says 10 portions. This is a change to the record, so it would join the Library write.
+- **Needs code (not proposed now):** a minimum batch, or a floor that stops "Scale to N" below it. The batch target has no such concept.
+
 ## 6. Application findings (not built; for a decision)
 
 - **A1. DOOR's Option C protects only families on the static feed** (`doorOverlaySharedRecipes`, `index.html` ~1924). A family that exists only in the Library would drop silently if a later Library copy left it out, stamped or not. Examples are Milk here and the lentils' Beans on Butter Chicken. CODEX's one-confirm Save is the only guard. This is defence in depth, not a live fault: CODEX never writes an unstamped shorter list. A fix would need DOOR to remember the last Library copy it read. A decision, not a quick change.
@@ -154,8 +212,9 @@ Correction to the first round: its device check ran on a file whose `savedAt` ha
 - **A5. CODEX does not carry a cleared kitchen note to other devices.** The shared writer leaves an empty kitchen note out (`_cxSharedLibraryRecordFromEntry`, unlike notes and times), and a device update takes a kitchen note only when one is present (`_cxSharedUpdateLocalFromShared`). Shown by `scripts/kn_check.mjs`. Worked around here by replacing the note. A small CODEX fix with a gate, if wanted.
 - **A6. DOOR prints no plate-level "not verified" line for a typed side that carries any tick.** A label-not-checked mark reaches only restricted residents' rows.
 - **A7. DOOR's "No Dairy gets the vegan plate" merge assumes the vegan plate is dairy-free**, and nothing warns a plain vegan about an animal-family item.
-- **A8. DOOR's anaphylactic alternative ignores diet** (a vegan can be assigned a chicken plate).
-- **A9. CODEX cannot weigh a drained can given with its size** ("1 can (2.84L)" reads as unknown weight; a bare "can" reads 5 lbs).
+- **A8 (register B30g). DOOR's anaphylactic alternative ignores diet** (a vegan can be assigned a chicken plate).
+- **A10. HUB's CLAUDE.md still describes portion-aware links** (`&portions=N`), which HUB no longer builds. A documentation fix.
+- **A9 (register C10s). CODEX cannot weigh a drained can given with its size** ("1 can (2.84L)" reads as unknown weight; a bare "can" reads 5 lbs).
 - **A4. CODEX's preparation reader** reads "drained but not rinsed" as an unknown food. Fails safe. Left alone: the data wording avoids it, and the reader is shared with nutrition.
 
 ## 7. Related instances (same mechanisms), for awareness

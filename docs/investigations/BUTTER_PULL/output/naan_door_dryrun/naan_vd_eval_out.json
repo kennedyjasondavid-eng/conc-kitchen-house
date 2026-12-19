@@ -1,0 +1,257 @@
+[
+ {
+  "variant": "Vd only (Naan off vegan plate)",
+  "applied": "{\"manual\":\"Naan\",\"flags\":{\"hasGluten\":true},\"lines\":{\"vegan\":{\"mode\":\"none\"}}}",
+  "mealHasDairy": false,
+  "vegAltSafe": true,
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+  "plateLabels": null,
+  "checks": "{\"regular\":{\"head\":\"CHECK BEFORE SERVING: Butter Chicken — allergens not verified\",\"dishes\":[]},\"vegan\":{\"head\":\"CHECK BEFORE SERVING: WHEAT — not confirmed\",\"dishes\":[]}}",
+  "sections": [
+   {
+    "label": "Vegan / Vegetarian",
+    "rooms": "R901 R902 R904",
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT"
+   },
+   {
+    "label": "Regular",
+    "rooms": "R903 R907 R908 R911 R912 R913 R914",
+    "contains": null
+   }
+  ],
+  "regularNotes": [
+   "R903: UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+   "R912: UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement."
+  ],
+  "halalStr": null,
+  "anaphLine": "Plain Chicken Leg with Rice and Vegetables — prepared separately",
+  "anaph": [],
+  "routing": "{\"Vegan / Vegetarian\":3,\"Regular\":7,\"_components\":{\"Butter Chickpeas\":3,\"Naan\":10,\"Green Beans\":10,\"Butter Chicken\":7}}",
+  "sheet": [
+   "TEST MEAL",
+   "Butter Chicken, Naan, Green Beans",
+   "CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "CHECK BEFORE SERVING: Butter Chicken — allergens not verified",
+   "Total Meals 10",
+   "Standard Meal 7",
+   "Halal 0",
+   "Vegan / Vegetarian 3",
+   "Diabetics 0",
+   "Special Meal 1 (Vegan / Vegetarian)",
+   "Butter Chickpeas, Naan, Green Beans | CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT",
+   "CHECK BEFORE SERVING: WHEAT — not confirmed",
+   "Restriction Room Plating instructions",
+   "Vegan R901",
+   "Vegan, No Dairy R902",
+   "Vegan, No Dairy R904",
+   "Vegan / Vegetarian Total 3",
+   "Regular Meal — Notes",
+   "Standard meal with the following modifications | CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "CHECK BEFORE SERVING: Butter Chicken — allergens not verified",
+   "Restriction Room Plating instructions",
+   "No Dairy R903 UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+   "Halal, No Dairy R912 UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement.",
+   "Total Restrictions 3",
+   "Total Standard 7"
+  ]
+ },
+ {
+  "variant": "Vd+B (Dairy tick)",
+  "applied": "{\"manual\":\"Naan\",\"flags\":{\"hasGluten\":true,\"hasDairy\":true},\"lines\":{\"vegan\":{\"mode\":\"none\"}}}",
+  "mealHasDairy": true,
+  "vegAltSafe": true,
+  "regularContains": "TREE NUTS, WHEAT, DAIRY, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT, DAIRY",
+  "plateLabels": null,
+  "checks": "{\"regular\":{\"head\":\"CHECK BEFORE SERVING: Butter Chicken — allergens not verified\",\"dishes\":[]},\"vegan\":{\"head\":\"CHECK BEFORE SERVING: WHEAT, DAIRY — not confirmed\",\"dishes\":[]}}",
+  "sections": [
+   {
+    "label": "Vegan / Vegetarian",
+    "rooms": "R901 R902 R907 R911 R913",
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT, DAIRY"
+   },
+   {
+    "label": "Regular",
+    "rooms": "R908 R914",
+    "contains": null
+   }
+  ],
+  "regularNotes": [],
+  "halalStr": null,
+  "anaphLine": "Plain Chicken Leg with Rice and Vegetables — prepared separately",
+  "anaph": [
+   "R903",
+   "R904",
+   "R912"
+  ],
+  "routing": "{\"Vegan / Vegetarian\":5,\"Regular\":2,\"Anaphylactic Alternative\":3,\"_components\":{\"Butter Chickpeas\":5,\"Naan\":7,\"Green Beans\":7,\"Butter Chicken\":2}}",
+  "sheet": [
+   "ANAPHYLACTIC ALERT — Room R903 (No Dairy); Room R904 (No Dairy); Room R912 (No Dairy)",
+   "Today’s meal contains allergen — Do not deliver it to these rooms. They get: Plain Chicken Leg with Rice and Vegetables — prepared separately",
+   "TEST MEAL",
+   "Butter Chicken, Naan, Green Beans",
+   "CONTAINS: TREE NUTS, WHEAT, DAIRY, BEANS, COCONUT, NIGHTSHADES",
+   "CHECK BEFORE SERVING: Butter Chicken — allergens not verified",
+   "Total Meals 10",
+   "Standard Meal 2",
+   "Halal 0",
+   "Vegan / Vegetarian 5",
+   "Diabetics 0",
+   "Anaphylactic Alternative (No Dairy)",
+   "Plain Chicken Leg with Rice and Vegetables — prepared separately | NO DAIRY",
+   "Restriction Room Plating instructions",
+   "No Dairy R903 ANAPHYLACTIC",
+   "Vegan, No Dairy R904 ANAPHYLACTIC",
+   "Halal, No Dairy R912 ANAPHYLACTIC",
+   "Anaphylactic Total 3",
+   "Special Meal 1 (Vegan / Vegetarian)",
+   "Butter Chickpeas, Naan, Green Beans | CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT",
+   "CHECK BEFORE SERVING: WHEAT, DAIRY — not confirmed",
+   "Restriction Room Plating instructions",
+   "Vegan R901",
+   "Vegan, No Dairy R902 No dairy",
+   "No Dairy R907 No dairy",
+   "Halal, No Dairy R911 No dairy",
+   "No Pork, No Dairy R913 No dairy",
+   "Vegan / Vegetarian Total 5",
+   "Total Restrictions 8",
+   "Total Standard 2"
+  ]
+ },
+ {
+  "variant": "Vd+C (label not checked)",
+  "applied": "{\"manual\":\"Naan\",\"flags\":{\"hasGluten\":true},\"labelUnchecked\":true,\"lines\":{\"vegan\":{\"mode\":\"none\"}}}",
+  "mealHasDairy": false,
+  "vegAltSafe": true,
+  "regularContains": "TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT",
+  "plateLabels": "{\"regular\":[{\"dish\":\"Naan\",\"known\":null}],\"vegan\":[]}",
+  "checks": "{\"regular\":{\"head\":\"CHECK BEFORE SERVING: Butter Chicken — allergens not verified\",\"dishes\":[]},\"vegan\":{\"head\":\"CHECK BEFORE SERVING: WHEAT — not confirmed\",\"dishes\":[]}}",
+  "sections": [
+   {
+    "label": "Vegan / Vegetarian",
+    "rooms": "R901 R902 R904",
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT"
+   },
+   {
+    "label": "Regular",
+    "rooms": "R903 R907 R908 R911 R912 R913 R914",
+    "contains": null
+   }
+  ],
+  "regularNotes": [
+   "R903: UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement. · ANAPHYLACTIC: check label: Naan",
+   "R907: Check label: Naan",
+   "R911: Check label: Naan",
+   "R912: UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement. · ANAPHYLACTIC: check label: Naan",
+   "R913: Check label: Naan",
+   "R914: Check label: Naan"
+  ],
+  "halalStr": null,
+  "anaphLine": "Plain Chicken Leg with Rice and Vegetables — prepared separately",
+  "anaph": [],
+  "routing": "{\"Vegan / Vegetarian\":3,\"Regular\":7,\"_components\":{\"Butter Chickpeas\":3,\"Naan\":10,\"Green Beans\":10,\"Butter Chicken\":7}}",
+  "sheet": [
+   "TEST MEAL",
+   "Butter Chicken, Naan, Green Beans",
+   "CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "CHECK BEFORE SERVING: Butter Chicken — allergens not verified",
+   "Total Meals 10",
+   "Standard Meal 7",
+   "Halal 0",
+   "Vegan / Vegetarian 3",
+   "Diabetics 0",
+   "Special Meal 1 (Vegan / Vegetarian)",
+   "Butter Chickpeas, Naan, Green Beans | CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT",
+   "CHECK BEFORE SERVING: WHEAT — not confirmed",
+   "Restriction Room Plating instructions",
+   "Vegan R901",
+   "Vegan, No Dairy R902",
+   "Vegan, No Dairy R904",
+   "Vegan / Vegetarian Total 3",
+   "Regular Meal — Notes",
+   "Standard meal with the following modifications | CONTAINS: TREE NUTS, WHEAT, BEANS, COCONUT, NIGHTSHADES",
+   "CHECK BEFORE SERVING: Butter Chicken — allergens not verified",
+   "Restriction Room Plating instructions",
+   "No Dairy R903 UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement. · ANAPHYLACTIC: check label: Naan",
+   "No Dairy R907 Check label: Naan",
+   "Halal, No Dairy R911 Check label: Naan",
+   "Halal, No Dairy R912 UNRESOLVED — Do not serve the Butter Chicken until the supervisor confirms it meets the dairy-free requirement. · ANAPHYLACTIC: check label: Naan",
+   "No Pork, No Dairy R913 Check label: Naan",
+   "No Eggs R914 Check label: Naan",
+   "Total Restrictions 3",
+   "Total Standard 7"
+  ]
+ },
+ {
+  "variant": "Vd+BC (Dairy tick + label not checked)",
+  "applied": "{\"manual\":\"Naan\",\"flags\":{\"hasGluten\":true,\"hasDairy\":true},\"labelUnchecked\":true,\"lines\":{\"vegan\":{\"mode\":\"none\"}}}",
+  "mealHasDairy": true,
+  "vegAltSafe": true,
+  "regularContains": "TREE NUTS, WHEAT, DAIRY, BEANS, COCONUT, NIGHTSHADES",
+  "vegAllergenStr": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT, DAIRY",
+  "plateLabels": "{\"regular\":[{\"dish\":\"Naan\",\"known\":null}],\"vegan\":[]}",
+  "checks": "{\"regular\":{\"head\":\"CHECK BEFORE SERVING: Butter Chicken — allergens not verified\",\"dishes\":[]},\"vegan\":{\"head\":\"CHECK BEFORE SERVING: WHEAT, DAIRY — not confirmed\",\"dishes\":[]}}",
+  "sections": [
+   {
+    "label": "Vegan / Vegetarian",
+    "rooms": "R901 R902 R907 R911 R913",
+    "contains": "NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT, DAIRY"
+   },
+   {
+    "label": "Regular",
+    "rooms": "R908 R914",
+    "contains": null
+   }
+  ],
+  "regularNotes": [
+   "R914: Check label: Naan"
+  ],
+  "halalStr": null,
+  "anaphLine": "Plain Chicken Leg with Rice and Vegetables — prepared separately",
+  "anaph": [
+   "R903",
+   "R904",
+   "R912"
+  ],
+  "routing": "{\"Vegan / Vegetarian\":5,\"Regular\":2,\"Anaphylactic Alternative\":3,\"_components\":{\"Butter Chickpeas\":5,\"Naan\":7,\"Green Beans\":7,\"Butter Chicken\":2}}",
+  "sheet": [
+   "ANAPHYLACTIC ALERT — Room R903 (No Dairy); Room R904 (No Dairy); Room R912 (No Dairy)",
+   "Today’s meal contains allergen — Do not deliver it to these rooms. They get: Plain Chicken Leg with Rice and Vegetables — prepared separately",
+   "TEST MEAL",
+   "Butter Chicken, Naan, Green Beans",
+   "CONTAINS: TREE NUTS, WHEAT, DAIRY, BEANS, COCONUT, NIGHTSHADES",
+   "CHECK BEFORE SERVING: Butter Chicken — allergens not verified",
+   "Total Meals 10",
+   "Standard Meal 2",
+   "Halal 0",
+   "Vegan / Vegetarian 5",
+   "Diabetics 0",
+   "Anaphylactic Alternative (No Dairy)",
+   "Plain Chicken Leg with Rice and Vegetables — prepared separately | NO DAIRY",
+   "Restriction Room Plating instructions",
+   "No Dairy R903 ANAPHYLACTIC",
+   "Vegan, No Dairy R904 ANAPHYLACTIC",
+   "Halal, No Dairy R912 ANAPHYLACTIC",
+   "Anaphylactic Total 3",
+   "Special Meal 1 (Vegan / Vegetarian)",
+   "Butter Chickpeas, Naan, Green Beans | CONTAINS: NIGHTSHADES, TREE NUTS, BEANS, COCONUT",
+   "CHECK BEFORE SERVING: WHEAT, DAIRY — not confirmed",
+   "Restriction Room Plating instructions",
+   "Vegan R901",
+   "Vegan, No Dairy R902 No dairy",
+   "No Dairy R907 No dairy",
+   "Halal, No Dairy R911 No dairy",
+   "No Pork, No Dairy R913 No dairy",
+   "Vegan / Vegetarian Total 5",
+   "Regular Meal — Notes",
+   "Standard meal with the following modifications | CONTAINS: TREE NUTS, WHEAT, DAIRY, BEANS, COCONUT, NIGHTSHADES",
+   "CHECK BEFORE SERVING: Butter Chicken — allergens not verified",
+   "Restriction Room Plating instructions",
+   "No Eggs R914 Check label: Naan",
+   "Total Restrictions 8",
+   "Total Standard 2"
+  ]
+ }
+]
