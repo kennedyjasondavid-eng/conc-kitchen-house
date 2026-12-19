@@ -112,7 +112,7 @@
       "Blend to a smooth consistency.",
       "Stir in the Coconut Milk and the blended Lentils and bring back to heat, stirring from the bottom. The lentils thicken the sauce and catch quickly: keep the heat moderate and do not leave the pot.",
       "Fold in the Cilantro. Taste and adjust seasoning. The pot is still vegan at this point.",
-      "FOR VEGAN: with a clean ladle, move 7½ lbs (about 3.5 L) of the sauce into a clean pot or hotel pan before any Chicken goes in. That is the base for Butter Chickpeas (see that recipe). If the vegan count changes, pull about 2½ lbs per 5 portions.",
+      "FOR VEGAN: with a clean ladle, move 8 lbs (about 3.7 L) of the sauce into a clean pot or hotel pan before any Chicken goes in. That is the base for Butter Chickpeas (see that recipe). Rexdale needs 12 to 15 lbs of finished Butter Chickpeas.",
       "Add the chopped roasted Chicken to the remaining sauce, stir to combine and bring to 165 °F (74 °C).",
       "Cool in blast chiller and vac bag in 10 lb bags."
     ],
@@ -138,7 +138,7 @@
       "timestamp": "2026-12-19T12:00:00.000Z"
     },
     "savedAt": "2026-12-19T12:00:00.000Z",
-    "contentFingerprint": "fd350c86b553f092de57f992de5e940dc4886871fcd9dea12a3ef97d7f31bda6",
+    "contentFingerprint": "23cb16c9d1332c3fea78e7ebceae0ec154a3ab2171714138ea2791f3d335a63f",
     "previousNames": [],
     "production": {
       "cookMin": 270,
@@ -278,12 +278,12 @@
       },
       {
         "name": "Butter Chicken base (see recipe)",
-        "quantity": 7.5,
+        "quantity": 8,
         "unit": "lbs",
         "scalingPolicy": "proportional"
       },
       {
-        "name": "Chickpeas, drained",
+        "name": "Chickpeas, drained and rinsed",
         "quantity": 1,
         "unit": "can (2.84L)",
         "scalingPolicy": "proportional"
@@ -291,9 +291,9 @@
     ],
     "instructions": [
       "Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken.",
-      "Drain the Chickpeas. Do not rinse them.",
-      "Take the 7½ lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it.",
-      "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 11 lbs (≈ 15 portions at 12 oz). If the vegan count changes, use about 2½ lbs of sauce and ⅓ can of Chickpeas per 5 portions."
+      "Drain and rinse the Chickpeas.",
+      "Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it.",
+      "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas."
     ],
     "allergens": [
       "Nightshades (Diced Tomatoes, Crushed Tomatoes)",
@@ -316,7 +316,7 @@
       "timestamp": "2026-12-19T12:00:00.000Z"
     },
     "savedAt": "2026-12-19T12:00:00.000Z",
-    "contentFingerprint": "57b80db8ec9f8b6d0d431dfe0cbe85b5d2317088f7c6975f962ace127aaea418",
+    "contentFingerprint": "c5ce7a36cea1c91d0bc2aeb45ce209fe87752889dc5d44d8d1ef728ba576c337",
     "previousNames": [],
     "production": {
       "prepMin": 20,
@@ -338,7 +338,7 @@
       ]
     },
     "notes": "Storage: Blast chill; vac bag; label VEGAN; refrigerate at 40 °F (4 °C) or below and send to Rexdale cold. Reheat to 165 °F (74 °C), stirring.\nVegan pull of Butter Chicken: the sauce comes out of the same pot before the chicken goes in, so make it alongside that recipe (Jason, 2026-11-18: \"vegan should maybe be a pull from chicken like other stews\").\nThe chicken is roasted on separate trays and only goes into the pot after the pull, so the sauce never touches chicken.",
-    "kitchenNote": "Batch makes about 15 lb (20 portions of 12 oz). Rexdale’s vegan line is served 15 portions (about 11.5 lb); about 4 lb extra. Don’t scale the batch down to Rex’s count. (Jason, 2026-11-12)",
+    "kitchenNote": "Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. This batch makes about 12 to 13 lbs (Jason, 2026-12-19).",
     "prepTime": "",
     "cookTime": "",
     "releaseDecisions": [
@@ -440,7 +440,7 @@
       {
         "family": "Milk",
         "at": "2026-12-19",
-        "by": "Jason (Butter Chickpeas correction)"
+        "by": "Jason (2026-12-19: no dairy, coconut milk only)"
       }
     ]
   }

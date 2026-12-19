@@ -26,7 +26,7 @@ async function run(second) {
     const res = _cxApplySharedLibrary(b, loadRecipeLibrary(), { now: '2026-12-19T12:30:00.000Z', source: 'test' });
     const after = res.lib['Butter Chickpeas'], ch = res.lib['Butter Chicken'];
     return { before: fam(before.allergens), after: fam(after.allergens), updated: res.receipt.updated, keptLocal: res.receipt.keptLocal,
-      afterStep1: t(after.instructions[0]).slice(0, 70), chNote: /FOR VEGAN step/.test(ch.notes || ''),
+      afterStep1: t(after.instructions[0]).slice(0, 70), kitchenNote: after.kitchenNote, pull: t(ch.instructions.find((s) => /^FOR VEGAN/.test(t(s)))).slice(0, 80), chNote: /FOR VEGAN step/.test(ch.notes || ''),
       vegan: _cxVeganFriendlyFlag(after, { self: _cxSelfNames(['Butter Chickpeas']) }),
       toCheck: _cxAllergensToCheck('Butter Chickpeas', after).map((f) => f.family) };
   }, [live, second]);

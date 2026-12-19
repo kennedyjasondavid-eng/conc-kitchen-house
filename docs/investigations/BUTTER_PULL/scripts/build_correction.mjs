@@ -12,8 +12,9 @@ import { execSync } from 'node:child_process';
 
 const [,, sharedPath, outDir, ...rest] = process.argv;
 const arg = (k, d) => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : d; };
-const PULL = arg('--pull', '7.5'); const RINSE = arg('--rinse', 'yes');
-if (!['7.5', '9'].includes(PULL) || !['yes', 'no'].includes(RINSE)) { console.error('bad args'); process.exit(64); }
+// Jason, 2026-12-19: Q1 no dairy (coconut milk only), remove Milk; Q2 reserve 8 lbs; Q3 drain and rinse;
+// Q5 retire the old minimum-batch note, the requirement is 12-15 lbs of finished vegan Butter Chickpeas.
+const PULL = '8'; const RINSE = 'yes';
 const NOW = arg('--now', '2026-12-19T12:00:00.000Z');
 const ACTOR = arg('--actor', 'Jason');
 
@@ -24,9 +25,10 @@ const find = (n) => live.recipes.find((r) => r.recipeName === n);
 const CH = find('Butter Chicken'), PU = find('Butter Chickpeas');
 
 // The words. Step references name the step instead of numbering it, so a later edit to Butter Chicken cannot strand them.
-const W = PULL === '7.5'
-  ? { lbs: '7½', litres: '3.5', per5: '2½', makes: 'about 11 lbs (≈ 15 portions at 12 oz)', qty: 7.5 }
-  : { lbs: '9', litres: '4.2', per5: '3', makes: 'about 12½ lbs (≈ 17 portions at 12 oz)', qty: 9 };
+// 8 lbs of sauce at the recipe's own 7½ lbs ≈ 3.5 L is about 3.7 L. The finished weight: 8 lbs of sauce plus one
+// CONC 2.84 L can of chickpeas, drained (CODEX convention 2268 g ≈ 5 lbs; a lighter-draining can gives about 4 lbs).
+const W = { lbs: '8', litres: '3.7', qty: 8, makes: 'about 12 to 13 lbs' };
+const REQUIREMENT = 'Rexdale needs 12 to 15 lbs of finished Butter Chickpeas.';
 const chickpeaRow = RINSE === 'yes' ? 'Chickpeas, drained and rinsed' : 'Chickpeas, drained';
 const chickpeaStep = RINSE === 'yes' ? 'Drain and rinse the Chickpeas.' : 'Drain the Chickpeas. Do not rinse them.';
 
@@ -37,7 +39,7 @@ await page.goto(pathToFileURL(path.resolve('index.html')).href);
 await page.waitForFunction(() => typeof _cxSharedLibraryRecordFromEntry === 'function' && typeof loadRecipeLibrary === 'function');
 await page.waitForTimeout(800);
 
-const res = await page.evaluate(({ ch, pu, W, chickpeaRow, chickpeaStep, NOW, ACTOR }) => {
+const res = await page.evaluate(({ ch, pu, W, REQUIREMENT, chickpeaRow, chickpeaStep, NOW, ACTOR }) => {
   const J = (x) => JSON.parse(JSON.stringify(x));
   const text = (s) => (typeof s === 'string' ? s : (s && s.text) || '');
   // Both records installed as a device would hold them, so the sub-recipe link and the vegan reader see the Library.
@@ -61,7 +63,7 @@ const res = await page.evaluate(({ ch, pu, W, chickpeaRow, chickpeaStep, NOW, AC
   // ---- Butter Chicken: the pull amount and the note's step reference.
   const c = J(local.ch);
   const pullIdx = c.instructions.findIndex((s) => /^FOR VEGAN:/.test(text(s)));
-  c.instructions[pullIdx] = 'FOR VEGAN: with a clean ladle, move ' + W.lbs + ' lbs (about ' + W.litres + ' L) of the sauce into a clean pot or hotel pan before any Chicken goes in. That is the base for Butter Chickpeas (see that recipe). If the vegan count changes, pull about ' + W.per5 + ' lbs per 5 portions.';
+  c.instructions[pullIdx] = 'FOR VEGAN: with a clean ladle, move ' + W.lbs + ' lbs (about ' + W.litres + ' L) of the sauce into a clean pot or hotel pan before any Chicken goes in. That is the base for Butter Chickpeas (see that recipe). ' + REQUIREMENT;
   c.notes = String(c.notes).replace('is pulled from this pot at step 8, before the chicken goes in.', 'is pulled from this pot at the FOR VEGAN step, before the chicken goes in.');
 
   // ---- Butter Chickpeas: Milk off with its confirmation, the row, the steps.
@@ -75,13 +77,16 @@ const res = await page.evaluate(({ ch, pu, W, chickpeaRow, chickpeaStep, NOW, AC
     'Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken.',
     chickpeaStep,
     'Take the ' + W.lbs + ' lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it.',
-    'Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes ' + W.makes + '. If the vegan count changes, use about ' + W.per5 + ' lbs of sauce and ⅓ can of Chickpeas per 5 portions.'
+    'Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes ' + W.makes + '. ' + REQUIREMENT
   ];
   p.notes = String(p.notes)
     .replace('refrigerate at 4°C (40°F) or below', 'refrigerate at 40 °F (4 °C) or below')
     .replace('Reheat to 74°C (165°F), stirring.', 'Reheat to 165 °F (74 °C), stirring.');
+  // Q5: a cleared kitchen note does not reach devices that hold one (index.html: the writer leaves an empty note out and
+  // the device update keeps its own), so the old note is replaced with the requirement rather than emptied.
+  p.kitchenNote = REQUIREMENT + ' This batch makes ' + W.makes + ' (Jason, 2026-12-19).';
   p.allergens = p.allergens.filter((a) => !/^Milk\b/.test(a));
-  p.allergenRemovalsConfirmed = [{ family: 'Milk', at: NOW.slice(0, 10), by: ACTOR + ' (Butter Chickpeas correction)' }];
+  p.allergenRemovalsConfirmed = [{ family: 'Milk', at: NOW.slice(0, 10), by: ACTOR + ' (2026-12-19: no dairy, coconut milk only)' }];
 
   const out = { ch: _cxSharedLibraryRecordFromEntry(c, opts), pu: _cxSharedLibraryRecordFromEntry(p, opts) };
   // A fresh fingerprint for the changed content (the entry carried the old one).
@@ -115,14 +120,14 @@ const res = await page.evaluate(({ ch, pu, W, chickpeaRow, chickpeaStep, NOW, AC
     pullStepNumber: pullStep,
     childStepRefsNumbered: out.pu.instructions.map(text).filter((s) => /\bstep\s+\d/.test(s)).length,
     parentNoteNumbered: /pulled from this pot at step \d/.test(out.ch.notes),
-    methodPullLbs: (out.pu.instructions.map(text).join(' ').match(/Take the ([\d½]+) lbs/) || [])[1],
+    methodPullLbs: (out.pu.instructions.map(text).join(' ').match(/Take the ([\d½]+) lbs/) || [])[1], kitchenNote: out.pu.kitchenNote, codexRawLbs: out.pu.ingredients.filter((i) => !i.isHeader).map((i) => [i.name, Math.round(_cxRawWeightLbs(i) * 100) / 100]), perCountLines: out.pu.instructions.concat(out.ch.instructions).map(text).filter((s) => /per 5 portions/.test(s)).length,
     parentPullLbs: (out.ch.instructions.map(text).join(' ').match(/move ([\d½]+) lbs/) || [])[1],
     ingredientPullLbs: (out.pu.ingredients.find((i) => /base \(see recipe\)/.test(i.name)) || {}).quantity,
     rinseRow: (out.pu.ingredients.find((i) => /^Chickpeas/.test(i.name)) || {}).name, rinseStep: text(out.pu.instructions[1]),
     celsiusFirst: [out.pu, out.ch].map((r) => r.instructions.map(text).concat([r.notes || '']).filter((s) => /\d\s*°C\s*\(\d/.test(s)).length)
   };
   return { roundTrip, out, checks };
-}, { ch: CH, pu: PU, W, chickpeaRow, chickpeaStep, NOW, ACTOR });
+}, { ch: CH, pu: PU, W, REQUIREMENT, chickpeaRow, chickpeaStep, NOW, ACTOR });
 await browser.close();
 
 fs.mkdirSync(outDir, { recursive: true });
@@ -138,7 +143,7 @@ const owed = (liveRec, built, fields) => {
   return o;
 };
 res.out.ch = owed(CH, res.out.ch, ['instructions', 'notes']);
-res.out.pu = owed(PU, res.out.pu, ['ingredients', 'instructions', 'notes', 'allergens', 'allergenRemovalsConfirmed']);
+res.out.pu = owed(PU, res.out.pu, ['ingredients', 'instructions', 'notes', 'kitchenNote', 'allergens', 'allergenRemovalsConfirmed']);
 const proposed = JSON.parse(JSON.stringify(live));
 proposed.recipes = proposed.recipes.map((r) => r.recipeName === 'Butter Chicken' ? res.out.ch : r.recipeName === 'Butter Chickpeas' ? res.out.pu : r);
 // Every other record byte-identical.
@@ -147,5 +152,5 @@ const othersAfter = proposed.recipes.filter((r) => !/^Butter Chick/.test(r.recip
 res.checks.otherRecordsIdentical = JSON.stringify(others) === JSON.stringify(othersAfter);
 fs.writeFileSync(path.join(outDir, 'records.proposed.json'), JSON.stringify(res.out, null, 2) + '\n');
 fs.writeFileSync(path.join(outDir, 'checks.json'), JSON.stringify({ roundTrip: res.roundTrip, checks: res.checks }, null, 2) + '\n');
-fs.writeFileSync(path.join(outDir, "checks.json"), JSON.stringify({ roundTrip: res.roundTrip, checks: res.checks }, null, 2) + "\n");
+fs.writeFileSync(path.join(outDir, 'library_shared.proposed.json'), JSON.stringify(proposed, null, 2) + '\n');
 console.log(JSON.stringify({ pull: PULL, rinse: RINSE, roundTrip: res.roundTrip, checks: res.checks, pageErrors: errs }, null, 1));

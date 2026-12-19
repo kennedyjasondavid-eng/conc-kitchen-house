@@ -14,7 +14,7 @@
 | 4 | The row says "Chickpeas, drained but not rinsed."; step 2 says "Drain and rinse the Chickpeas." | The row was changed on 2026-11-19 15:49 (`aecb4a3`, JK); the step was not. | Data, **needs Jason** |
 | 5 | Even with Milk removed, the pull would read vegan-friendly **unknown**, not yes | The words "but not rinsed." make CODEX's preparation reader (`_cxPreparationFacts`) treat the chickpeas as an unknown food ("CODEX doesn't know what it is"). This fails safe: unknown, never yes. No other row in the Library or the seed has this wording. | App limitation; the data wording avoids it |
 
-The Milk is **not** shown to be safe to remove by the software alone. The evidence that it is false: no ingredient row of either recipe, in any shared version since 2026-11-12, names dairy. Butter Chicken has never listed Milk. Curry House Mix lists no Milk. The record's own `sourceAllergens` has no Milk. The current one reader finds no Milk. What the software cannot know is kitchen practice, for example butter or cream added at the stove. That is question Q1.
+The Milk is **not** shown to be safe to remove by the software alone. The evidence that it is false: no ingredient row of either recipe, in any shared version since 2026-11-12, names dairy. Butter Chicken has never listed Milk. Curry House Mix lists no Milk. The record's own `sourceAllergens` has no Milk. The current one reader finds no Milk. What the software cannot know is kitchen practice, for example butter or cream added at the stove. Jason answered it on 2026-12-19: no dairy, coconut milk only (§4).
 
 ## 2. What each place shows today
 
@@ -43,71 +43,119 @@ The Milk is **not** shown to be safe to remove by the software alone. The eviden
 4. **DOOR's menu slot ticks only ever gain ticks.** If anyone presses "Add them" on the Butter Chickpeas slot before the correction, DAIRY stays on that slot after it. Nothing prompts anyone to untick it. This is DOOR's rule 4 (refresh adds only). Today the slot has no Dairy tick, so the correction lands cleanly.
 5. **The DOOR block in the Library file** is worked out when a record is saved. A later reader fix reaches DOOR only at the record's next Save. CODEX marks this (`_cxSharedDoorBehind`), and a Save sends it. A census found 14 records whose stored block differs from today's projection, mostly `veganFriendly` added since (`output/census.json`). None involves a removed allergen.
 
-## 4. The prepared correction (dry run, not applied)
+## 4. Jason's answers (2026-12-19) and the revised correction (dry run, for review; not applied)
 
-These are data only: two CONC Library records. There is **no app change**, no seed change and no data edition. The seed's settlements for both recipes already say the Library value stays (Q3, 2026-12-06).
+**The answers** (rulings index, 2026-12-19):
+1. **Dairy.** "Neither Butter Chicken nor Butter Chickpeas contains dairy. Coconut milk only. I confirm removal of the erroneous Milk designation from the recipe."
+2. **Pull.** "Reserve 8 lbs of base for Butter Chickpeas. Reconcile both recipes accordingly."
+3. **Rinse.** "Drain and rinse the chickpeas before cooking."
+4. **Naan.** "The naan probably contains dairy. Label verification is outstanding. Keep this separate from the recipe correction and ensure the vegan plate isn't inadvertently represented as dairy-free or suitable for vegans without verification."
+5. **Kitchen note.** "Retire the old minimum-batch note. The actual production requirement is 12–15 lbs of finished vegan Butter Chickpeas."
 
-**Butter Chickpeas:**
-- Milk comes off with its Option C stamp (`allergenRemovalsConfirmed: Milk`). The DOOR block names it (`removedAllergens: ["Milk"]`) and reads vegan-friendly **true**.
-- The pull row's amount follows Q2.
-- The chickpea row follows Q3. Its wording is chosen so CODEX knows the food: "Chickpeas, drained and rinsed" or "Chickpeas, drained".
-- Steps 1 and 3 name the step instead of numbering it: "up to its FOR VEGAN step" and "(its FOR VEGAN step)". A later step added to Butter Chicken cannot strand them.
-- Step 2 follows Q3.
-- Step 4's yield line follows Q2.
-- Two temperatures in step 3 and the notes are written °F first (Jason, 2026-11-19, ruling 12; Butter Chicken was corrected the same way on 2026-11-29).
+**The revised two-record diff** (`output/proposed_answered/library.diff`; records and checks beside it). Everything else in the Library is byte-identical.
 
-**Butter Chicken:**
-- The note says "pulled from this pot at the FOR VEGAN step" instead of "step 8".
-- Step 9 changes only if the answer to Q2 is 9 lbs.
+*Butter Chicken*
+- Step 9: "FOR VEGAN: with a clean ladle, move **8 lbs (about 3.7 L)** of the sauce into a clean pot or hotel pan before any Chicken goes in. That is the base for Butter Chickpeas (see that recipe). **Rexdale needs 12 to 15 lbs of finished Butter Chickpeas.**"
+  - The per-count line ("If the vegan count changes, pull about 2½ lbs per 5 portions") is removed, because the requirement is now stated by weight.
+  - The litres come from the recipe's own 7½ lbs ≈ 3.5 L.
+- Note: "pulled from this pot at **the FOR VEGAN step**" instead of "at step 8".
 
-**Unchanged:** every other record (checked byte-identical), and both records' portions, production, kitchen note and other allergens.
+*Butter Chickpeas*
+- **Milk (Dairy) is removed** with the Option C stamp `{family: Milk, by: "Jason (2026-12-19: no dairy, coconut milk only)"}`. The DOOR block reads no Milk, `veganFriendly: true`, `removedAllergens: ["Milk"]`.
+- **Ingredient rows:** "Butter Chicken base (see recipe)" **8 lbs**; "**Chickpeas, drained and rinsed**", 1 can (2.84 L).
+- **Steps:**
+  - 1: "… up to its **FOR VEGAN step** …"
+  - 2: "Drain and rinse the Chickpeas." (unchanged)
+  - 3: "Take the **8 lbs** of sauce … (its **FOR VEGAN step**) … bring to **165 °F (74 °C)** …"
+  - 4: "… Makes **about 12 to 13 lbs**. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas." The per-count line is removed.
+- **Notes:** temperatures written °F first.
+- **Kitchen note replaced:** "Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. This batch makes about 12 to 13 lbs (Jason, 2026-12-19)."
+  - It is **replaced rather than emptied**, because an emptied or deleted kitchen note does not reach devices that already hold the old one (A5 below; `scripts/kn_check.mjs`).
 
-**How it was built:** `scripts/build_correction.mjs` runs the real CODEX app with its own writers (`_cxSharedLocalRecordFromShared`, then `_cxSharedLibraryRecordFromEntry`). It then keeps the live record and replaces only the corrected fields and what derives from them (door block, fingerprint, savedAt, publishedBy, the stamp), as the edition script's `owedRecord` does. `savedAt` moves forward, as in the 2026-11-29 correction (`0f69785`).
-
-**All four answer combinations pass the same checks** (`output/proposed_<pull>_<rinse>/checks.json`, where `75` is 7½):
+**Checks** (`scripts/build_correction.mjs`, then `scripts/device_check.mjs`):
 - vegan-friendly yes;
-- the DOOR block has no Milk and `removedAllergens: ["Milk"]`;
-- Allergens to check is empty;
-- the pull amount is the same in the row, the child's step and the parent's step;
+- Allergens to check empty;
+- the pull is 8 lbs in the row and in both methods;
 - no numbered step reference remains;
+- no per-count line remains;
 - no °C-first temperature remains;
-- other records identical.
+- other records byte-identical.
 
-**Device check:** `scripts/device_check.mjs` installs the live Library on a fresh device, then the proposal. The device takes both records, Milk goes, and the pull reads vegan-friendly.
+A device that installed the live Library takes both records: Milk goes, the pull reads vegan-friendly, and the new kitchen note arrives. Without the stamp, a device keeps its Milk.
 
-**What it changes in DOOR:**
-- the vegan plate drops MILK;
-- the 2 vegan No Dairy residents lose their "No dairy" note;
-- the vegan box accepts Butter Chickpeas again for a new link;
-- the existing slot needs no change.
+Correction to the first round: its device check ran on a file whose `savedAt` had not moved. The script had lost its full-file write. The conclusion is unchanged: the update is taken on the fingerprint either way. `savedAt` now moves, as in `0f69785`.
 
-That is the reason for Q1 and Q4.
+### Yield against the 12–15 lb requirement: met, at the low end
 
-**How it would be applied, only on Jason's word:**
-1. Re-fetch `shared-library` and rebuild with the answers (the script refuses to guess).
-2. Show Jason the two-record diff.
-3. On his go, write `library_shared.json` on `shared-library` with the file sha (the same Contents API path as `scripts/edition-library-check.mjs --apply --yes`).
-4. Verify that Pages rebuilds `library_public.json` with the new door blocks.
-5. Run `device_check.mjs` against the live file.
+- **The arithmetic:** 8 lbs of sauce plus one CONC 2.84 L can of chickpeas, drained.
+  - CODEX's kitchen convention counts the can at **2268 g ≈ 5.0 lbs** drained (`index.html` ~26383; audit slice H, 2026-11-16).
+  - That gives **about 13 lbs** finished.
+  - A can that drains lighter (about 4 lbs) gives about 12 lbs.
+  - Heating to 165 °F loses a little more.
+  - So the recipe meets 12–15 lbs on the convention, but **sits at the bottom of the range and could finish just under 12 lbs**. It is not reliably inside the range until one batch is weighed.
+- **My first-round estimate of 3.9 lbs per can was below CODEX's convention.** On the convention, the old 7½ lbs gave about 12½ lbs, not 11.
+- **Discrepancies to flag:**
+  - (a) The record still says **15 portions at 12 oz (≈ 11¼ lbs)**, below the batch. HUB's portion-aware links scale CODEX by portions, so a cook opening it for a smaller vegan count sees the batch scaled below 12 lbs. The old note warned against exactly that. The portions field is left at 15 for your call.
+  - (b) **CODEX cannot weigh the chickpea row.** "Chickpeas, drained and rinsed | 1 can (2.84L)" reads as an unknown weight (0); a bare "can" reads 5 lbs (`scripts/weight_check.mjs`). So CODEX's own batch weight and scale-by-weight under-read this recipe as 8 lbs. The row is not reworded to get round it.
 
-An equivalent route in the app is Library check → Allergens to check → Butter Chickpeas → It's gone, then the text edits on the recipe page.
+## 5. The naan: keep separate, and sequence before the Library write
 
-## 5. Questions for Jason (culinary)
+**If the Library correction is applied alone, the vegan plate reads dairy-free** (`scripts/naan_options_probe.mjs`, invented rooms):
+- Wk1 SAT lunch's vegan CONTAINS line becomes `NIGHTSHADES, TREE NUTS, BEANS, COCONUT, WHEAT`.
+- The vegan No Dairy resident gets no note.
+- An invented vegan resident anaphylactic to dairy is **seated on the vegan plate with no stop**. Today the false Milk holds them.
+- The naan says nothing because it is a typed shared side ticked Gluten only. DOOR counts a typed side with any tick as answered (`doorTypedDishUnanswered`, DOOR `index.html` ~20989), so no "not verified" line prints.
+- Live today: 2 vegan No Dairy residents, 2 regular No Dairy residents, 0 anaphylactic to dairy.
 
-- **Q1. Is anything dairy ever added to Butter Chicken or its vegan pull** (butter, ghee, cream, yoghurt, or a dairy finish at the stove or at Rexdale)? If no, Milk comes off Butter Chickpeas with your confirmation. If yes, Milk must be added to Butter Chicken too, and Butter Chickpeas is not vegan.
-- **Q2. How much sauce is pulled: 7½ lbs or 9 lbs?**
-  - 7½ lbs plus one drained can of chickpeas (about 3.9 lb) is about 11 lbs, 15 portions at 12 oz. That is what both methods say today.
-  - 9 lbs is about 12½–13 lbs, about 17 portions at 12 oz (saucier at 15). Then Butter Chicken's step 9 reads "9 lbs (about 4.2 L)" and the per-5-portion line reads "about 3 lbs".
-  - Your 11-19 edit set the row to 9.
-- **Q3. Rinse the chickpeas or not?** Your 11-19 edit says not rinsed; the method says rinse. Either way the row's words will be "Chickpeas, drained [and rinsed]", with "do not rinse" in the method if that is the answer, so CODEX still knows the food.
-- **Q4. The naan on the vegan plate.** Wk1 SAT lunch's vegan line is "Butter Chickpeas, Naan, Green Beans". The naan is a typed box ticked Gluten only. Many bought naans contain milk or yoghurt, some egg. Today MILK prints on that plate only because of the false Milk. After the correction it would not print at all. Please confirm the naan's label before the Milk comes off. This is not something the software can know.
-- **Q5. The kitchen note** (2026-11-12) says "Batch makes about 15 lb (20 portions of 12 oz) … Don't scale the batch down to Rex's count." It was written for the old standalone recipe, before it became a pull. It disagrees with today's method (about 11 lbs, 15 portions, "if the vegan count changes, use about 2½ lbs per 5 portions"). Keep, rewrite or remove? The correction leaves it as it is until you say.
+**So the Library write should wait until a DOOR naan measure is approved and published, or go out together with it.** Each DOOR option is a menu publication of its own, for separate approval:
+
+| Option | How | Vegan CONTAINS shows dairy | "Not verified" shown | Effects |
+|---|---|---|---|---|
+| **Vb: tick Dairy on the Naan** | Edit Menu pill, save, publish (add-only) | yes, both plates | no (states dairy as fact, which is the safe side of "probably contains") | No Dairy residents get "No dairy"; regular No Dairy residents move to the vegan plate by the standing rule; anaphylactic-dairy residents move to the anaphylactic meal |
+| **Vc: label not checked on the Naan box** | Scripted editor state, then `saveMenuEdit`, then publish (A5 precedent, publication 64) | no | only on the rows of allergen-restricted residents ("check label: Naan") | routing unchanged; no hold; plain vegans see nothing |
+| **Vbc: both** | as above | yes | on restricted rows | as Vb, plus the notes |
+| Va: clear the Naan's ticks | Edit Menu, publish | no | yes, plate-level | removes a tick (breaks add-only) |
+| Vd: naan off the vegan plate | Edit Menu (`lines.vegan none`) | n/a | n/a | culinary change to the plate |
+
+- **Vb or Vbc** is the smallest data-only change that keeps the vegan plate from reading dairy-free.
+- **No data-only option** marks the vegan plate as unsuitable for plain vegans, or shows a plate-level "label not verified" line while keeping the Gluten tick. Both need DOOR code (A6, A7).
+- **The fully safe options for plain vegans** are culinary: Vd, or a verified vegan bread.
+
+**An existing DOOR defect that Vb would expose:** a vegan resident anaphylactic to an allergen on the day's meal is assigned the anaphylactic alternative "Plain Chicken Leg with Rice and Vegetables". `doorAssessAnaphAlternative` and `doorAnaphAlternativeLine` (DOOR ~37280–37322) never read the resident's diet. No such resident lives today. Recorded as A8.
+
+**The same exposure elsewhere on the menu** (`scripts/vegan_bread_census.mjs`): typed breads and starches on vegan plates ticked Gluten only, which count as answered.
+- W1 SUN dinner Noodles.
+- W2 WED lunch "Sweet Potato Biscuit". The CODEX recipe "Sweet Potato Biscuits" lists Milk; the typed name does not match it.
+- W3 SUN dinner Pasta; W3 WED lunch Tortilla chips; W3 FRI dinner Spring Roll.
+- W4 MON lunch Sub Bun.
+- **W4 THU dinner "Vegetable Egg Noodles"**: egg in the name, no Egg tick.
+- Typed naans with no tick already print "allergens not verified": W2 MON lunch, W3 TUE dinner, W4 SUN lunch.
+- 13 breakfast vegan lines name a roll or bagel, some with cream cheese.
+- These are for awareness, not part of this correction.
+
+**Remaining decisions (yours):**
+- **Q6.** Which naan measure: Vb, Vbc, Vc or Vd? Before or with the Library write?
+- **Q7.** Butter Chickpeas' portions field: keep 15, or set it to match the batch (about 17 at 12 oz)?
+- **Q8.** Should the first 8 lb batch be weighed, to confirm the 12–15 lb yield?
+
+**Proposed sequence:**
+1. Your review of this diff.
+2. The DOOR naan measure, approved and published (separate).
+3. Re-fetch `shared-library` and rebuild the correction.
+4. Show you the diff once more, and on your go write it (one Contents API write, file sha).
+5. Verify Pages `library_public.json` and run `device_check.mjs` on the live file.
+6. Separately, if you want it: link the typed "Butter Chicken" main to its recipe in DOOR, so the regular plate carries the lentils (a menu publication).
 
 ## 6. Application findings (not built; for a decision)
 
 - **A1. DOOR's Option C protects only families on the static feed** (`doorOverlaySharedRecipes`, `index.html` ~1924). A family that exists only in the Library would drop silently if a later Library copy left it out, stamped or not. Examples are Milk here and the lentils' Beans on Butter Chicken. CODEX's one-confirm Save is the only guard. This is defence in depth, not a live fault: CODEX never writes an unstamped shorter list. A fix would need DOOR to remember the last Library copy it read. A decision, not a quick change.
 - **A2. DOOR keeps an existing vegan-box link that its own rules would now refuse** ("lists Milk") and does not say so in the editor; only the "Add them" to-do shows. Mild; the plate still prints MILK. This correction removes the one live instance.
 - **A3. DOOR's plating does not read `veganFriendly`.** A vegan plate whose recipe says not vegan-friendly gives plain vegan residents no note. A product decision (the culinary list above already covers this meal).
+- **A5. CODEX does not carry a cleared kitchen note to other devices.** The shared writer leaves an empty kitchen note out (`_cxSharedLibraryRecordFromEntry`, unlike notes and times), and a device update takes a kitchen note only when one is present (`_cxSharedUpdateLocalFromShared`). Shown by `scripts/kn_check.mjs`. Worked around here by replacing the note. A small CODEX fix with a gate, if wanted.
+- **A6. DOOR prints no plate-level "not verified" line for a typed side that carries any tick.** A label-not-checked mark reaches only restricted residents' rows.
+- **A7. DOOR's "No Dairy gets the vegan plate" merge assumes the vegan plate is dairy-free**, and nothing warns a plain vegan about an animal-family item.
+- **A8. DOOR's anaphylactic alternative ignores diet** (a vegan can be assigned a chicken plate).
+- **A9. CODEX cannot weigh a drained can given with its size** ("1 can (2.84L)" reads as unknown weight; a bare "can" reads 5 lbs).
 - **A4. CODEX's preparation reader** reads "drained but not rinsed" as an unknown food. Fails safe. Left alone: the data wording avoids it, and the reader is shared with nutrition.
 
 ## 7. Related instances (same mechanisms), for awareness
@@ -124,8 +172,9 @@ An equivalent route in the app is Library check → Allergens to check → Butte
 
 - `scripts/probe.mjs`: CODEX readers on the live records.
 - `scripts/census.mjs`: the Library census.
-- `scripts/build_correction.mjs`: the dry-run builder (`--pull 7.5|9 --rinse yes|no`).
+- `scripts/build_correction.mjs`: the dry-run builder with Jason's answers. `scripts/build_correction_v1_variants.mjs` is the first round's builder for the four combinations.
+- `scripts/kn_check.mjs`: the kitchen-note carry check. `scripts/weight_check.mjs`: CODEX's weight reading of the chickpea row. `scripts/naan_options_probe.mjs` and `scripts/vegan_bread_census.mjs`: the DOOR naan options and census.
 - `scripts/device_check.mjs`: the device take-up check.
 - Run all four from a CODEX checkout with the Library file as the first argument.
 - `scripts/bc_*.mjs` and `scripts/door_slot_drift_census.mjs`: the DOOR probes. Run them from a scratch copy of DOOR; they expect `../live/` copies of the served `DOOR_RECIPE_DATA.json` and `library_public.json`.
-- `output/`: the census, the DOOR probe output (invented rooms only), and the four proposed record pairs with their checks.
+- `output/`: the census, the DOOR probe outputs (invented rooms only), and `proposed_answered/` (the records, checks and the two-record diff).

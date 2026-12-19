@@ -76,9 +76,21 @@
     "pullStepNumber": 9,
     "childStepRefsNumbered": 0,
     "parentNoteNumbered": false,
-    "methodPullLbs": "9",
-    "parentPullLbs": "9",
-    "ingredientPullLbs": 9,
+    "methodPullLbs": "8",
+    "kitchenNote": "Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. This batch makes about 12 to 13 lbs (Jason, 2026-12-19).",
+    "codexRawLbs": [
+      [
+        "Butter Chicken base (see recipe)",
+        8
+      ],
+      [
+        "Chickpeas, drained and rinsed",
+        0
+      ]
+    ],
+    "perCountLines": 0,
+    "parentPullLbs": "8",
+    "ingredientPullLbs": 8,
     "rinseRow": "Chickpeas, drained and rinsed",
     "rinseStep": "Drain and rinse the Chickpeas.",
     "celsiusFirst": [
