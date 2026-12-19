@@ -91,7 +91,7 @@ Reproduced independently on CODEX `436cbeb` with invented recipes, every outside
 - Not checked: device-local Settings and unsaved device moves.
 
 ## State at handoff
-- DOOR draft PR for O24: [conc-kitchen-door#399](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/pull/399) (branch `claude/cool-ptolemy-4xhffm`). Independent review round 1 found two older plates the hold missed (no-pork, several soft plates), a halal side under an unanswered main, roommate wording, and an inconsistent extra stop; all folded. The re-review result and the full browser lane are recorded in the PR.
+- DOOR draft PR for O24: [conc-kitchen-door#399](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/pull/399) (branch `claude/cool-ptolemy-4xhffm`). Independent review round 1 found two older plates the hold missed (no-pork, several soft plates), a halal side under an unanswered main, roommate wording, and an inconsistent extra stop; all folded. Rounds 2 to 4 confirmed the folds (round 4: NOT READY in a mixed service lists only the regular-meal rooms). Final state at `2cab2ad`: gate 37/37 (22 red on main), node lane 1494/0, browser lane 108/109 (the one failure, menu_flow_f6_delivery timing, fails on main too), GitHub DOOR safety checks green, mergeable. Ready for Jason's approval as food-safety owner; not merged.
 - HOUSE record PR (this checkpoint, Decisions 76 and 77, the 2026-12-19 rulings line): draft.
 - Nothing merged, deployed or published.
 
