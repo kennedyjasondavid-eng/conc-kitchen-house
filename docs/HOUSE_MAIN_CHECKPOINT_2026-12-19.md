@@ -62,7 +62,15 @@ Reproduced independently on CODEX `436cbeb` with invented recipes, every outside
 - Every staff-facing day count reads `staffDays`: the HACCP card CCP-3 and Hold line (with the words), Guides ("7 days at most", with the words), label snippets, the method generator and the template `{{days:}}` token.
 - Data edition `2026-12-19-interim-hold-ceiling`: the two seed methods that typed ten days (Vegan Baked Pasta step 6, Halal Glazed Chicken step 3) say 7. The feeds are rebuilt and resealed.
   - The Vegan Baked Pasta Library settlement is re-pointed. The CONC Library copy follows only after he approves the merge (`edition-library-check --apply`). No live data changed.
-- New gate: `tests/interim_hold_ceiling_gate.mjs`, 18 checks, failing 14 of 17 on main. The gates that pinned the old wording are being updated.
+- **Draft PR: [conc-recipe-hub#505](https://github.com/kennedyjasondavid-eng/conc-recipe-hub/pull/505)**, head 7293c5b, for Jason's review. Not merged.
+  - **New gate:** `tests/interim_hold_ceiling_gate.mjs`, 20 checks; 16 of 19 fail on main.
+  - **Fix found while updating gates:** the method engine's own `{days:}` filled the hold days straight from the table, so 108 template methods and 53 drafts still said "use within 10 days". Fixed, and the engine now falls back to the ceiling too.
+  - **Re-pins:** every gate that pinned the old words was re-pinned, and frozen lists and digests re-taken. A word diff shows only 10→7 or the ceiling words.
+  - **Test results:** node lane 455/455; full suite with Chromium reported 593/593 by the gate updater, and a clean rerun is in the PR.
+  - **Independent review:** round 1 found five browser gates, the Library copy, an engine fallback that failed open, and the approval wording. All were folded, and the recheck was clean.
+  - **Required after merge, with Jason's go:** the CONC Library copy of Vegan Baked Pasta still says 10 days until its shared save is written (`edition-library-check --apply`). The correction is not complete until then. Re-stamp the approval date after that.
+  - **Question for Jason:** should CCP-3's "a longer hold would need a validated barrier" add "and the food-safety owner's approval"?
+  - **Recorded follow-up, not built:** Check & save has no check for a typed use-by past the ceiling, so methods already saved on devices may still say 10 days.
 
 **EXPO (read-only; proposal, no code):**
 - **Today:** 10 is EXPO's hard stop everywhere: the placement loop, scoring, the default keep, move refusal, the board error and the Publish hold. The 7 is soft: a scoring penalty, fridge relief, and the card note "past the usual 7; keeps up to 10 days". Automatic placement reaches 8 to 10 only when no day from 1 to 7 fits. A device's "usual" Settings value can itself be set up to 10.
