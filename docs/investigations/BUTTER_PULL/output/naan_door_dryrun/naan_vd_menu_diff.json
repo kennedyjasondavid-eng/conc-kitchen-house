@@ -1,0 +1,450 @@
+{
+ "Vd+B": {
+  "menu_current.json": [
+   [
+    "._meta.flow.components.menu",
+    "sha256:cd459c462641d112a2b1e2e588f714f4ad79a40c5e469b92ecbca03961c1a661",
+    "sha256:b88513aa8ba2ec010b186e5aa6418c941240e2af332c86d8ff81a1f4ed86e704"
+   ],
+   [
+    "._meta.flow.inputRevision",
+    "sha256:c546ba9ea1c90a3be3dcc547a2f6185b65b9dab4a421031c6e1523bab214fa40",
+    "sha256:94436f4a99cf75e94c9aaef0643fc581e1e48b8c4a43c1c705448124135cb93b"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_veg",
+    "Butter Chickpeas, Naan, Green Beans",
+    "Butter Chickpeas, Green Beans"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_flags.hasDairy",
+    false,
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.allergens_lunch",
+    "gluten, tree nuts",
+    "gluten, dairy, tree nuts"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.flags.hasDairy",
+    "(absent)",
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.declared",
+    "(absent)",
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.lines",
+    "(absent)",
+    {
+     "vegan": {
+      "mode": "none"
+     }
+    }
+   ]
+  ],
+  "menu_overlay.json": [
+   [
+    ".1.SATURDAY.lunch_veg",
+    "Butter Chickpeas, Naan, Green Beans",
+    "Butter Chickpeas, Green Beans"
+   ],
+   [
+    ".1.SATURDAY.lunch_flags.hasDairy",
+    false,
+    true
+   ],
+   [
+    ".1.SATURDAY.allergens_lunch",
+    "gluten, tree nuts",
+    "gluten, dairy, tree nuts"
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.flags.hasDairy",
+    "(absent)",
+    true
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.declared",
+    "(absent)",
+    true
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.lines",
+    "(absent)",
+    {
+     "vegan": {
+      "mode": "none"
+     }
+    }
+   ],
+   [
+    "._meta.dayEditedAt.1|SATURDAY",
+    1797507914470,
+    1797681600000
+   ],
+   [
+    "._meta.flow.components.menu",
+    "sha256:cd459c462641d112a2b1e2e588f714f4ad79a40c5e469b92ecbca03961c1a661",
+    "sha256:b88513aa8ba2ec010b186e5aa6418c941240e2af332c86d8ff81a1f4ed86e704"
+   ],
+   [
+    "._meta.flow.inputRevision",
+    "sha256:c546ba9ea1c90a3be3dcc547a2f6185b65b9dab4a421031c6e1523bab214fa40",
+    "sha256:94436f4a99cf75e94c9aaef0643fc581e1e48b8c4a43c1c705448124135cb93b"
+   ],
+   [
+    "._meta.dayEditedBy.1|SATURDAY",
+    "JK",
+    "Dry run (invented residents)"
+   ]
+  ],
+  "routing_by_meal.json": [
+   [
+    ".routing.1.SATURDAY.lunch.Vegan / Vegetarian",
+    3,
+    5
+   ],
+   [
+    ".routing.1.SATURDAY.lunch.Regular",
+    7,
+    2
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Butter Chickpeas",
+    3,
+    5
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Naan",
+    10,
+    2
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Green Beans",
+    10,
+    7
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Butter Chicken",
+    7,
+    2
+   ],
+   [
+    ".routing.1.SATURDAY.lunch.Anaphylactic Alternative",
+    "(absent)",
+    3
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts.Vegan / Vegetarian",
+    3,
+    5
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts.Regular",
+    7,
+    2
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Butter Chickpeas",
+    3,
+    5
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Naan",
+    10,
+    2
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Green Beans",
+    10,
+    7
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Butter Chicken",
+    7,
+    2
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts.Anaphylactic Alternative",
+    "(absent)",
+    3
+   ]
+  ]
+ },
+ "Vd+C": {
+  "menu_current.json": [
+   [
+    "._meta.flow.components.menu",
+    "sha256:cd459c462641d112a2b1e2e588f714f4ad79a40c5e469b92ecbca03961c1a661",
+    "sha256:82c5a1abca1fcea4419f9f9eb3099891bc7530eca2dce5c421cf8c580fa3054c"
+   ],
+   [
+    "._meta.flow.inputRevision",
+    "sha256:c546ba9ea1c90a3be3dcc547a2f6185b65b9dab4a421031c6e1523bab214fa40",
+    "sha256:381025ed0440594eb3be2b63839138bc2a8dbf5ad23632569bb9c24d83f02d13"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_veg",
+    "Butter Chickpeas, Naan, Green Beans",
+    "Butter Chickpeas, Green Beans"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.labelUnchecked",
+    "(absent)",
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.lines",
+    "(absent)",
+    {
+     "vegan": {
+      "mode": "none"
+     }
+    }
+   ]
+  ],
+  "menu_overlay.json": [
+   [
+    ".1.SATURDAY.lunch_veg",
+    "Butter Chickpeas, Naan, Green Beans",
+    "Butter Chickpeas, Green Beans"
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.labelUnchecked",
+    "(absent)",
+    true
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.lines",
+    "(absent)",
+    {
+     "vegan": {
+      "mode": "none"
+     }
+    }
+   ],
+   [
+    "._meta.dayEditedAt.1|SATURDAY",
+    1797507914470,
+    1797681600000
+   ],
+   [
+    "._meta.flow.components.menu",
+    "sha256:cd459c462641d112a2b1e2e588f714f4ad79a40c5e469b92ecbca03961c1a661",
+    "sha256:82c5a1abca1fcea4419f9f9eb3099891bc7530eca2dce5c421cf8c580fa3054c"
+   ],
+   [
+    "._meta.flow.inputRevision",
+    "sha256:c546ba9ea1c90a3be3dcc547a2f6185b65b9dab4a421031c6e1523bab214fa40",
+    "sha256:381025ed0440594eb3be2b63839138bc2a8dbf5ad23632569bb9c24d83f02d13"
+   ],
+   [
+    "._meta.dayEditedBy.1|SATURDAY",
+    "JK",
+    "Dry run (invented residents)"
+   ]
+  ],
+  "routing_by_meal.json": [
+   [
+    ".routing.1.SATURDAY.lunch._components.Naan",
+    10,
+    7
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Naan",
+    10,
+    7
+   ]
+  ]
+ },
+ "Vd+BC": {
+  "menu_current.json": [
+   [
+    "._meta.flow.components.menu",
+    "sha256:cd459c462641d112a2b1e2e588f714f4ad79a40c5e469b92ecbca03961c1a661",
+    "sha256:de7d3e1a1b8755a1b76cbbbccc2d349f8d91dfc01aa9abe5fb892d02ceff85c2"
+   ],
+   [
+    "._meta.flow.inputRevision",
+    "sha256:c546ba9ea1c90a3be3dcc547a2f6185b65b9dab4a421031c6e1523bab214fa40",
+    "sha256:92c5c0da5a2bc30578422e589238151097190a839f1a20988f7c24c270d768ab"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_veg",
+    "Butter Chickpeas, Naan, Green Beans",
+    "Butter Chickpeas, Green Beans"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_flags.hasDairy",
+    false,
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.allergens_lunch",
+    "gluten, tree nuts",
+    "gluten, dairy, tree nuts"
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.flags.hasDairy",
+    "(absent)",
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.declared",
+    "(absent)",
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.labelUnchecked",
+    "(absent)",
+    true
+   ],
+   [
+    ".menu.1.SATURDAY.lunch_slots.starch.lines",
+    "(absent)",
+    {
+     "vegan": {
+      "mode": "none"
+     }
+    }
+   ]
+  ],
+  "menu_overlay.json": [
+   [
+    ".1.SATURDAY.lunch_veg",
+    "Butter Chickpeas, Naan, Green Beans",
+    "Butter Chickpeas, Green Beans"
+   ],
+   [
+    ".1.SATURDAY.lunch_flags.hasDairy",
+    false,
+    true
+   ],
+   [
+    ".1.SATURDAY.allergens_lunch",
+    "gluten, tree nuts",
+    "gluten, dairy, tree nuts"
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.flags.hasDairy",
+    "(absent)",
+    true
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.declared",
+    "(absent)",
+    true
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.labelUnchecked",
+    "(absent)",
+    true
+   ],
+   [
+    ".1.SATURDAY.lunch_slots.starch.lines",
+    "(absent)",
+    {
+     "vegan": {
+      "mode": "none"
+     }
+    }
+   ],
+   [
+    "._meta.dayEditedAt.1|SATURDAY",
+    1797507914470,
+    1797681600000
+   ],
+   [
+    "._meta.flow.components.menu",
+    "sha256:cd459c462641d112a2b1e2e588f714f4ad79a40c5e469b92ecbca03961c1a661",
+    "sha256:de7d3e1a1b8755a1b76cbbbccc2d349f8d91dfc01aa9abe5fb892d02ceff85c2"
+   ],
+   [
+    "._meta.flow.inputRevision",
+    "sha256:c546ba9ea1c90a3be3dcc547a2f6185b65b9dab4a421031c6e1523bab214fa40",
+    "sha256:92c5c0da5a2bc30578422e589238151097190a839f1a20988f7c24c270d768ab"
+   ],
+   [
+    "._meta.dayEditedBy.1|SATURDAY",
+    "JK",
+    "Dry run (invented residents)"
+   ]
+  ],
+  "routing_by_meal.json": [
+   [
+    ".routing.1.SATURDAY.lunch.Vegan / Vegetarian",
+    3,
+    5
+   ],
+   [
+    ".routing.1.SATURDAY.lunch.Regular",
+    7,
+    2
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Butter Chickpeas",
+    3,
+    5
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Naan",
+    10,
+    2
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Green Beans",
+    10,
+    7
+   ],
+   [
+    ".routing.1.SATURDAY.lunch._components.Butter Chicken",
+    7,
+    2
+   ],
+   [
+    ".routing.1.SATURDAY.lunch.Anaphylactic Alternative",
+    "(absent)",
+    3
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts.Vegan / Vegetarian",
+    3,
+    5
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts.Regular",
+    7,
+    2
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Butter Chickpeas",
+    3,
+    5
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Naan",
+    10,
+    2
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Green Beans",
+    10,
+    7
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts._components.Butter Chicken",
+    7,
+    2
+   ],
+   [
+    ".flow.rotation.1.SATURDAY.lunch.counts.Anaphylactic Alternative",
+    "(absent)",
+    3
+   ]
+  ]
+ }
+}

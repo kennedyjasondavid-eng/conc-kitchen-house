@@ -1,0 +1,116 @@
+{
+ "10": {
+  "base": 15,
+  "scale": 0.6666666666666666,
+  "portionsInput": "10",
+  "batchNote": [
+   "Ingredient planning only for 10 portions. Amounts in the steps are for the full batch of 15. The method has not been adapted; use the original batch for Cook mode."
+  ],
+  "steps": [
+   "Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken.",
+   "Drain and rinse the Chickpeas.",
+   "Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it. (for 15)",
+   "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. (for 15)"
+  ],
+  "ingRows": [
+   "For the Vegan Pull",
+   "5¼ lbs Butter Chicken base (missing)",
+   "1 can (2.84L) (uses ⅔) Chickpeas, drained and rinsed"
+  ],
+  "cookBtn": [],
+  "production": [
+   "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. (for 15)",
+   "Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken. Drain and rinse the Chickpeas. Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it. (for 15) Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. (for 15)",
+   "METHOD Ingredient planning only for 10 portions. Amounts in the steps are for the full batch of 15. The method has not been adapted; use the original batch for Cook mode. Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken. Drain and rinse the Chickpeas. Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it. (for 15) Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. (for 15)",
+   "INGREDIENTS PORTIONS − + ↺ Save as new dish… By % or weight… Kitchen Metric Adjust units by row Cook for 10 (Rexdale) · Batch information Scale to 10 For the Vegan Pull 5¼ lbs Butter Chicken base (missing) 1 can (2.84L) (uses ⅔) Chickpeas, drained and rinsed METHOD Ingredient planning only for 10 portions. Amounts in the steps are for the full batch of 15. The method has not been adapted; use the original batch for Cook mode. Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken. Drain and rinse the Chickpeas. Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it. (for 15) Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas. (for 15)"
+  ],
+  "batch": [
+   "Cook for 10 (Rexdale) · Batch information Scale to 10"
+  ],
+  "yieldLine": [
+   "Scaled to 10 portions of 12 oz — the recipe makes 15"
+  ],
+  "errs": [],
+  "cooksCard": {
+   "ok": true,
+   "head": " Butter Chickpeas — Cook's Card Preview Service copy · 10 portions · based on Butter Chickpeas v1 - 15 -> 10 portions; 2 rows recalculated; 0 held/as-needed rows; 0 rows need review Butter Chickpeas Scaled: 15 → 10 portions ProteinVegan10 portions of 12 oz Coo",
+   "rows": [
+    "5¼ lbs Butter Chicken base",
+    "1 can (2.84L) (uses ⅔) Chickpeas,",
+    "13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas."
+   ],
+   "batch": [
+    "Cook for 10 (Rexdale) · recipe written for 15 · DOOR count as of Dec 18 Prepared: 2026-12-19 Allergens: Nightshades (Diced Tomatoes, Crushed Tomatoes) | Tree Nuts (Coconut, Coconut Milk) | Beans (Chickpeas) Ingredients QtyUnitIngredient For the Vegan Pull 5¼ lbs Butter Chicken base (see recipe) 1 can (2."
+   ],
+   "planning": [
+    "Ingredient planning only for 10 portions."
+   ],
+   "take": [
+    "Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle.",
+    "(for 15)",
+    "(for 15)"
+   ],
+   "prod": [],
+   "kept": []
+  }
+ },
+ "none": {
+  "base": 15,
+  "scale": 1,
+  "portionsInput": "15",
+  "batchNote": [],
+  "steps": [
+   "Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken.",
+   "Drain and rinse the Chickpeas.",
+   "Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it.",
+   "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas."
+  ],
+  "ingRows": [
+   "For the Vegan Pull",
+   "8 lbs Butter Chicken base (missing)",
+   "1 can (2.84L) Chickpeas, drained and rinsed"
+  ],
+  "cookBtn": [
+   "Cook this"
+  ],
+  "production": [
+   "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas.",
+   "Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken. Drain and rinse the Chickpeas. Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it. Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas.",
+   "METHOD Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken. Drain and rinse the Chickpeas. Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it. Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas.",
+   "INGREDIENTS PORTIONS − + By % or weight… Kitchen Metric Adjust units by row Cook for 10 (Rexdale) · Batch information Scale to 10 For the Vegan Pull 8 lbs Butter Chicken base (missing) 1 can (2.84L) Chickpeas, drained and rinsed METHOD Make the Butter Chicken base stew (see that recipe) up to its FOR VEGAN step: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken. Drain and rinse the Chickpeas. Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 165 °F (74 °C), stirring gently from the bottom. Keep the chicken tongs, spoons and boards away from it. Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas."
+  ],
+  "batch": [
+   "Cook for 10 (Rexdale) · Batch information Scale to 10"
+  ],
+  "yieldLine": [
+   "Makes 15 portions of 12 oz",
+   "Cool in the blast chiller, vac bag and label VEGAN. It travels and is stored with the Butter Chicken, in its own bags. Makes about 12 to 13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas."
+  ],
+  "errs": [],
+  "cooksCard": {
+   "ok": true,
+   "head": " Butter Chickpeas — Cook's Card Preview Working recipe · 15 portions · based on Butter Chickpeas v1 Butter Chickpeas ProteinVegan15 portions of 12 oz Cook’s Card · Written batch: 15 portions · Output batch: 15 portions (as written)Saved recipe source · source ",
+   "rows": [
+    "8 lbs Butter Chicken base",
+    "1 can (2.84L) Chickpeas,",
+    "8.0 lbs Method Step 1 Make the Butter Chicken base",
+    "13 lbs. Rexdale needs 12 to 15 lbs of finished Butter Chickpeas."
+   ],
+   "batch": [
+    "Cook for 10 (Rexdale) · recipe written for 15 · DOOR count as of Dec 18The amounts on this card are for 15 portions."
+   ],
+   "planning": [],
+   "take": [
+    "Take the 8 lbs of sauce pulled before any Chicken went in (its FOR VEGAN step) into a clean pot or hotel pan with a clean ladle."
+   ],
+   "prod": [],
+   "kept": []
+  }
+ },
+ "served": [
+  "conc-kitchen-house/sites.json",
+  "conc-kitchen-door/menu_current.json",
+  "conc-kitchen-hub/hub_schedule.json",
+  "conc-kitchen-door/routing_by_meal.json"
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "stepRefs": [
+  {
+   "name": "Butter Chicken",
+   "step": 1,
+   "text": "Season Chicken with Salt and Pepper + a sprinkling of Curry Spice Mix. Roast at 425°F until internal temp reaches 195°F. Set aside to cool, then chop into bite-",
+   "bases": [
+    "Curry House Mix (see recipe) 2 cups"
+   ]
+  },
+  {
+   "name": "Butter Chickpeas",
+   "step": 1,
+   "text": "Make the Butter Chicken base stew (see that recipe) through its step 7: the lentils, tomatoes, coconut milk and cilantro all go in before the chicken.",
+   "bases": [
+    "Butter Chicken base (see recipe) 9 lbs"
+   ]
+  },
+  {
+   "name": "Butter Chickpeas",
+   "step": 3,
+   "text": "Take the 7½ lbs of sauce pulled before any Chicken went in (its step 8) into a clean pot or hotel pan with a clean ladle. Fold in the Chickpeas and bring to 74°",
+   "bases": [
+    "Butter Chicken base (see recipe) 9 lbs"
+   ]
+  },
+  {
+   "name": "Vegan Bolognese",
+   "step": 1,
+   "text": "While the Bolognese Sauce simmers (its step 5), heat the Oil in a clean pan and sauté the Vegan Meat Replacement until heated through and lightly browned, break",
+   "bases": [
+    "Bolognese Sauce base (see recipe) 3 L",
+    "Vegan Meat Replacement (see recipe) 5 lbs"
+   ]
+  },
+  {
+   "name": "Vegan Bolognese",
+   "step": 2,
+   "text": "Take the 3 L of Bolognese Sauce pulled before any Beef went in (its step 6) into a clean pot. Remove any Bay Leaves, fold in the browned Vegan Meat Replacement ",
+   "bases": [
+    "Bolognese Sauce base (see recipe) 3 L",
+    "Vegan Meat Replacement (see recipe) 5 lbs"
+   ]
+  },
+  {
+   "name": "Vegan White Chili",
+   "step": 1,
+   "text": "Make the White Chicken & Chickpea Chili (see that recipe) through its step 9: the beans, chickpeas, peppers, jalapeños, tomatillo salsa, lime juice, slurry and ",
+   "bases": [
+    "White Chicken & Chickpea Chili base (see recipe) 10 lbs"
+   ]
+  },
+  {
+   "name": "Vegan White Chili",
+   "step": 2,
+   "text": "Take the 10 lbs of chili pulled before any Chicken went in (its step 10) into a clean pot or hotel pan with a clean ladle. Keep the chicken tongs, spoons and bo",
+   "bases": [
+    "White Chicken & Chickpea Chili base (see recipe) 10 lbs"
+   ]
+  },
+  {
+   "name": "Vegan White Chili",
+   "step": 4,
+   "text": "To serve: reheat in the bags and toss with cooked fusilli pasta, as the chili recipe says (its step 13). About 10 oz of chili per portion.",
+   "bases": [
+    "White Chicken & Chickpea Chili base (see recipe) 10 lbs"
+   ]
+  }
+ ],
+ "namedByRow": [
+  {
+   "name": "Butter Chickpeas",
+   "fams": [
+    "Milk (Dairy)"
+   ]
+  }
+ ],
+ "vfUnknownPrep": [
+  {
+   "name": "Butter Chickpeas",
+   "row": "Chickpeas, drained but not rinsed.",
+   "door": false
+  }
+ ],
+ "doorDiff": [
+  {
+   "name": "Baked Cajun Tofu",
+   "stored": {
+    "a": [
+     "Soy (Tofu)",
+     "Spicy (Cajun Spice)",
+     "Nightshades (Paprika, Cayenne — Cajun Spice)",
+     "Sulphites (Vinegar)"
+    ],
+    "vf": null
+   },
+   "now": {
+    "a": [
+     "Soy (Tofu)",
+     "Spicy (Cajun Spice)",
+     "Nightshades (Paprika, Cayenne — Cajun Spice)",
+     "Sulphites (Vinegar)"
+    ],
+    "vf": true
+   }
+  },
+  {
+   "name": "Caribbean Stew with Sweet Potato and Collard Greens",
+   "stored": {
+    "a": [
+     "Sulphites (Wine Vinegar)",
+     "Nightshades (Paprika, Scotch Bonnet)",
+     "Spicy (Scotch Bonnet)",
+     "Nightshades (Caribbean Curry — Paprika, Chili Flakes)",
+     "Spicy (Chili Flakes)",
+     "Tree Nuts (Coconut, Coconut Milk)",
+     "Beans (Chickpeas)"
+    ]
+   },
+   "now": {
+    "a": [
+     "Sulphites (Wine Vinegar)",
+     "Nightshades (Paprika, Scotch Bonnet)",
+     "Spicy (Scotch Bonnet)",
+     "Nightshades (Caribbean Curry — Paprika, Chili Flakes)",
+     "Spicy (Chili Flakes)",
+     "Tree Nuts (Coconut, Coconut Milk)",
+     "Beans (Chickpeas)"
+    ],
+    "vf": true
+   }
+  },
+  {
+   "name": "Garlic Sauce",
+   "stored": {
+    "a": [
+     "Sulphites (Lemon Juice)",
+     "Beans (Chickpeas)"
+    ]
+   },
+   "now": {
+    "a": [
+     "Sulphites (Lemon Juice)",
+     "Beans (Chickpeas)"
+    ],
+    "vf": true
+   }
+  },
+  {
+   "name": "Plain Basa with Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": false
+   }
+  },
+  {
+   "name": "Plain Basa with Rice, Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": false
+   }
+  },
+  {
+   "name": "Plain Basa with Roasted Yams, Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": false
+   }
+  },
+  {
+   "name": "Plain Chicken Leg with Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": false
+   }
+  },
+  {
+   "name": "Plain Chicken Leg with Rice, Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": false
+   }
+  },
+  {
+   "name": "Plain Chicken Leg with Roasted Yams, Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": false
+   }
+  },
+  {
+   "name": "Plain Tofu with Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": null
+   }
+  },
+  {
+   "name": "Plain Tofu with Rice, Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": null
+   }
+  },
+  {
+   "name": "Plain Tofu with Roasted Yams, Carrot and Zucchini",
+   "stored": {},
+   "now": {
+    "a": [],
+    "vf": null
+   }
+  },
+  {
+   "name": "Southeast Asian Spice Mix (for Chicken and Tofu)",
+   "stored": {
+    "a": [
+     "Spicy (Chili)",
+     "Nightshades (Smoked Paprika, Cayenne)"
+    ]
+   },
+   "now": {
+    "a": [
+     "Spicy (Chili)",
+     "Nightshades (Smoked Paprika, Cayenne)"
+    ],
+    "vf": true
+   }
+  },
+  {
+   "name": "Thai Green Curry Sauce – Bagged (Fish & Tofu)",
+   "stored": {
+    "a": [
+     "Tree Nuts (Coconut)",
+     "Gluten (source card)",
+     "Soy (source card)",
+     "Milk (source card)",
+     "Tree Nuts (source card)",
+     "Spicy (source card)",
+     "Corn (Corn Starch)",
+     "Sulphites (Lime Juice)",
+     "Nightshades (Green Curry Paste — Jalapeño)"
+    ]
+   },
+   "now": {
+    "a": [
+     "Tree Nuts (Coconut)",
+     "Gluten (source card)",
+     "Soy (source card)",
+     "Milk (source card)",
+     "Tree Nuts (source card)",
+     "Spicy (source card)",
+     "Corn (Corn Starch)",
+     "Sulphites (Lime Juice)",
+     "Nightshades (Green Curry Paste — Jalapeño)"
+    ],
+    "vf": false
+   }
+  }
+ ],
+ "qtyMismatch": [
+  {
+   "name": "Beef Chili",
+   "row": "Vegan Meat Replacement (see recipe)",
+   "qty": "3.5 lbs",
+   "method": [
+    "3 L",
+    "8½ lbs",
+    "4 L",
+    "12 lbs",
+    "2⅔ lbs",
+    "1 lb",
+    "10 lb",
+    "120 lbs",
+    "12 lbs"
+   ]
+  },
+  {
+   "name": "Beef Nacho Mix",
+   "row": "Nacho Spice Mix (see recipe)",
+   "qty": "1 cup",
+   "method": [
+    "10 lb"
+   ]
+  },
+  {
+   "name": "Butter Chicken",
+   "row": "Curry House Mix (see recipe)",
+   "qty": "2 cups",
+   "method": [
+    "1 kg",
+    "2.5 L",
+    "7½ lbs",
+    "3.5 L",
+    "2½ lbs",
+    "10 lb"
+   ]
+  },
+  {
+   "name": "Butter Chickpeas",
+   "row": "Butter Chicken base (see recipe)",
+   "qty": "9 lbs",
+   "method": [
+    "7½ lbs",
+    "11 lbs",
+    "2½ lbs"
+   ]
+  },
+  {
+   "name": "Chicken Al Pastor",
+   "row": "Al Pastor Marinade (see recipe)",
+   "qty": "2 L",
+   "method": [
+    "10lb"
+   ]
+  },
+  {
+   "name": "Chicken Carnitas",
+   "row": "Carnitas Spice Mix (see recipe)",
+   "qty": "3 cups",
+   "method": [
+    "10lb"
+   ]
+  },
+  {
+   "name": "Chicken Carnitas",
+   "row": "Carnitas Sauce (see recipe)",
+   "qty": "2 L",
+   "method": [
+    "10lb"
+   ]
+  },
+  {
+   "name": "Chicken Souvlaki",
+   "row": "Souvlaki Marinade (see recipe)",
+   "qty": "2 L",
+   "method": [
+    "10lb"
+   ]
+  },
+  {
+   "name": "Piri Piri Chicken",
+   "row": "Piri Piri Spice Mix (see recipe)",
+   "qty": "3 cups",
+   "method": [
+    "10 lb"
+   ]
+  },
+  {
+   "name": "Piri Piri Chicken",
+   "row": "Piri Piri Sauce (see recipe)",
+   "qty": "2 L",
+   "method": [
+    "10 lb"
+   ]
+  },
+  {
+   "name": "Piri Piri Sauce",
+   "row": "Piri Piri Spice Mix (see recipe)",
+   "qty": "0.5 cup",
+   "method": [
+    "0.5 L",
+    "2 L",
+    "25 kg"
+   ]
+  },
+  {
+   "name": "Pork Souvlaki",
+   "row": "Souvlaki Marinade (see recipe)",
+   "qty": "3 L",
+   "method": [
+    "10lb"
+   ]
+  },
+  {
+   "name": "Vegan Baked Pasta",
+   "row": "Vegan Meat Replacement (see recipe)",
+   "qty": "8 lbs",
+   "method": [
+    "10lb"
+   ]
+  },
+  {
+   "name": "Vegan Bolognese",
+   "row": "Bolognese Sauce base (see recipe)",
+   "qty": "3 L",
+   "method": [
+    "3 L",
+    "12 lbs",
+    "0.7 L",
+    "1¼ lbs"
+   ]
+  },
+  {
+   "name": "Vegan Bolognese",
+   "row": "Vegan Meat Replacement (see recipe)",
+   "qty": "5 lbs",
+   "method": [
+    "3 L",
+    "12 lbs",
+    "0.7 L",
+    "1¼ lbs"
+   ]
+  },
+  {
+   "name": "Vegan Vindaloo",
+   "row": "Vindaloo Sauce (see recipe)",
+   "qty": "5 lbs",
+   "method": [
+    "10qt"
+   ]
+  },
+  {
+   "name": "Vegan White Chili",
+   "row": "White Chicken & Chickpea Chili base (see recipe)",
+   "qty": "10 lbs",
+   "method": [
+    "10 lbs"
+   ]
+  },
+  {
+   "name": "Vindaloo Marinade",
+   "row": "Vindaloo Ground Spice Mix (see recipe)",
+   "qty": "3 cups",
+   "method": [
+    "10qt"
+   ]
+  }
+ ]
+}
