@@ -1,6 +1,6 @@
 # HOUSE: Main checkpoint, 2026-12-19
 
-Main 7 took over from `HOUSE_MAIN_CHECKPOINT_2026-12-17_late.md` with Jason's immediate safety commission (O24 and O25). Decision 74 stays separate and was not touched. The rulings index (2026-12-19 line) and Decisions 76 and 77 are the record; this note says where things stand and where to pick up. Verify against current main before acting.
+Main 7 took over from `HOUSE_MAIN_CHECKPOINT_2026-12-17_late.md` with Jason's immediate safety commission (O24 and O25). Decision 74 stays separate and was not touched. The rulings index (2026-12-19 lines, Decisions 76 ruled) and Decisions 77 are the record; this note says where things stand and where to pick up. Verify against current main before acting.
 
 Revisions read: HOUSE `a0cbfe6`, DOOR `fc4f846` (its `index.html` is byte-identical to the `426f47b5` the O24 investigation tested, sha256 `7ded8ff4…c63c7`), CODEX `436cbeb` (the revision O25 tested). No open PR duplicated this work. The commission's evidence bundles stay outside every repository.
 
@@ -19,11 +19,17 @@ Revisions read: HOUSE `a0cbfe6`, DOOR `fc4f846` (its `index.html` is byte-identi
 - No new download block: a plate-only hold with no separate meal named is state `plate-hold` (section line "UNRESOLVED — no separate meal named. Supervisor to confirm an alternative before service"). NOT READY for an unnamed separate meal on a regular-meal hold is unchanged.
 - The editor's seat preview (`doorSeatsForFacts`) uses the same reader without the meal's boxes, so it misses holds on the no-pork box, halal sides and kitchen-named answered plates; the intake preview (`routeResident`) and the editor's anaphylactic outcome count read the regular meal only. Display only; the sheet and the workbook hold.
 
-**Tests:** new gate `tests/browser/o24_plate_hold.mjs` (36 checks, each needing the hold AND the stop; red 21/36 on `fc4f846`, 36/36 on the branch), added to CI. Slice B's gate checks 9e and 9g now expect a recorded conflict on a kitchen-named plate to hold the resident (Decisions 76 (c)); the approved words are unchanged. The identity gates (`plain_plate_options`, `library_recipe_lookup_boundary`) pass unchanged: on the frozen real-menu copy (three anaphylactic residents) all 84 sheets are byte-identical, so nobody on that copy is newly held. Node lane: 1494 pass, 0 fail. `menu_flow_f6_delivery` fails 3 to 4 timing checks in this container on unchanged main as well (environmental, not this change).
+**Tests:** new gate `tests/browser/o24_plate_hold.mjs` (37 checks, each needing the hold AND the stop; red 22/37 on `fc4f846`, 37/37 on the branch), added to CI. Slice B's gate checks 9e and 9g now expect a recorded conflict on a kitchen-named plate to hold the resident (Decisions 76 (c)); the approved words are unchanged. The identity gates (`plain_plate_options`, `library_recipe_lookup_boundary`) pass unchanged: on the frozen real-menu copy (three anaphylactic residents) all 84 sheets are byte-identical, so nobody on that copy is newly held. Node lane: 1494 pass, 0 fail. `menu_flow_f6_delivery` fails 3 to 4 timing checks in this container on unchanged main as well (environmental, not this change).
 
 **Before and after, as the plater reads it** (O24 matrix S1, sesame on the vegan and halal plates only): before, R202 sat in the vegan list reading "No sesame" in plain type, counted on the vegan plate. After, R202 is in the anaphylactic section, red: "ANAPHYLACTIC · Held off the vegan / vegetarian plate · UNRESOLVED — Do not serve the Synth Tofu Stir-fry (sesame). Supervisor to confirm an alternative before service."; the vegan total drops by one; the anaphylactic total rises by one.
 
 **Downstream:** no published shape changes. The values move: `routing_by_meal.json` counts and `_components` follow the plating engine, so a held resident leaves the vegan or halal count and joins Anaphylactic Alternative (EXPO plans one fewer of that plate). Labels read the anaphylactic section and print ANAPHYLACTIC for them. Nothing was published.
+
+**Jason's ruling on Decisions 76 (2026-12-19):** (a)–(f) approved as proposed, (d) keeping today's regular-meal behaviour; the suitability of named alternatives carried into Decisions 74; confirm mixed services and downstream counts, finish the checks and report before merge. Decision 77 stays open.
+
+**Mixed service (one meal with a regular-meal hold and plate holds), checked after the ruling:** each resident is held once, by the right rule, with the right row (regular-meal rooms plain ANAPHYLACTIC with the separate meal; plate-held rooms red with their stop; roommates of both kinds); "They get" names only the regular-meal rooms; counts add up. One fold: with the separate meal not named, the DRAFT banner and NOT READY listed the plate-held rooms as waiting for the meal; they now list only the rooms the meal is for (gate check 4j; independently rechecked).
+
+**Downstream (published values move, the shape does not; traced read-only at EXPO e1b1e7f, HUB 470b072, CODEX 436cbeb, PROOF 0f1092e, HUB functions run on before-and-after numbers):** no reader loses a held resident's meal or double-counts. EXPO and HUB size vegan and halal cards from `_components`, which fall as intended (a dish that falls to 0 keeps EXPO's typed amount: over, never under); HUB's recipe links scale down; CODEX's batch totals keep every section and hold a drop for 7 days; PROOF's meal totals are unchanged and its plant-forward share falls truthfully (held residents are no longer vegan plates). Nobody tells a plate-held room "today's meal contains" its allergen (EXPO and HUB conflict lines read the regular meal only). Follow-ups, none blocking: (1) EXPO and HUB size a halal frozen item from the Regular count when Halal is missing or 0 (existing rule, `index.html` 29436 / 77482 in EXPO, `frozenServeCount` in HUB); if every halal resident on such a meal is held, the item is over-ordered; (2) EXPO's "plated" premise (Anaphylactic Alternative > 0 proves the lockout ran) is weaker now that a plate hold alone makes it true; (3) no app sizes or schedules the separate anaphylactic meal itself (only DOOR's sheet carries it; more residents now rely on it) — for Decisions 74.
 
 **Review notes kept, not changed:** the section header lists each held resident's whole anaphylactic list, not only the allergen that held them; the no-pork reader reads the no-pork dish box only (its shared sides are on the meal's own ticks, which the regular hold reads); an unanswered halal main whose plate also names a pork dish skips the halal-side reading (rare).
 
@@ -48,7 +54,7 @@ Reproduced independently on CODEX `436cbeb` with invented recipes, every outside
 - Nothing merged, deployed or published.
 
 ## Next
-1. Jason: Decisions 76 (O24 scope), then approval of the DOOR PR as food-safety owner before merge.
+1. Jason: approval of DOOR #399 as food-safety owner before merge (Decisions 76 ruled 2026-12-19).
 2. Jason: Decisions 77 (O25), starting with who signs HACCP limits. No CODEX work until he rules.
 3. Then the 2026-12-17 checkpoint's queue (S5b outstanding; Decisions 74 as its own inquiry).
 
