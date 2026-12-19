@@ -91,7 +91,7 @@ Reproduced independently on CODEX `436cbeb` with invented recipes, every outside
 - Not checked: device-local Settings and unsaved device moves.
 
 ## State at handoff
-- **O24 is done.** Jason approved DOOR #399 at `2cab2ade` as food-safety owner. It was merged as `5078ee8` (squash; the tree is identical to the approved commit). The Pages deploy is green and the served `index.html` sha256 matches the merge. DOOR tests on main were running at the time of writing; check that they finished green. Recorded: register D30f (O24, Done); the timing failure as register A29a for separate follow-up; refinement archive edition 2026-12-19. Before approval: four review rounds; gate 37/37 (22 red on main); node lane 1494/0; browser lane 108/109.
+- **O24 is done.** Jason approved DOOR #399 at `2cab2ade` as food-safety owner. It was merged as `5078ee8` (squash; the tree is identical to the approved commit). The Pages deploy is green and the served `index.html` sha256 matches the merge. DOOR tests on main passed after the merge. Recorded: register D30f (O24, Done); the timing failure as register A29a for separate follow-up; refinement archive edition 2026-12-19. Before approval: four review rounds; gate 37/37 (22 red on main); node lane 1494/0; browser lane 108/109.
 - HOUSE record PR (this checkpoint, Decisions 76 and 77, the 2026-12-19 rulings line): draft.
 - Merged and deployed: DOOR #399 only, with Jason's approval. Nothing else merged, deployed or published. The CODEX interim correction is separate, for his review.
 
