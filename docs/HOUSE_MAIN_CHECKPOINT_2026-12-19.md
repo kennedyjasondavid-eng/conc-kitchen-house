@@ -1,5 +1,7 @@
 # HOUSE: Main checkpoint, 2026-12-19
 
+> Superseded for pickup by [the Main handoff, 2026-12-19](HOUSE_MAIN_HANDOFF_2026-12-19.md); this checkpoint stays as the detailed record.
+
 Main 7 took over from `HOUSE_MAIN_CHECKPOINT_2026-12-17_late.md` with Jason's immediate safety commission (O24 and O25). Decision 74 stays separate and was not touched. The rulings index (2026-12-19 lines, Decisions 76 ruled) and Decisions 77 are the record; this note says where things stand and where to pick up. Verify against current main before acting.
 
 Revisions read: HOUSE `a0cbfe6`, DOOR `fc4f846` (its `index.html` is byte-identical to the `426f47b5` the O24 investigation tested, sha256 `7ded8ff4…c63c7`), CODEX `436cbeb` (the revision O25 tested). No open PR duplicated this work. The commission's evidence bundles stay outside every repository.
