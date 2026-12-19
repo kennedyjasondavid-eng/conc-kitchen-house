@@ -171,6 +171,15 @@ Repository paths are on GitHub (`kennedyjasondavid-eng/<repo>`, `main`). `E` = c
 | DOOR rise to meet | 2026-12-06 | DOOR's meal editor keeps all the control of the older version, shown only when needed, and always shows how to reach the full editor (Show every box). | [D `docs/DOOR_MEAL_PANEL_RISE_PLAN_2026-12-06.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-door/blob/main/docs/DOOR_MEAL_PANEL_RISE_PLAN_2026-12-06.md); lesson in `INSIGHTS.md` |
 | Dates on paper (Decisions 36) | 2026-12-16 | Every HOUSE printed document from 2026-12-16 on: the date it is for leads (the service date and meal; on a driver manifest the run date, kept distinct from the service date of meals sent ahead); "Generated" and the time the copy was made come second, for printed and downloaded copies alike, where "Generated" accurately describes when the copy was made; no midnight expiry; list-check and revision times stay distinct. | [Paper line design](docs/HOUSE_PAPER_LINE_DESIGN_2026-12-16.md) P2; Jason's words: Service readiness, Decisions 36 and its extension |
 
+## Report a problem (2026-12-07)
+
+| Ruling | Date | One line | Owner |
+|---|---|---|---|
+| R1 | 2026-12-07 | A staff report goes to the app's own repository as an issue, once that repository is private. | [H `docs/HOUSE_BUG_REPORT_PLAN_2026-12-07.md`](docs/HOUSE_BUG_REPORT_PLAN_2026-12-07.md) §1 |
+| R2 | 2026-12-07 | A computer with the app's key files it; one without keeps it and offers Copy and Email. | Same plan §1 |
+| R3 | 2026-12-07 | A report carries the typed words, the app's details and a picture of the screen. | Same plan §1 |
+| R4 | 2026-12-07 | Repositories move to a CONC-owned GitHub account, then go private; Microsoft 365 (Entra) sign-in then replaces connection keys. | Same plan §1 |
+
 ## EXPO: What the board needs (2026-12-03, all on the leans)
 
 Owner of all 9: [E `EXPO_BOARD_NEEDS_ACTION_PLAN_2026-12-03.md`](https://github.com/kennedyjasondavid-eng/conc-kitchen-expo/blob/main/EXPO_BOARD_NEEDS_ACTION_PLAN_2026-12-03.md) §5 (Jason: "follow leans").
